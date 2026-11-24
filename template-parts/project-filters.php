@@ -40,7 +40,7 @@ $chip = 'inline-block cursor-pointer select-none rounded-full border border-gold
 $head = 'text-[#404042] px-4 py-2 rounded-sm bg-[#FCF7F3] mb-4';
 ?>
 <aside data-project-filters data-target="<?php echo esc_attr($target); ?>"
-    class="border border-[#B3814E80] rounded-xl p-4 h-fit lg:sticky lg:top-28" aria-label="Project filters">
+    class="border border-[#B3814E80] rounded-xl p-4 h-fit lg:sticky lg:top-28 h-max" aria-label="Project filters">
 
     <div class="mb-6 flex items-center justify-between gap-3">
         <h4 class="text-lg font-semibold text-[#404042]">Filters</h4>

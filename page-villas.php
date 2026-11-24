@@ -586,6 +586,39 @@ VILLA',         'text' => 'Pay the booking amount and complete the required book
         </div>
     </section>
 
+    
+    <!-- ============ Video SECTION START ============ -->
+    <section id="testimonial-videos" class="bg-brand-cream py-12 sm:py-16">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center">
+                <p class="text-gold font-semibold uppercase tracking-wide text-xs">Testimonial Videos</p>
+                <h2 class="font-prata text-2xl sm:text-3xl lg:text-4xl text-[#302F5A] mt-2">Trusted By Families Across Coimbatore</h2>
+            </div>
+
+            <div class="swiper testimonials-video-swiper mt-8 sm:mt-10">
+                <div class="swiper-wrapper">
+
+                    <!-- Slide 1: put the YouTube video ID (the part after ?v=) in data-video-id and in the thumbnail URL.
+             To use your own thumbnail, change the <img src> to any image. -->
+                    <div class="swiper-slide rounded-2xl overflow-hidden">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/Fdfytk0EofE?si=qzg9-KnIaoiFL231" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+
+                    <!-- Slide 2: put the YouTube video ID (the part after ?v=) in data-video-id and in the thumbnail URL.
+             To use your own thumbnail, change the <img src> to any image. -->
+                    <div class="swiper-slide rounded-2xl overflow-hidden">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/vrYe80LRfzY?si=u8U1sKWo26O3p61f" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+
+                </div>
+                <!-- Dots (static, sits under the slides) -->
+                <div class="video-pagination mt-8 flex justify-center gap-2"></div>
+            </div>
+
+        </div>
+    </section>
+
     <!-- ======================= Master Plan ======================= -->
     <section id="about" class="py-16 sm:py-20  bg-[#FCF7F3] lg:py-24 scroll-mt-24">
         <div class="container mx-auto text-center">
@@ -984,7 +1017,7 @@ VILLA',         'text' => 'Pay the booking amount and complete the required book
             <div class="swiper process-swiper mt-10 sm:mt-14" style="--swiper-theme-color:#b3814e;">
                 <div class="swiper-wrapper">
                     <?php foreach ($steps as $i => $step) : ?>
-                        <div class="swiper-slide !flex flex-col text-center !h-auto shadow-sm last:border-r-0 px-5 text-[#444444]">
+                        <div class="swiper-slide hover:bg-brand-cream transform transition-all duration-300 !flex flex-col text-center !h-auto shadow-sm last:border-r-0 px-5 text-[#444444]">
                             <p class="text-xs font-bold tracking-[0.18em] text-[#302F5A] "><?php echo esc_html(sprintf('STEP %d', $i + 1)); ?></p>
                             <span class="rounded-full inline-flex item-center justify-center p-3 bg-white shadow-sm w-14 h-14 mx-auto mt-4">
                                 <img src="<?php echo esc_url($step['icon']); ?>" alt="<?php echo esc_attr($step['title']); ?>" class="w-full h-full" loading="lazy" />
@@ -1158,7 +1191,7 @@ VILLA',         'text' => 'Pay the booking amount and complete the required book
         <div class="container mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
             <div class="grid grid-cols-2 bg-[#FCF7F3] p-5 sm:p-8 rounded-2xl border border-[#B3814E80] gap-6">
-                <h2 class="]text-gold font-prata text-xl lg:text-2xl font-semibold text-center col-span-2">Plot prices can vary based on:</h2>
+                <h2 class="text-gold font-prata text-xl lg:text-2xl font-semibold text-center col-span-2">Plot prices can vary based on:</h2>
 
                 <div class="rounded-2xl border border-[#B3814E80] bg-white flex text-center flex-col gap-4 items-center text-[#302F5A] p-4">
                     <img src="https://estatepartners.in/wp-content/uploads/2026/10/apartment-page-4.svg" alt="" class="w-14 h-14">
@@ -1193,38 +1226,6 @@ VILLA',         'text' => 'Pay the booking amount and complete the required book
 
     <!-- ======================= TESTIMONIALS ======================= -->
     <?php get_template_part('template-parts/template-testimonials'); ?>
-
-    <!-- ============ Video SECTION START ============ -->
-    <section id="testimonial-videos" class="bg-brand-cream py-12 sm:py-16">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-
-            <div class="text-center">
-                <p class="text-gold font-semibold uppercase tracking-wide text-xs">Testimonial Videos</p>
-                <h2 class="font-prata text-2xl sm:text-3xl lg:text-4xl text-[#302F5A] mt-2">Trusted By Families Across Coimbatore</h2>
-            </div>
-
-            <div class="swiper testimonials-video-swiper mt-8 sm:mt-10">
-                <div class="swiper-wrapper">
-
-                    <!-- Slide 1: put the YouTube video ID (the part after ?v=) in data-video-id and in the thumbnail URL.
-             To use your own thumbnail, change the <img src> to any image. -->
-                    <div class="swiper-slide rounded-2xl overflow-hidden">
-                        <iframe width="560" height="315" src="https://www.youtube.com/embed/Fdfytk0EofE?si=qzg9-KnIaoiFL231" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                    </div>
-
-                    <!-- Slide 2: put the YouTube video ID (the part after ?v=) in data-video-id and in the thumbnail URL.
-             To use your own thumbnail, change the <img src> to any image. -->
-                    <div class="swiper-slide rounded-2xl overflow-hidden">
-                        <iframe width="560" height="315" src="https://www.youtube.com/embed/vrYe80LRfzY?si=u8U1sKWo26O3p61f" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                    </div>
-
-                </div>
-                <!-- Dots (static, sits under the slides) -->
-                <div class="video-pagination mt-8 flex justify-center gap-2"></div>
-            </div>
-
-        </div>
-    </section>
 
     <!-- Site Visit -->
     <section id="about" class="pt-16 sm:pt-20 lg:pt-24 scroll-mt-24">
@@ -1286,14 +1287,14 @@ VILLA',         'text' => 'Pay the booking amount and complete the required book
     <section id="about" class="py-16 sm:py-20 lg:py-24 scroll-mt-24">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
-            <div class="reveal relative">
-                <div class="rounded-3xl overflow-hidden">
-                    <img src="https://estatepartners.in/wp-content/uploads/2026/10/apartment-page-5.png" alt="Property agreement signing with Estate Partners guidance" class="w-full h-full min-h-[26.25rem] object-cover" loading="lazy" />
+            <div class="reveal relative h-full">
+                <div class="reveal relative rounded-2xl overflow-hidden h-full min-h-[26.25rem] bg-cover bg-center" style="background-image: url('https://estatepartners.in/wp-content/uploads/2026/10/apartment-page-5.png');">
+                    <!-- <img src="https://estatepartners.in/wp-content/uploads/2026/10/apartment-page-5.png" alt="Property agreement signing with Estate Partners guidance" class="w-full h-full min-h-[26.25rem] object-cover" loading="lazy" /> -->
                 </div>
             </div>
 
             <div class="grid lg:grid-cols-3 bg-[#FCF7F3] p-6 sm:p-12 rounded-3xl border border-[#B3814E80] gap-6">
-                <h2 class="text-gold font-prata text-xl font-semibold text-center col-span-3">Ready to Find Your Villa?</h2>
+                <h2 class="text-gold font-prata text-xl lg:text-2xl font-semibold text-center col-span-2 md:col-span-3">Ready to Find Your Villa?</h2>
                 <p class="max-w-4xl mx-auto text-[#444444] leading-relaxed col-span-3">Get the Latest Price, Availability & Project Details</p>
 
                 <div class="col-span-3">
@@ -1360,7 +1361,7 @@ VILLA',         'text' => 'Pay the booking amount and complete the required book
     </section>
 
     <!-- Developer -->
-    <?php get_template_part('template-parts/section-similar-projects', null, array('type' => 'villas')); ?>
+    <?php get_template_part('template-parts/section-similar-projects', null, array('type' => 'plots', 'developer' => 'aara-space')); ?>
 
     <!-- ============ SECTION START (pure HTML, no script needed) ============ -->
     <section id="nearby-projects" class="bg-[#302F5A] py-12 sm:py-16">

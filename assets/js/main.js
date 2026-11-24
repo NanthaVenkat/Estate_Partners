@@ -491,12 +491,7 @@
         apply();
       }
 
-      document.addEventListener("DOMContentLoaded", function () {
-        [].forEach.call(
-          document.querySelectorAll("[data-project-filters]"),
-          init,
-        );
-      });
+      [].forEach.call(document.querySelectorAll("[data-project-filters]"), init);
     })();
 
     /* ---------- Reveal on scroll ---------- */

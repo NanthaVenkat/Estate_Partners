@@ -1065,7 +1065,7 @@ HOME',         'text' => ' Pay the booking amount and complete the required boo
             <div class="swiper process-swiper mt-10 sm:mt-14" style="--swiper-theme-color:#b3814e;">
                 <div class="swiper-wrapper">
                     <?php foreach ($steps as $i => $step) : ?>
-                        <div class="swiper-slide !flex flex-col text-center !h-auto shadow-sm last:border-r-0 px-5 text-[#444444]">
+                        <div class="swiper-slide hover:scale-0 !flex flex-col text-center !h-auto shadow-sm last:border-r-0 px-5 text-[#444444]">
                             <p class="text-xs font-bold tracking-[0.18em] text-[#302F5A] "><?php echo esc_html(sprintf('STEP %d', $i + 1)); ?></p>
                             <span class="rounded-full inline-flex item-center justify-center p-3 bg-white shadow-sm w-14 h-14 mx-auto mt-4">
                                 <img src="<?php echo esc_url($step['icon']); ?>" alt="<?php echo esc_attr($step['title']); ?>" class="w-full h-full" loading="lazy" />
@@ -1237,7 +1237,7 @@ HOME',         'text' => ' Pay the booking amount and complete the required boo
         <div class="container mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
             <div class="grid grid-cols-2 bg-[#FCF7F3] p-5 rounded-2xl border border-[#B3814E80] gap-6">
-                <h2 class="]text-gold font-prata text-xl lg:text-2xl font-semibold text-center col-span-2"> Apartment prices can vary based on:</h2>
+                <h2 class="text-gold font-prata text-xl lg:text-2xl font-semibold text-center col-span-2"> Apartment prices can vary based on:</h2>
 
                 <div class="rounded-2xl border border-[#B3814E80] bg-white flex text-center flex-col gap-4 items-center text-[#302F5A] p-4">
                     <img src="https://estatepartners.in/wp-content/uploads/2026/10/apartment-page-4.svg" alt="" class="w-14 h-14">

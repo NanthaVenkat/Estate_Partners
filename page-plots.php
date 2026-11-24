@@ -695,7 +695,7 @@ PLOT',         'text' => 'Pay the booking amount and complete the required booki
             <div class="swiper process-swiper mt-10 sm:mt-14" style="--swiper-theme-color:#b3814e;">
                 <div class="swiper-wrapper">
                     <?php foreach ($steps as $i => $step) : ?>
-                        <div class="swiper-slide !flex flex-col text-center !h-auto shadow-sm last:border-r-0 px-5 text-[#444444]">
+                        <div class="swiper-slide hover:bg-brand-cream transform transition-all duration-300 !flex flex-col text-center !h-auto shadow-sm last:border-r-0 px-5 text-[#444444]">
                             <p class="text-xs font-bold tracking-[0.18em] text-[#302F5A] "><?php echo esc_html(sprintf('STEP %d', $i + 1)); ?></p>
                             <span class="rounded-full inline-flex item-center justify-center p-3 bg-white shadow-sm w-14 h-14 mx-auto mt-4">
                                 <img src="<?php echo esc_url($step['icon']); ?>" alt="<?php echo esc_attr($step['title']); ?>" class="w-full h-full" loading="lazy" />
@@ -980,7 +980,7 @@ PLOT',         'text' => 'Pay the booking amount and complete the required booki
             </div>
 
             <div class="grid lg:grid-cols-3 bg-[#FCF7F3] p-6 sm:p-12 rounded-3xl border border-[#B3814E80] gap-6">
-                <h2 class="text-gold font-prata text-xl lg:text-3xl font-semibold text-center col-span-3">Ready to Find Your Plots?</h2>
+                <h2 class="text-gold font-prata text-xl lg:text-2xl font-semibold text-center col-span-2 md:col-span-3">Ready to Find Your Plots?</h2>
                 <p class="max-w-4xl mx-auto text-[#444444] leading-relaxed col-span-3">Get the Latest Price, Availability & Project Details</p>
 
                 <div class="col-span-3">
@@ -1047,7 +1047,7 @@ PLOT',         'text' => 'Pay the booking amount and complete the required booki
     </section>
 
     <!-- Developer -->
-    <?php get_template_part('template-parts/section-similar-projects', null, array('type' => 'plots')); ?>
+    <?php get_template_part('template-parts/section-similar-projects', null, array('type' => 'plots', 'developer' => 'aara-space')); ?>
 
     <!-- ============ SECTION START (pure HTML, no script needed) ============ -->
     <section id="nearby-projects" class="bg-[#302F5A] py-12 sm:py-16">

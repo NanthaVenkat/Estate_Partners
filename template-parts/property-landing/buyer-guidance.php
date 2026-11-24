@@ -13,7 +13,7 @@
             class="container mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
             <div class="grid grid-cols-2 bg-[#FCF7F3] p-5 sm:p-8 rounded-2xl border border-[#B3814E80] gap-6">
-                <h2 class="]text-gold font-prata text-xl lg:text-2xl font-semibold text-center col-span-2"> Apartment prices can vary
+                <h2 class="text-gold font-prata text-xl lg:text-2xl font-semibold text-center col-span-2"> Apartment prices can vary
                     based on:</h2>
 
                 <div
