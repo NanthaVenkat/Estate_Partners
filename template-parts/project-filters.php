@@ -1,4 +1,5 @@
 <?php
+
 /**
  * template-parts/project-filters.php
  *
@@ -13,24 +14,24 @@
  * Price and plot-size ranges are defined below: edit them freely.
  */
 
-$args      = isset($args) && is_array($args) ? $args : array();
-$target    = !empty($args['target']) ? $args['target'] : '#project-list';
+$args = isset($args) && is_array($args) ? $args : array();
+$target = !empty($args['target']) ? $args['target'] : '#project-list';
 $show_type = isset($args['show_type']) ? (bool) $args['show_type'] : true;
 
 // label, min (inclusive), max (exclusive, '' = no limit). Values in rupees.
 $price_ranges = array(
-    array('Under 10 L', 0,        1000000),
+    array('Under 10 L', 0, 1000000),
     array('10 L - 20 L', 1000000, 2000000),
     array('20 L - 30 L', 2000000, 3000000),
     array('30 L - 40 L', 3000000, 4000000),
-    array('Above 40 L', 4000000,  ''),
+    array('Above 40 L', 4000000, ''),
 );
 
 // label, min cents, max cents ('' = no limit)
 $cent_ranges = array(
-    array('Up to 3 cents', 0,  3),
-    array('3 - 5 cents',   3,  5),
-    array('5 - 10 cents',  5,  10),
+    array('Up to 3 cents', 0, 3),
+    array('3 - 5 cents', 3, 5),
+    array('5 - 10 cents', 5, 10),
     array('Above 10 cents', 10, ''),
 );
 
@@ -48,26 +49,23 @@ $head = 'text-[#404042] px-4 py-2 rounded-sm bg-[#FCF7F3] mb-4';
     </div>
     <p data-filter-count class="mb-6 text-sm text-[#6B6B6B]" aria-live="polite"></p>
 
-    <?php if ($show_type && $types && !is_wp_error($types)) : ?>
-        <!-- Property type -->
-        <div class="mb-8" data-filter-section>
-            <p class="<?php echo esc_attr($head); ?>">Property Type</p>
-            <div class="flex flex-wrap gap-3">
-                <?php foreach ($types as $t) : ?>
-                    <label class="relative">
-                        <input type="checkbox" class="peer sr-only" data-filter="type" value="<?php echo esc_attr($t->slug); ?>">
-                        <span class="<?php echo esc_attr($chip); ?>"><?php echo esc_html($t->name); ?></span>
-                    </label>
-                <?php endforeach; ?>
+    <?php if (is_page_template('page-project.php')): ?>
+        <?php if ($show_type && $types && !is_wp_error($types)): ?>
+            <!-- Property type -->
+            <div class="mb-8" data-filter-section>
+                <p class="<?php echo esc_attr($head); ?>">Property Type</p>
+                <div class="flex flex-wrap gap-3">
+                    <?php foreach ($types as $t): ?>
+                        <label class="relative">
+                            <input type="checkbox" class="peer sr-only" data-filter="type"
+                                value="<?php echo esc_attr($t->slug); ?>">
+                            <span class="<?php echo esc_attr($chip); ?>"><?php echo esc_html($t->name); ?></span>
+                        </label>
+                    <?php endforeach; ?>
+                </div>
             </div>
-        </div>
+        <?php endif; ?>
     <?php endif; ?>
-
-    <!-- Location (chips built by JS from the cards) -->
-    <div class="mb-8" data-filter-section>
-        <p class="<?php echo esc_attr($head); ?>">Location</p>
-        <div class="flex flex-wrap gap-3" data-filter-group="location"></div>
-    </div>
 
     <!-- BHK: apartments & villas only -->
     <div class="mb-8" data-filter-section data-for="apartments villas">
@@ -76,24 +74,26 @@ $head = 'text-[#404042] px-4 py-2 rounded-sm bg-[#FCF7F3] mb-4';
     </div>
 
     <!-- Plot size: plots only -->
-    <div class="mb-8" data-filter-section data-for="plots">
-        <p class="<?php echo esc_attr($head); ?>">Plot Size</p>
-        <div class="flex flex-wrap gap-3">
-            <?php foreach ($cent_ranges as $r) : ?>
-                <label class="relative">
-                    <input type="checkbox" class="peer sr-only" data-filter="cents" value="<?php echo esc_attr($r[0]); ?>"
-                        data-min="<?php echo esc_attr($r[1]); ?>" data-max="<?php echo esc_attr($r[2]); ?>">
-                    <span class="<?php echo esc_attr($chip); ?>"><?php echo esc_html($r[0]); ?></span>
-                </label>
-            <?php endforeach; ?>
+    <?php if (is_page_template('plots.php')): ?>
+        <div class="mb-8" data-filter-section data-for="plots">
+            <p class="<?php echo esc_attr($head); ?>">No. of Cents</p>
+            <div class="flex flex-wrap gap-3">
+                <?php foreach ($cent_ranges as $r): ?>
+                    <label class="relative">
+                        <input type="checkbox" class="peer sr-only" data-filter="cents" value="<?php echo esc_attr($r[0]); ?>"
+                            data-min="<?php echo esc_attr($r[1]); ?>" data-max="<?php echo esc_attr($r[2]); ?>">
+                        <span class="<?php echo esc_attr($chip); ?>"><?php echo esc_html($r[0]); ?></span>
+                    </label>
+                <?php endforeach; ?>
+            </div>
         </div>
-    </div>
+    <?php endif; ?>
 
     <!-- Price -->
     <div class="mb-8" data-filter-section>
-        <p class="<?php echo esc_attr($head); ?>">Price</p>
+        <p class="<?php echo esc_attr($head); ?>">Budget</p>
         <div class="flex flex-wrap gap-3">
-            <?php foreach ($price_ranges as $r) : ?>
+            <?php foreach ($price_ranges as $r): ?>
                 <label class="relative">
                     <input type="checkbox" class="peer sr-only" data-filter="price" value="<?php echo esc_attr($r[0]); ?>"
                         data-min="<?php echo esc_attr($r[1]); ?>" data-max="<?php echo esc_attr($r[2]); ?>">
@@ -101,6 +101,12 @@ $head = 'text-[#404042] px-4 py-2 rounded-sm bg-[#FCF7F3] mb-4';
                 </label>
             <?php endforeach; ?>
         </div>
+    </div>
+
+    <!-- Location (chips built by JS from the cards) -->
+    <div class="mb-8" data-filter-section>
+        <p class="<?php echo esc_attr($head); ?>">Location</p>
+        <div class="flex flex-wrap gap-3" data-filter-group="location"></div>
     </div>
 
     <!-- Amenities (chips built by JS from the cards) -->

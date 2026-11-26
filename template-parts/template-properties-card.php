@@ -1,4 +1,5 @@
 <?php
+
 /**
  * template-parts/template-properties-card.php
  * Same design as before. The only change: <article> now carries data-* attributes the filter reads.
@@ -47,7 +48,7 @@ $cents      = ($target_class === 'plots' && !empty($details['size'])) ? ep_parse
 $amen_attr  = is_array($amenity_list) ? implode('|', array_map('wp_strip_all_tags', $amenity_list)) : '';
 ?>
 
-<article class="project-pannel relative bg-white rounded-2xl hover:border-gold/60 transition-colors shadow-lg"
+<article class="project-pannel h-full relative bg-white rounded-2xl hover:border-gold/60 transition-colors shadow-lg"
     data-target="<?php echo esc_attr($target_class); ?>"
     data-location="<?php echo esc_attr(sanitize_title($area)); ?>"
     data-location-label="<?php echo esc_attr($area); ?>"
@@ -134,11 +135,13 @@ $amen_attr  = is_array($amenity_list) ? implode('|', array_map('wp_strip_all_tag
                     </li>
                 <?php endif; ?>
 
-                <li class="col-span-2">
-                    <p class="w-full inline-block text-base px-4 py-2 rounded-lg gap-3 font-medium text-center text-white bg-[#302F5A]">
-                        <span class="font-bold"><?php echo esc_html($price); ?></span>
-                    </p>
-                </li>
+                <?php if ($price) : ?>
+                    <li class="col-span-2">
+                        <p class="w-full inline-block text-base px-4 py-2 rounded-lg gap-3 font-medium text-center text-white bg-[#302F5A]">
+                            <span class="font-bold"><?php echo esc_html($price); ?></span>
+                        </p>
+                    </li>
+                <?php endif; ?>
             </ul>
 
             <div class="mt-4 grid grid-cols-2 gap-4 text-xs font-medium text-[#302F5A]">

@@ -28,7 +28,7 @@ Dream Home</p>
         </div>
 </section>
 
-<section id="status" class="py-16 sm:py-20 lg:py-24 bg-[#FCF7F3] scroll-mt-24">
+<section id="status" class="py-16 sm:py-20 lg:py-24 bg-white scroll-mt-24">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8 space-y-10 grid lg:grid-cols-[220px_1fr] xl:grid-cols-[350px_1fr] gap-6">
         <!-- <div class="border border-[#B3814E80] rounded-xl p-4 h-full">
             <h4 class="text-lg font-semibold text-[#404042] mb-6">Filters</h4>
@@ -50,7 +50,8 @@ Dream Home</p>
         </div> -->
         <?php
         get_template_part('template-parts/project-filters', null, array(
-            'target' => '#project-list',
+            'target'     => '#project-list',
+            'show_cents' => true,
         ));
         ?>
 

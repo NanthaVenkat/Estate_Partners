@@ -108,11 +108,13 @@ if ($dev_terms && !is_wp_error($dev_terms)) {
                 </li>
             <?php endif; ?>
 
-            <li class="col-span-2">
-                <p class="w-full inline-block text-base px-4 py-2 rounded-lg gap-3 font-medium text-center text-white bg-[#302F5A]">
-                    <span class="font-bold"><?php echo esc_html($price); ?></span>
-                </p>
-            </li>
+            <?php if ($price) : ?>
+                <li class="col-span-2">
+                    <p class="w-full inline-block text-base px-4 py-2 rounded-lg gap-3 font-medium text-center text-white bg-[#302F5A]">
+                        <span class="font-bold"><?php echo esc_html($price); ?></span>
+                    </p>
+                </li>
+            <?php endif; ?>
         </ul>
     </div>
 </article>

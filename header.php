@@ -407,6 +407,18 @@ $blog_url     = $blog_page_id ? get_permalink($blog_page_id) : $home . 'blog/';
                         class="py-4 text-base font-medium hover:text-gold transition-colors <?php echo $is_blog_section ? 'text-gold' : 'text-ink'; ?>"
                         <?php echo $is_blog_section ? 'aria-current="page"' : ''; ?>>Blog</a>
 
+                    <?php
+                    $is_nri_guide_section = is_post_type_archive('nriguidence') || is_singular('nriguidence') || is_tax('nri_guidance_category');
+                    $is_buyers_guide_section = is_post_type_archive('buyersguide') || is_singular('buyersguide') || is_tax('buyers_guide_category');
+                    ?>
+                    <a href="<?php echo esc_url(get_post_type_archive_link('nriguidence')); ?>"
+                        class="py-4 text-base font-medium hover:text-gold transition-colors <?php echo $is_nri_guide_section ? 'text-gold' : 'text-ink'; ?>"
+                        <?php echo $is_nri_guide_section ? 'aria-current="page"' : ''; ?>>NRI Guide</a>
+
+                    <a href="<?php echo esc_url(get_post_type_archive_link('buyersguide')); ?>"
+                        class="py-4 text-base font-medium hover:text-gold transition-colors <?php echo $is_buyers_guide_section ? 'text-gold' : 'text-ink'; ?>"
+                        <?php echo $is_buyers_guide_section ? 'aria-current="page"' : ''; ?>>Buyers Guide</a>
+
                     <a href="<?php echo esc_url($home . 'contact-us/'); ?>"
                         class="py-4 text-base font-medium hover:text-gold transition-colors <?php echo is_page('contact-us') ? 'text-gold' : 'text-ink'; ?>"
                         <?php echo is_page('contact-us') ? 'aria-current="page"' : ''; ?>>Contact Us</a>
@@ -482,6 +494,14 @@ $blog_url     = $blog_page_id ? get_permalink($blog_page_id) : $home . 'blog/';
                     <a href="<?php echo esc_url($blog_url); ?>"
                         class="nav-link <?php echo $is_blog_section ? 'active' : ''; ?> hover:text-gold transition-colors"
                         <?php echo $is_blog_section ? 'aria-current="page"' : ''; ?>>Blog</a>
+
+                    <a href="<?php echo esc_url(get_post_type_archive_link('nriguidence')); ?>"
+                        class="nav-link <?php echo $is_nri_guide_section ? 'active' : ''; ?> hover:text-gold transition-colors"
+                        <?php echo $is_nri_guide_section ? 'aria-current="page"' : ''; ?>>NRI Guide</a>
+
+                    <a href="<?php echo esc_url(get_post_type_archive_link('buyersguide')); ?>"
+                        class="nav-link <?php echo $is_buyers_guide_section ? 'active' : ''; ?> hover:text-gold transition-colors"
+                        <?php echo $is_buyers_guide_section ? 'aria-current="page"' : ''; ?>>Buyers Guide</a>
 
                     <a href="<?php echo esc_url($home . 'contact-us/'); ?>"
                         class="nav-link <?php echo is_page('contact-us') ? 'active' : ''; ?> hover:text-gold transition-colors"

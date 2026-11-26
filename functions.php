@@ -457,13 +457,61 @@ function register_projects_cpt() {
             'slug' => 'projects',
         ),
     ));
+
+    register_post_type('nriguidence', array(
+        'labels' => array(
+            'name'          => 'NRI Guidence',
+            'singular_name' => 'NRI Guidence',
+            'add_new_item'  => 'Add NRI Guidence',
+            'edit_item'     => 'Edit NRI Guidence',
+            'all_items'     => 'All NRI Guidence',
+        ),
+        'public'       => true,
+        'has_archive'  => true,
+        'menu_icon'    => 'dashicons-welcome-widgets-menus',
+        'supports'     => array(
+            'title',
+            'editor',
+            'thumbnail',
+        ),
+        'show_in_rest' => true,
+        'rewrite'      => array(
+            'slug' => 'nriguidence',
+        ),
+    ));
+
+    register_post_type('buyersguide', array(
+        'labels' => array(
+            'name'               => 'Buyers Guide',
+            'singular_name'      => 'Buyers Guide',
+            'add_new_item'       => 'Add New Buyers Guide',
+            'edit_item'          => 'Edit Buyers Guide',
+            'all_items'          => 'All Buyers Guides',
+            'not_found'          => 'No buyers guides found',
+            'not_found_in_trash' => 'No buyers guides found in Trash',
+            'menu_name'          => 'Buyers Guide',
+        ),
+        'public'       => true,
+        'has_archive'  => true,
+        'menu_icon'    => 'dashicons-welcome-learn-more',
+        'supports'     => array(
+            'title',
+            'editor',
+            'thumbnail',
+            'excerpt',
+        ),
+        'show_in_rest' => true,
+        'rewrite'      => array(
+            'slug' => 'buyers-guide',
+        ),
+    ));
 }
 add_action('init', 'register_projects_cpt');
 
 
-// 2. Register Property Type Taxonomy
-function register_property_type_taxonomy() {
-    register_taxonomy('property_type', array('project'), array(
+function register_project_taxonomies() {
+    // 1. Property Type Taxonomy
+    register_taxonomy('property_type', array('project', 'nriguidence'), array(
         'labels' => array(
             'name'          => 'Property Types',
             'singular_name' => 'Property Type',
@@ -479,8 +527,75 @@ function register_property_type_taxonomy() {
             'slug' => 'property-type',
         ),
     ));
+
+    // 2. Developer Taxonomy
+    register_taxonomy('developer', array('project', 'nriguidence'), array(
+        'labels' => array(
+            'name'          => 'Developers',
+            'singular_name' => 'Developer',
+            'all_items'     => 'All Developers',
+            'edit_item'     => 'Edit Developer',
+            'add_new_item'  => 'Add New Developer',
+        ),
+        'public'            => true,
+        'hierarchical'      => true,
+        'show_admin_column' => true,
+        'show_in_rest'      => true,
+        'rewrite'           => array(
+            'slug' => 'developer',
+        ),
+    ));
+
+    register_taxonomy('nri_guidance_category', array('nriguidence'), array(
+        'labels' => array(
+            'name'              => 'NRI Guidance Categories',
+            'singular_name'     => 'NRI Guidance Category',
+            'search_items'      => 'Search NRI Guidance Categories',
+            'all_items'         => 'All NRI Guidance Categories',
+            'parent_item'       => 'Parent NRI Guidance Category',
+            'parent_item_colon' => 'Parent NRI Guidance Category:',
+            'edit_item'         => 'Edit NRI Guidance Category',
+            'update_item'       => 'Update NRI Guidance Category',
+            'add_new_item'      => 'Add New NRI Guidance Category',
+            'new_item_name'     => 'New NRI Guidance Category Name',
+            'menu_name'         => 'NRI Categories',
+        ),
+        'public'            => true,
+        'hierarchical'      => true,
+        'show_ui'           => true,
+        'show_admin_column' => true,
+        'show_in_rest'      => true,
+        'rewrite'           => array(
+            'slug' => 'nri-guidance-category',
+        ),
+    ));
+
+    register_taxonomy('buyers_guide_category', array('buyersguide'), array(
+        'labels' => array(
+            'name'              => 'Buyers Guide Categories',
+            'singular_name'     => 'Buyers Guide Category',
+            'search_items'      => 'Search Buyers Guide Categories',
+            'all_items'         => 'All Buyers Guide Categories',
+            'parent_item'       => 'Parent Buyers Guide Category',
+            'parent_item_colon' => 'Parent Buyers Guide Category:',
+            'edit_item'         => 'Edit Buyers Guide Category',
+            'update_item'       => 'Update Buyers Guide Category',
+            'add_new_item'      => 'Add New Buyers Guide Category',
+            'new_item_name'     => 'New Buyers Guide Category Name',
+            'menu_name'         => 'Buyers Guide Categories',
+        ),
+        'public'            => true,
+        'hierarchical'      => true,
+        'show_ui'           => true,
+        'show_admin_column' => true,
+        'show_in_rest'      => true,
+        'rewrite'           => array(
+            'slug' => 'buyers-guide-category',
+        ),
+    ));
+
 }
-add_action('init', 'register_property_type_taxonomy');
+add_action('init', 'register_project_taxonomies');
 
 // Get count of projects in a property_type term (by slug)
 function ep_get_type_count($slug) {
@@ -550,7 +665,7 @@ add_shortcode('type_count', function ($atts) {
         if ($properties->max_num_pages > 1) {
             echo '<nav class="pagination mt-12 flex justify-center" aria-label="Projects pagination">';
             echo paginate_links(array(
-                'base'      => '%_%',                 // no get_pagenum_link(), so it works inside admin-ajax too
+                'base'      => '%_%', // no get_pagenum_link(), so it works inside admin-ajax too
                 'format'    => '?page=%#%',
                 'current'   => max(1, (int) $paged),
                 'total'     => $properties->max_num_pages,
@@ -672,7 +787,7 @@ add_action('init', function () {
             'all_items'          => 'All Amenities',
             'menu_name'          => 'Amenities',
         ),
-        'public'              => false,   // no single pages / archive: amenities are only shown inside other pages
+        'public'              => false, 
         'publicly_queryable'  => false,
         'exclude_from_search' => true,
         'show_ui'             => true,
@@ -680,14 +795,14 @@ add_action('init', function () {
         'show_in_rest'        => true,
         'menu_position'       => 21,
         'menu_icon'           => 'dashicons-awards',
-        'supports'            => array('title', 'page-attributes'), // title = amenity name, "Order" = display order
+        'supports'            => array('title', 'page-attributes', 'thumbnail'),
         'has_archive'         => false,
         'rewrite'             => false,
     ));
 
     // Reuse the property_type taxonomy (Plots / Apartments / Villas) on amenities.
     // Priority 20 so it runs after the taxonomy is registered.
-    register_taxonomy_for_object_type('property_type', 'amenity');
+    // register_taxonomy_for_object_type('property_type', 'amenity');
 }, 20);
 
 /**
@@ -709,13 +824,13 @@ function ep_get_amenities($args = array())
         'no_found_rows'  => true,
     );
 
-    if (!empty($args['type'])) {
-        $q['tax_query'] = array(array(
-            'taxonomy' => 'property_type',
-            'field'    => 'slug',
-            'terms'    => (array) $args['type'],
-        ));
-    }
+    // if (!empty($args['type'])) {
+    //     $q['tax_query'] = array(array(
+    //         'taxonomy' => 'property_type',
+    //         'field'    => 'slug',
+    //         'terms'    => (array) $args['type'],
+    //     ));
+    // }
 
     if (!empty($args['ids'])) {
         $q['post__in'] = array_map('absint', (array) $args['ids']);
