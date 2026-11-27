@@ -145,6 +145,45 @@
           },
         });
       }
+
+      // NRI guidance: why choose us
+      if (document.querySelector(".why-swiper-nri")) {
+        new Swiper(".why-swiper-nri", {
+          slidesPerView: 1.1,
+          spaceBetween: 20,
+          grabCursor: true,
+          watchOverflow: true,
+          pagination: {
+            el: ".why-swiper-nri .swiper-pagination",
+            clickable: true,
+          },
+          breakpoints: {
+            640: { slidesPerView: 2, spaceBetween: 20 },
+            1024: { slidesPerView: 3, spaceBetween: 20 },
+            1280: { slidesPerView: 4, spaceBetween: 24 },
+          },
+        });
+      }
+
+      // NRI guidance: process
+      if (document.querySelector(".process-swiper-nri")) {
+        new Swiper(".process-swiper-nri", {
+          slidesPerView: 1.2,
+          spaceBetween: 0,
+          grabCursor: true,
+          watchOverflow: true,
+          pagination: {
+            el: ".process-swiper-nri .swiper-pagination",
+            clickable: true,
+          },
+          breakpoints: {
+            640: { slidesPerView: 2 },
+            768: { slidesPerView: 3 },
+            1024: { slidesPerView: 4 },
+            1280: { slidesPerView: 6 },
+          },
+        });
+      }
     }
 
     /* ---------- Project status tabs ---------- */

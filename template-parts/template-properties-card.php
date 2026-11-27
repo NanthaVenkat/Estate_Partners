@@ -14,7 +14,7 @@ $price       = get_field('property_price');
 $number      = get_field('contact_number');
 $verified    = get_field('verified_button');
 $page_link   = get_field('property_page');
-$amenity_list = get_field('property_amenities'); // optional checkbox field (see acf-amenities-field.json)
+$amenity_list = get_field('property_amenities');
 
 // Get subfields from group
 $total_units_title = !empty($details['units_title']) ? $details['units_title'] : 'Units';
@@ -45,7 +45,23 @@ $is_target_template = (
 $parsed     = ep_parse_price_text($price);
 $area       = ep_card_area($location);
 $cents      = ($target_class === 'plots' && !empty($details['size'])) ? ep_parse_cents($details['size']) : null;
-$amen_attr  = is_array($amenity_list) ? implode('|', array_map('wp_strip_all_tags', $amenity_list)) : '';
+$amenity_list = is_array($amenity_list) ? $amenity_list : ($amenity_list ? array($amenity_list) : array());
+$amenity_names = array();
+
+foreach ($amenity_list as $amenity) {
+    if (is_numeric($amenity)) {
+        $amenity = get_post((int) $amenity);
+    }
+
+    if ($amenity instanceof WP_Post) {
+        $amenity_names[] = get_the_title($amenity);
+    } elseif (is_string($amenity)) {
+        $amenity_names[] = $amenity;
+    }
+}
+
+$amenity_names = array_unique(array_filter(array_map('wp_strip_all_tags', $amenity_names)));
+$amen_attr = implode('|', $amenity_names);
 ?>
 
 <article class="project-pannel h-full relative bg-white rounded-2xl hover:border-gold/60 transition-colors shadow-lg"
