@@ -22,38 +22,78 @@ $features  = get_field('feature_strip') ?: array();
         <div class="absolute inset-0 bg-gradient-to-r from-[#131313]/80 via-[#131313]/50 to-[#131313]/20"></div>
     </div>
     <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 grid xl:grid-cols-[1.2fr_0.8fr] gap-10 items-center">
-        <div class="text-white">
-            <?php if ($logo) : ?>
-                <p class="font-prata text-3xl tracking-[0.3em] uppercase">
-                    <img src="<?php echo esc_url($logo['url']); ?>" alt="" class="h-14">
-                </p>
-            <?php endif; ?>
+        <?php $is_plots_page = is_page_template('page-plots copy.php'); ?>
 
-            <?php if ($title) : ?>
-                <h1 class="font-prata text-3xl sm:text-4xl lg:text-5xl leading-tight mt-5"><?php echo esc_html($title); ?></h1>
-            <?php endif; ?>
+            <?php if (! $is_plots_page) : ?>
+                <!-- 1st: Non page-plots.php (Light / White text) -->
+                <div class="text-white">
+                    <?php if ($logo) : ?>
+                        <p class="font-prata text-3xl tracking-[0.3em] uppercase">
+                            <img src="<?php echo esc_url($logo['url']); ?>" alt="<?php echo esc_attr($logo['alt'] ?? ''); ?>" class="h-14">
+                        </p>
+                    <?php endif; ?>
 
-            <?php if ($subtitle) : ?>
-                <p class="mt-4 text-sm sm:text-base tracking-wide text-white/90"><?php echo esc_html($subtitle); ?></p>
-            <?php endif; ?>
+                    <?php if ($title) : ?>
+                        <h1 class="font-prata text-3xl sm:text-4xl lg:text-5xl leading-tight mt-5"><?php echo esc_html($title); ?></h1>
+                    <?php endif; ?>
 
-            <?php if ($stats) : $last = count($stats) - 1; ?>
-                <dl class="mt-8 flex flex-wrap sm:grid-cols-4 gap-4">
-                    <?php foreach ($stats as $i => $s) : ?>
-                        <div class="<?php echo $i < $last ? 'border-r-2 border-white ' : ''; ?>px-4 text-center">
-                            <dt class="font-prata text-3xl sm:text-4xl"><?php echo esc_html($s['stat_value']); ?></dt>
-                            <dd class="text-xs text-white/80"><?php echo esc_html($s['stat_label']); ?></dd>
-                        </div>
-                    <?php endforeach; ?>
-                </dl>
-            <?php endif; ?>
+                    <?php if ($subtitle) : ?>
+                        <p class="mt-4 text-sm sm:text-base tracking-wide text-white/90"><?php echo esc_html($subtitle); ?></p>
+                    <?php endif; ?>
 
-            <?php if ($cta) : ?>
-                <button type="button" class="js-open-enquiry-modal mt-8 inline-block bg-gold text-white text-base font-medium px-5 py-2 rounded-xl">
-                    <span><?php echo esc_html($cta); ?></span>
-                </button>
+                    <?php if ($stats) : $last = count($stats) - 1; ?>
+                        <dl class="mt-8 flex flex-wrap gap-4">
+                            <?php foreach ($stats as $i => $s) : ?>
+                                <div class="<?php echo $i < $last ? 'border-r-2 border-white ' : ''; ?>px-4 text-center">
+                                    <dt class="font-prata text-3xl sm:text-4xl"><?php echo esc_html($s['stat_value']); ?></dt>
+                                    <dd class="text-xs text-white/80"><?php echo esc_html($s['stat_label']); ?></dd>
+                                </div>
+                            <?php endforeach; ?>
+                        </dl>
+                    <?php endif; ?>
+
+                    <?php if ($cta) : ?>
+                        <button type="button" class="js-open-enquiry-modal mt-8 inline-block bg-gold text-white text-base font-medium px-5 py-2 rounded-xl">
+                            <span><?php echo esc_html($cta); ?></span>
+                        </button>
+                    <?php endif; ?>
+                </div>
+            <?php else : ?>
+                <!-- 2nd: page-plots.php (Dark #302F5A text, dynamic ACF fields) -->
+                <div class="text-[#302F5A]">
+                    <?php if ($logo) : ?>
+                        <p class="font-prata text-3xl tracking-[0.3em] uppercase"><img src="<?php echo esc_url($logo['url']); ?>" alt="<?php echo esc_attr($logo['alt'] ?? ''); ?>" class="h-14"></p>
+                    <?php endif; ?>
+
+                    <?php if ($title) : ?>
+                        <h1 class="font-prata text-3xl sm:text-4xl lg:text-5xl leading-tight mt-5"><?php echo esc_html($title); ?></span>
+                        </h1>
+                    <?php endif; ?>
+
+                    <?php if ($subtitle) : ?>
+                        <p class="mt-4 text-sm sm:text-base font-medium tracking-wide text-[#302F5A]"><?php echo esc_html($subtitle); ?></p>
+                    <?php endif; ?>
+
+                    <?php if ($stats) : $last = count($stats) - 1; ?>
+                        <dl class="mt-8 flex flex-wrap gap-4 text-[#302F5A]">
+                            <?php foreach ($stats as $i => $s) : ?>
+                                <div class="border-r-2 border-[#302F5A] px-4 text-center">
+                                    <dt class="font-prata text-3xl sm:text-4xl"><?php echo esc_html($s['stat_value']); ?></dt>
+                                    <dd class="text-xs font-medium text-[#292929]"><?php echo esc_html($s['stat_label']); ?></dd>
+                                </div>
+                            <?php endforeach; ?>
+                        </dl>
+                    <?php endif; ?>
+
+                    <?php if ($cta) : ?>
+                        <button
+                            type="button"
+                            class="js-open-enquiry-modal mt-8 inline-block bg-gold text-white text-base font-medium px-5 py-2 rounded-lg">
+                            <span><?php echo esc_html($cta); ?></span>
+                        </button>
+                    <?php endif; ?>
+                </div>
             <?php endif; ?>
-        </div>
 
         <!-- Hero form -->
         <div id="enquire" class="bg-[#F0F6FB] rounded-xl shadow-xl p-6 sm:p-8 scroll-mt-28 max-w-lg mx-auto">
@@ -99,7 +139,7 @@ $features  = get_field('feature_strip') ?: array();
                 $b_base  = (!$is_last && $i % 2 === 0) ? 'border-r-1'    : 'border-r-0';
                 $b_md    = (!$is_last && $i % 3 !== 2) ? 'md:border-r-1' : 'md:border-r-0';
                 $b_lg    = (!$is_last && $i % 6 !== 5) ? 'lg:border-r-1' : 'lg:border-r-0';
-                ?>
+            ?>
                 <li class="flex flex-col items-center gap-2 border-[#19124B] <?php echo $b_base . ' ' . $b_md . ' ' . $b_lg; ?> px-3">
                     <?php if (!empty($f['feature_icon'])) : ?>
                         <img src="<?php echo esc_url($f['feature_icon']['url']); ?>" alt="" class="w-14 h-14">
