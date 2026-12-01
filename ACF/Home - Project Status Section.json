@@ -1,0 +1,498 @@
+[
+    {
+        "key": "group_status_section",
+        "title": "Home - Project Status Section",
+        "fields": [
+            {
+                "key": "field_ss_tab_heading",
+                "label": "Heading",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0
+            },
+            {
+                "key": "field_ss_eyebrow",
+                "label": "Eyebrow Text",
+                "name": "status_eyebrow",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Explore projects by project status",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_ss_heading",
+                "label": "Heading",
+                "name": "status_heading",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Find Projects Based On Your Timeline",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_ss_intro",
+                "label": "Intro Text",
+                "name": "status_intro",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "rows": 3,
+                "new_lines": "",
+                "default_value": "Whether you want to move soon or plan ahead, explore projects based on their current development stage.",
+                "maxlength": "",
+                "placeholder": ""
+            },
+            {
+                "key": "field_ss_tab_projects",
+                "label": "Categories & Projects",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0
+            },
+            {
+                "key": "field_ss_categories",
+                "label": "Categories (Level 1 Tabs)",
+                "name": "status_categories",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "Each category becomes a top-level tab (e.g. Apartments, Plots, Villas).",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "min": 1,
+                "max": 6,
+                "button_label": "Add Category",
+                "collapsed": "field_ss_cat_label",
+                "rows_per_page": 20,
+                "sub_fields": [
+                    {
+                        "key": "field_ss_cat_label",
+                        "label": "Tab Label",
+                        "name": "category_label",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 1,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_ss_categories"
+                    },
+                    {
+                        "key": "field_ss_projects",
+                        "label": "Projects (Level 2 Tabs)",
+                        "name": "projects",
+                        "aria-label": "",
+                        "type": "repeater",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "layout": "block",
+                        "min": 0,
+                        "max": 0,
+                        "button_label": "Add Project",
+                        "collapsed": "field_ss_proj_title",
+                        "rows_per_page": 20,
+                        "sub_fields": [
+                            {
+                                "key": "field_ss_proj_title",
+                                "label": "Project Name",
+                                "name": "project_title",
+                                "aria-label": "",
+                                "type": "text",
+                                "instructions": "",
+                                "required": 1,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "50",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "maxlength": "",
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": "",
+                                "parent_repeater": "field_ss_projects"
+                            },
+                            {
+                                "key": "field_ss_proj_location",
+                                "label": "Location",
+                                "name": "project_location",
+                                "aria-label": "",
+                                "type": "text",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "50",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "maxlength": "",
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": "",
+                                "parent_repeater": "field_ss_projects"
+                            },
+                            {
+                                "key": "field_ss_proj_developer",
+                                "label": "Developer Name",
+                                "name": "project_developer",
+                                "aria-label": "",
+                                "type": "text",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "50",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "maxlength": "",
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": "",
+                                "parent_repeater": "field_ss_projects"
+                            },
+                            {
+                                "key": "field_ss_proj_url",
+                                "label": "Project URL",
+                                "name": "project_url",
+                                "aria-label": "",
+                                "type": "url",
+                                "instructions": "Leave empty if the project has no page yet.",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "50",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "placeholder": "",
+                                "parent_repeater": "field_ss_projects"
+                            },
+                            {
+                                "key": "field_ss_proj_text",
+                                "label": "Description",
+                                "name": "project_text",
+                                "aria-label": "",
+                                "type": "textarea",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "rows": 3,
+                                "new_lines": "",
+                                "default_value": "",
+                                "maxlength": "",
+                                "placeholder": "",
+                                "parent_repeater": "field_ss_projects"
+                            },
+                            {
+                                "key": "field_ss_stats",
+                                "label": "Stats",
+                                "name": "project_stats",
+                                "aria-label": "",
+                                "type": "repeater",
+                                "instructions": "Up to 4 label \/ value pairs, e.g. RERA - Approved.",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "layout": "table",
+                                "min": 0,
+                                "max": 4,
+                                "button_label": "Add Stat",
+                                "rows_per_page": 20,
+                                "collapsed": "",
+                                "sub_fields": [
+                                    {
+                                        "key": "field_ss_stat_label",
+                                        "label": "Label",
+                                        "name": "stat_label",
+                                        "aria-label": "",
+                                        "type": "text",
+                                        "instructions": "",
+                                        "required": false,
+                                        "conditional_logic": false,
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "default_value": "",
+                                        "maxlength": "",
+                                        "placeholder": "",
+                                        "prepend": "",
+                                        "append": "",
+                                        "parent_repeater": "field_ss_stats"
+                                    },
+                                    {
+                                        "key": "field_ss_stat_value",
+                                        "label": "Value",
+                                        "name": "stat_value",
+                                        "aria-label": "",
+                                        "type": "text",
+                                        "instructions": "",
+                                        "required": false,
+                                        "conditional_logic": false,
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "default_value": "",
+                                        "maxlength": "",
+                                        "placeholder": "",
+                                        "prepend": "",
+                                        "append": "",
+                                        "parent_repeater": "field_ss_stats"
+                                    }
+                                ],
+                                "parent_repeater": "field_ss_projects"
+                            }
+                        ],
+                        "parent_repeater": "field_ss_categories"
+                    }
+                ]
+            },
+            {
+                "key": "field_ss_tab_guidance",
+                "label": "Guidance Banner",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0
+            },
+            {
+                "key": "field_ss_g_icon",
+                "label": "Icon",
+                "name": "guidance_icon",
+                "aria-label": "",
+                "type": "image",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "return_format": "array",
+                "preview_size": "thumbnail",
+                "library": "all",
+                "mime_types": "svg, png, jpg, webp",
+                "min_width": 0,
+                "min_height": 0,
+                "min_size": 0,
+                "max_width": 0,
+                "max_height": 0,
+                "max_size": 0
+            },
+            {
+                "key": "field_ss_g_eyebrow",
+                "label": "Eyebrow",
+                "name": "guidance_eyebrow",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Guidance",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_ss_g_title",
+                "label": "Title",
+                "name": "guidance_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Your Complete Guide to Buy Property",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_ss_g_text",
+                "label": "Text",
+                "name": "guidance_text",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "rows": 2,
+                "new_lines": "",
+                "default_value": "A guide covering everything you need to know before buying the right property.",
+                "maxlength": "",
+                "placeholder": ""
+            },
+            {
+                "key": "field_ss_g_buttons",
+                "label": "Buttons",
+                "name": "guidance_buttons",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "table",
+                "min": 0,
+                "max": 3,
+                "button_label": "Add Button",
+                "rows_per_page": 20,
+                "collapsed": "",
+                "sub_fields": [
+                    {
+                        "key": "field_ss_g_btn_link",
+                        "label": "Button Link",
+                        "name": "button_link",
+                        "aria-label": "",
+                        "type": "link",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "array",
+                        "parent_repeater": "field_ss_g_buttons"
+                    }
+                ]
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "page_type",
+                    "operator": "==",
+                    "value": "front_page"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": 0
+    }
+]

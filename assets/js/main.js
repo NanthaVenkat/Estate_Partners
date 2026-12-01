@@ -333,13 +333,21 @@
         function fill(group, items) {
           var box = root.querySelector('[data-filter-group="' + group + '"]');
           if (!box) return;
-          items.forEach(function (it) {
-            box.appendChild(buildChip(group, it[0], it[1]));
-          });
-          // hide the whole section when no card has this data
+          var hasServerChips = !!box.querySelector(
+            'input[data-filter="' + group + '"]',
+          );
+          if (!hasServerChips) {
+            items.forEach(function (it) {
+              box.appendChild(buildChip(group, it[0], it[1]));
+            });
+          }
+          // hide the whole section only when neither PHP nor cards provided chips
           var section = box.closest("[data-filter-section]");
           if (section)
-            section.setAttribute("data-has", items.length ? "1" : "0");
+            section.setAttribute(
+              "data-has",
+              hasServerChips || items.length ? "1" : "0",
+            );
         }
 
         fill(
@@ -486,7 +494,7 @@
             );
             if (
               !s.amenities.every(function (a) {
-                return have.indexOf(a) > -1;
+                return have.indexOf(a.toLowerCase()) > -1;
               })
             )
               return false;

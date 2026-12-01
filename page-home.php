@@ -295,9 +295,9 @@ $img_uri = get_template_directory_uri() . '/assets/images';
                                     <?php
                                     // Location chips under the search bar, per tab. Keys must match your property_type slugs.
                                     $tab_locations = array(
-                                        'plots'      => array('Kalapatti', 'Vellalore', 'Thudiyalur', 'Sulur', 'Idikarai'),
-                                        'apartments' => array('Ganapathy', 'Saravanampatti', 'Vadavalli', 'Peelamedu', 'RS Puram'),
-                                        'villas'     => array('Kalapatti', 'Kannampalayam', 'Ramanathapuram', 'Saravanampatti'),
+                                        'plots'      => array('Kalapatti', 'Vellalore', 'Thudiyalur'),
+                                        'apartments' => array('Ganapathy', 'Saravanampatti', 'Vadavalli'),
+                                        'villas'     => array('Kalapatti', 'Kannampalayam', 'Ramanathapuram'),
                                     );
                                     $tab_keys  = array_keys($search_tabs);          // $search_tabs is your existing array
                                     $first_tab = $tab_keys ? $tab_keys[0] : '';
@@ -328,7 +328,6 @@ $img_uri = get_template_directory_uri() . '/assets/images';
                                         <div class="relative flex flex-col gap-3 rounded-xl bg-white p-3 shadow-lg sm:flex-row sm:items-center sm:p-4">
 
                                             <!-- Location block stays the same -->
-
                                             <div class="flex min-w-0 flex-1 items-center gap-3 rounded-lg border border-ink-line px-4 sm:border-0 sm:px-2">
                                                 <i class="fa-solid fa-magnifying-glass text-sm text-[#6B6B6B]" aria-hidden="true"></i>
                                                 <label for="home-search" class="sr-only"><?php esc_html_e('Search by project or location', $td); ?></label>

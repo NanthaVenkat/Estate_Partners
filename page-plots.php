@@ -72,7 +72,7 @@ PLOT',         'text' => 'Pay the booking amount and complete the required booki
 <main>
 
     <!-- ======================= HERO ======================= -->
-    <section class="relative isolate">
+    <section class="relative isolate xl:pb-14">
         <div class="absolute inset-0 -z-10">
             <img src="https://estatepartners.in/wp-content/uploads/2026/11/aara-enclave-1.png" alt="Aara enclave apartments in Ganapathy" class="w-full h-full object-cover" />
             <!-- <div class="absolute inset-0 bg-gradient-to-r from-[#131313]/80 via-[#131313]/50 to-[#131313]/20 opacity-5"></div> -->
@@ -126,7 +126,7 @@ PLOT',         'text' => 'Pay the booking amount and complete the required booki
     </section>
 
     <!-- Feature strip -->
-    <section class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 xl:-mt-14 py-12 xl:py-0">
+    <section class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 xl:-mt-18 py-12 xl:py-0">
         <ul class="bg-white rounded-xl xl:rounded-full shadow-lg border border-ink-line grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 p-5 text-center text-base">
             <li class="flex flex-col items-center gap-2 border-[#19124B] border-r-1 px-3"><img src="https://estatepartners.in/wp-content/uploads/2026/10/about-icons-28.svg" alt="" class="w-14 h-14">Clear Legal Documentation</li>
             <li class="flex flex-col items-center gap-2 border-[#19124B] md:border-r-1 px-3"><img src="https://estatepartners.in/wp-content/uploads/2026/10/apartment-page-16.svg" alt="" class="w-14 h-14">Premium Residential Plots</li>

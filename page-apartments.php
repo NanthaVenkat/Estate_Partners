@@ -23,10 +23,10 @@ get_template_part('template-parts/property-landing/styles');
 <main>
 
     <?php
-    get_template_part('template-parts/property-landing/hero');
-    get_template_part('template-parts/property-landing/feature-strip');
+    get_template_part('template-parts/property-landing/hero'); //
+    get_template_part('template-parts/property-landing/feature-strip'); //
     get_template_part('template-parts/property-landing/sticky-tabs');
-    get_template_part('template-parts/property-landing/overview');
+    get_template_part('template-parts/property-landing/overview'); 
     get_template_part('template-parts/property-landing/about');
     get_template_part('template-parts/property-landing/investment-location');
     get_template_part('template-parts/property-landing/location-advantage');

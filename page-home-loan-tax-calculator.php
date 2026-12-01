@@ -15,7 +15,7 @@
 
 get_header();
 
-$td   = 'your-theme-textdomain';
+$td   = 'vnk-theme-textdomain';
 $home = home_url('/');
 
 /* ------------------------------------------------------------------ *

@@ -1,0 +1,84 @@
+[
+  {
+    "key": "group_project_page_overview",
+    "title": "Project Page - Overview",
+    "fields": [
+      {
+        "key": "field_po_title",
+        "label": "Title",
+        "name": "overview_title",
+        "type": "text",
+        "default_value": "Infinium Altitude - Project Overview"
+      },
+      {
+        "key": "field_po_text",
+        "label": "Description",
+        "name": "overview_text",
+        "type": "textarea",
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_po_cards",
+        "label": "Overview Cards",
+        "name": "overview_cards",
+        "type": "repeater",
+        "instructions": "Icon cards shown under the description (6 fit one row on large screens).",
+        "layout": "block",
+        "min": 0,
+        "max": 12,
+        "button_label": "Add Card",
+        "collapsed": "field_po_card_heading",
+        "sub_fields": [
+          {
+            "key": "field_po_card_icon",
+            "label": "Icon",
+            "name": "card_icon",
+            "type": "image",
+            "return_format": "array",
+            "preview_size": "thumbnail",
+            "library": "all",
+            "mime_types": "svg, png, jpg, webp",
+            "wrapper": { "width": "30" },
+            "parent": "field_po_cards"
+          },
+          {
+            "key": "field_po_card_heading",
+            "label": "Heading",
+            "name": "card_heading",
+            "type": "text",
+            "wrapper": { "width": "70" },
+            "parent": "field_po_cards"
+          },
+          {
+            "key": "field_po_card_text",
+            "label": "Text",
+            "name": "card_text",
+            "type": "text",
+            "wrapper": { "width": "70" },
+            "parent": "field_po_cards"
+          }
+        ]
+      }
+    ],
+    "location": [
+      [
+        { "param": "page_template", "operator": "==", "value": "page-apartments.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-villas.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-plots.php" }
+      ]
+    ],
+    "menu_order": 1,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": ""
+  }
+]

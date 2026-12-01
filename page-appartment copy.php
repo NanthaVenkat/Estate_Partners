@@ -72,7 +72,7 @@ HOME',         'text' => ' Pay the booking amount and complete the required boo
 <main>
 
     <!-- ======================= HERO ======================= -->
-    <section class="relative isolate">
+    <section class="relative isolate xl:pb-14">
         <div class="absolute inset-0 -z-10">
             <img src="https://estatepartners.in/wp-content/uploads/2026/10/apartment-page-1-scaled.jpg" alt="Infinium Altitude apartments in Ganapathy" class="w-full h-full object-cover" />
             <div class="absolute inset-0 bg-gradient-to-r from-[#131313]/80 via-[#131313]/50 to-[#131313]/20"></div>
@@ -109,7 +109,7 @@ HOME',         'text' => ' Pay the booking amount and complete the required boo
             </div>
 
             <!-- Hero form -->
-            <div id="enquire" class="bg-[#F0F6FB] rounded-xl shadow-xl p-6 sm:p-8 scroll-mt-28">
+            <div id="enquire" class="bg-[#F0F6FB] rounded-xl shadow-xl p-6 sm:p-8 scroll-mt-28 max-w-lg mx-auto">
                 <h2 class="font-prata text-2xl text-[#302F5A] text-center">Get Lowest Price &amp; Availability</h2>
                 <p class="text-sm text-center mt-1 mb-5">Our property expert will get in touch with you</p>
                 <?php echo do_shortcode('[wpforms id="41"]'); ?>
@@ -124,7 +124,7 @@ HOME',         'text' => ' Pay the booking amount and complete the required boo
     </section>
 
     <!-- Feature strip -->
-    <section class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 xl:-mt-14 py-12 xl:py-0">
+    <section class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 xl:-mt-18 py-12 xl:py-0">
         <ul class="bg-white rounded-xl xl:rounded-full shadow-lg border border-ink-line grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 p-5 text-center text-base">
             <li class="flex flex-col items-center gap-2 border-[#19124B] border-r-1 px-3"><img src="https://estatepartners.in/wp-content/uploads/2026/10/about-icons-28.svg" alt="" class="w-14 h-14">Clear Legal Documentation</li>
             <li class="flex flex-col items-center gap-2 border-[#19124B] md:border-r-1 px-3"><img src="https://estatepartners.in/wp-content/uploads/2026/10/apartment-page-16.svg" alt="" class="w-14 h-14">Premium Apartments</li>

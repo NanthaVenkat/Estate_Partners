@@ -109,9 +109,24 @@ $head = 'text-[#404042] px-4 py-2 rounded-sm bg-[#FCF7F3] mb-4';
         <div class="flex flex-wrap gap-3" data-filter-group="location"></div>
     </div>
 
-    <!-- Amenities (chips built by JS from the cards) -->
+    <!-- Amenities (all published posts from the Amenity CPT) -->
+    <?php $amenities_query = function_exists('ep_get_amenities') ? ep_get_amenities() : null; ?>
     <div data-filter-section>
         <p class="<?php echo esc_attr($head); ?>">Amenities</p>
-        <div class="flex flex-wrap gap-3" data-filter-group="amenities"></div>
+        <div class="flex flex-wrap gap-3" data-filter-group="amenities">
+            <?php if ($amenities_query && $amenities_query->have_posts()) : ?>
+                <?php while ($amenities_query->have_posts()) : $amenities_query->the_post();
+                    $amenity_title = wp_strip_all_tags(get_the_title());
+                    $amenity_value = function_exists('mb_strtolower') ? mb_strtolower($amenity_title, 'UTF-8') : strtolower($amenity_title);
+                ?>
+                    <label class="relative">
+                        <input type="checkbox" class="peer sr-only" data-filter="amenities"
+                            value="<?php echo esc_attr($amenity_value); ?>">
+                        <span class="<?php echo esc_attr($chip); ?>"><?php echo esc_html($amenity_title); ?></span>
+                    </label>
+                <?php endwhile; ?>
+                <?php wp_reset_postdata(); ?>
+            <?php endif; ?>
+        </div>
     </div>
 </aside>

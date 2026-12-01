@@ -294,12 +294,52 @@ function estatepartners_project_search_tokens($raw)
         return array();
     }
     $stop  = array(
-        'land', 'lands', 'plot', 'plots', 'site', 'sites', 'layout', 'layouts',
-        'flat', 'flats', 'apartment', 'apartments', 'apt', 'villa', 'villas',
-        'house', 'houses', 'on', 'in', 'at', 'for', 'near', 'the', 'a', 'an',
-        'of', 'to', 'with', 'and', 'from', 'coimbatore', 'cbe', 'kovai',
-        'buy', 'sale', 'sell', 'find', 'me', 'my', 'best', 'new', 'project',
-        'projects', 'property', 'properties', 'residential',
+        'land',
+        'lands',
+        'plot',
+        'plots',
+        'site',
+        'sites',
+        'layout',
+        'layouts',
+        'flat',
+        'flats',
+        'apartment',
+        'apartments',
+        'apt',
+        'villa',
+        'villas',
+        'house',
+        'houses',
+        'on',
+        'in',
+        'at',
+        'for',
+        'near',
+        'the',
+        'a',
+        'an',
+        'of',
+        'to',
+        'with',
+        'and',
+        'from',
+        'coimbatore',
+        'cbe',
+        'kovai',
+        'buy',
+        'sale',
+        'sell',
+        'find',
+        'me',
+        'my',
+        'best',
+        'new',
+        'project',
+        'projects',
+        'property',
+        'properties',
+        'residential',
     );
 
     return array_values(array_unique(array_diff($words, $stop)));
@@ -435,7 +475,8 @@ add_action('wp_ajax_ep_search_suggest', 'estatepartners_ajax_project_search_sugg
 add_action('wp_ajax_nopriv_ep_search_suggest', 'estatepartners_ajax_project_search_suggest');
 
 // 1. Register Projects Custom Post Type
-function register_projects_cpt() {
+function register_projects_cpt()
+{
     register_post_type('project', array(
         'labels' => array(
             'name'          => 'Projects',
@@ -509,7 +550,8 @@ function register_projects_cpt() {
 add_action('init', 'register_projects_cpt');
 
 
-function register_project_taxonomies() {
+function register_project_taxonomies()
+{
     // 1. Property Type Taxonomy
     register_taxonomy('property_type', array('project', 'nriguidence'), array(
         'labels' => array(
@@ -593,12 +635,12 @@ function register_project_taxonomies() {
             'slug' => 'buyers-guide-category',
         ),
     ));
-
 }
 add_action('init', 'register_project_taxonomies');
 
 // Get count of projects in a property_type term (by slug)
-function ep_get_type_count($slug) {
+function ep_get_type_count($slug)
+{
     $term = get_term_by('slug', $slug, 'property_type');
     return ($term && !is_wp_error($term)) ? (int) $term->count : 0;
 }
@@ -610,87 +652,83 @@ add_shortcode('type_count', function ($atts) {
 });
 
 
-    /* =====================================================================
- * PART 1 - functions.php  (paste into your theme's functions.php)
- * ===================================================================== */
+// Change these two if your taxonomy differs.
+const EP_PROJECT_TAX = 'property_type';
+const EP_PER_PAGE    = 12;
 
-    // Change these two if your taxonomy differs.
-    const EP_PROJECT_TAX = 'property_type';
-    const EP_PER_PAGE    = 12;
+/**
+ * Renders the cards grid + pagination. Used for the first page load AND by AJAX,
+ * so both always output identical markup.
+ */
+function ep_render_projects($paged = 1, $type = '')
+{
+    $args = array(
+        'post_type'      => 'project',
+        'posts_per_page' => EP_PER_PAGE,
+        'paged'          => max(1, (int) $paged),
+    );
 
-    /**
-     * Renders the cards grid + pagination. Used for the first page load AND by AJAX,
-     * so both always output identical markup.
-     */
-    function ep_render_projects($paged = 1, $type = '')
-    {
-        $args = array(
-            'post_type'      => 'project',
-            'posts_per_page' => EP_PER_PAGE,
-            'paged'          => max(1, (int) $paged),
+    if ($type && $type !== 'all') {
+        $type_slug = sanitize_title($type);
+        $type_terms = array(
+            'apartment'  => array('apartment', 'apartments'),
+            'apartments' => array('apartment', 'apartments'),
+            'villa'      => array('villa', 'villas'),
+            'villas'     => array('villa', 'villas'),
+            'plot'       => array('plot', 'plots'),
+            'plots'      => array('plot', 'plots'),
         );
 
-        if ($type && $type !== 'all') {
-            $type_slug = sanitize_title($type);
-            $type_terms = array(
-                'apartment'  => array('apartment', 'apartments'),
-                'apartments' => array('apartment', 'apartments'),
-                'villa'      => array('villa', 'villas'),
-                'villas'     => array('villa', 'villas'),
-                'plot'       => array('plot', 'plots'),
-                'plots'      => array('plot', 'plots'),
-            );
-
-            $args['tax_query'] = array(array(
-                'taxonomy' => EP_PROJECT_TAX,
-                'field'    => 'slug',
-                'terms'    => isset($type_terms[$type_slug]) ? $type_terms[$type_slug] : array($type_slug),
-            ));
-        }
-
-        $properties = new WP_Query($args);
-
-        echo '<div class="project-pannel-wrr grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">';
-        if ($properties->have_posts()) {
-            while ($properties->have_posts()) {
-                $properties->the_post();
-                get_template_part('template-parts/template-properties-card');
-            }
-            wp_reset_postdata();
-        } else {
-            echo '<p class="col-span-full text-center text-[#444444]">No projects found.</p>';
-        }
-        echo '</div>';
-
-        if ($properties->max_num_pages > 1) {
-            echo '<nav class="pagination mt-12 flex justify-center" aria-label="Projects pagination">';
-            echo paginate_links(array(
-                'base'      => '%_%', // no get_pagenum_link(), so it works inside admin-ajax too
-                'format'    => '?page=%#%',
-                'current'   => max(1, (int) $paged),
-                'total'     => $properties->max_num_pages,
-                'prev_text' => '<i class="fa-solid fa-chevron-left"></i> Previous',
-                'next_text' => 'Next <i class="fa-solid fa-chevron-right"></i>',
-                'type'      => 'list',
-            ));
-            echo '</nav>';
-        }
+        $args['tax_query'] = array(array(
+            'taxonomy' => EP_PROJECT_TAX,
+            'field'    => 'slug',
+            'terms'    => isset($type_terms[$type_slug]) ? $type_terms[$type_slug] : array($type_slug),
+        ));
     }
 
-    // AJAX endpoint (logged-in and guests)
-    function ep_ajax_load_projects()
-    {
-        check_ajax_referer('ep_projects_nonce', 'nonce');
+    $properties = new WP_Query($args);
 
-        $paged = isset($_POST['paged']) ? absint($_POST['paged']) : 1;
-        $type  = isset($_POST['type']) ? sanitize_text_field(wp_unslash($_POST['type'])) : '';
-
-        ob_start();
-        ep_render_projects($paged, $type);
-        wp_send_json_success(array('html' => ob_get_clean()));
+    echo '<div class="project-pannel-wrr grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">';
+    if ($properties->have_posts()) {
+        while ($properties->have_posts()) {
+            $properties->the_post();
+            get_template_part('template-parts/template-properties-card');
+        }
+        wp_reset_postdata();
+    } else {
+        echo '<p class="col-span-full text-center text-[#444444]">No projects found.</p>';
     }
-    add_action('wp_ajax_ep_load_projects', 'ep_ajax_load_projects');
-    add_action('wp_ajax_nopriv_ep_load_projects', 'ep_ajax_load_projects');
+    echo '</div>';
+
+    if ($properties->max_num_pages > 1) {
+        echo '<nav class="pagination mt-12 flex justify-center" aria-label="Projects pagination">';
+        echo paginate_links(array(
+            'base'      => '%_%', // no get_pagenum_link(), so it works inside admin-ajax too
+            'format'    => '?page=%#%',
+            'current'   => max(1, (int) $paged),
+            'total'     => $properties->max_num_pages,
+            'prev_text' => '<i class="fa-solid fa-chevron-left"></i> Previous',
+            'next_text' => 'Next <i class="fa-solid fa-chevron-right"></i>',
+            'type'      => 'list',
+        ));
+        echo '</nav>';
+    }
+}
+
+// AJAX endpoint (logged-in and guests)
+function ep_ajax_load_projects()
+{
+    check_ajax_referer('ep_projects_nonce', 'nonce');
+
+    $paged = isset($_POST['paged']) ? absint($_POST['paged']) : 1;
+    $type  = isset($_POST['type']) ? sanitize_text_field(wp_unslash($_POST['type'])) : '';
+
+    ob_start();
+    ep_render_projects($paged, $type);
+    wp_send_json_success(array('html' => ob_get_clean()));
+}
+add_action('wp_ajax_ep_load_projects', 'ep_ajax_load_projects');
+add_action('wp_ajax_nopriv_ep_load_projects', 'ep_ajax_load_projects');
 
 /**
  * functions.php - helpers used by the property card.
@@ -787,7 +825,7 @@ add_action('init', function () {
             'all_items'          => 'All Amenities',
             'menu_name'          => 'Amenities',
         ),
-        'public'              => false, 
+        'public'              => false,
         'publicly_queryable'  => false,
         'exclude_from_search' => true,
         'show_ui'             => true,
@@ -824,13 +862,13 @@ function ep_get_amenities($args = array())
         'no_found_rows'  => true,
     );
 
-    // if (!empty($args['type'])) {
-    //     $q['tax_query'] = array(array(
-    //         'taxonomy' => 'property_type',
-    //         'field'    => 'slug',
-    //         'terms'    => (array) $args['type'],
-    //     ));
-    // }
+    if (!empty($args['type'])) {
+        $q['tax_query'] = array(array(
+            'taxonomy' => 'property_type',
+            'field'    => 'slug',
+            'terms'    => (array) $args['type'],
+        ));
+    }
 
     if (!empty($args['ids'])) {
         $q['post__in'] = array_map('absint', (array) $args['ids']);

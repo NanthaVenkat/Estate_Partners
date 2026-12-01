@@ -1,0 +1,208 @@
+[
+  {
+    "key": "group_project_page_hero",
+    "title": "Project Page - Hero & Feature Strip",
+    "fields": [
+      {
+        "key": "field_ph_tab_hero",
+        "label": "Hero",
+        "name": "",
+        "type": "tab",
+        "placement": "top",
+        "endpoint": 0
+      },
+      {
+        "key": "field_ph_bg",
+        "label": "Background Image",
+        "name": "hero_background",
+        "type": "image",
+        "return_format": "array",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_ph_logo",
+        "label": "Logo (above title)",
+        "name": "hero_logo",
+        "type": "image",
+        "instructions": "Optional. Small logo shown above the heading.",
+        "return_format": "array",
+        "preview_size": "thumbnail",
+        "library": "all"
+      },
+      {
+        "key": "field_ph_title",
+        "label": "Title (H1)",
+        "name": "hero_title",
+        "type": "text",
+        "default_value": "Premium 2, 3, 3.5 & 4 BHK Apartments in Ganapathy, Coimbatore"
+      },
+      {
+        "key": "field_ph_subtitle",
+        "label": "Subtitle",
+        "name": "hero_subtitle",
+        "type": "text",
+        "default_value": "DTCP & RERA APPROVED | 100% VAASTU COMPLIANT"
+      },
+      {
+        "key": "field_ph_stats",
+        "label": "Key Stats",
+        "name": "hero_stats",
+        "type": "repeater",
+        "instructions": "Up to 4 highlights, e.g. 4.13 / Acres, 232 / Units, 2 Towers / Premium Apartments, ₹1.01 Cr / Onwards.",
+        "layout": "table",
+        "min": 0,
+        "max": 4,
+        "button_label": "Add Stat",
+        "sub_fields": [
+          {
+            "key": "field_ph_stat_value",
+            "label": "Value",
+            "name": "stat_value",
+            "type": "text",
+            "parent": "field_ph_stats"
+          },
+          {
+            "key": "field_ph_stat_label",
+            "label": "Label",
+            "name": "stat_label",
+            "type": "text",
+            "parent": "field_ph_stats"
+          }
+        ]
+      },
+      {
+        "key": "field_ph_cta",
+        "label": "Button Text",
+        "name": "hero_cta_text",
+        "type": "text",
+        "instructions": "Opens the enquiry popup.",
+        "default_value": "Limited Apartments Available"
+      },
+      {
+        "key": "field_ph_tab_form",
+        "label": "Hero Form",
+        "name": "",
+        "type": "tab",
+        "placement": "top",
+        "endpoint": 0
+      },
+      {
+        "key": "field_ph_form_title",
+        "label": "Form Title",
+        "name": "hero_form_title",
+        "type": "text",
+        "default_value": "Get Lowest Price & Availability"
+      },
+      {
+        "key": "field_ph_form_text",
+        "label": "Form Sub Text",
+        "name": "hero_form_text",
+        "type": "text",
+        "default_value": "Our property expert will get in touch with you"
+      },
+      {
+        "key": "field_ph_form_shortcode",
+        "label": "Form Shortcode",
+        "name": "hero_form_shortcode",
+        "type": "text",
+        "instructions": "WPForms shortcode, e.g. [wpforms id=\"41\"]",
+        "default_value": "[wpforms id=\"41\"]"
+      },
+      {
+        "key": "field_ph_form_note",
+        "label": "Trust Line (below form)",
+        "name": "hero_form_note",
+        "type": "text",
+        "default_value": "100% Secure | Expert Assistance | Quick Response"
+      },
+      {
+        "key": "field_ph_actions",
+        "label": "Quick Action Buttons",
+        "name": "hero_actions",
+        "type": "repeater",
+        "instructions": "Small buttons under the form: Book Site Visit, Download Brochure, WhatsApp.",
+        "layout": "table",
+        "min": 0,
+        "max": 3,
+        "button_label": "Add Action",
+        "sub_fields": [
+          {
+            "key": "field_ph_act_icon",
+            "label": "Icon Classes",
+            "name": "action_icon",
+            "type": "text",
+            "instructions": "Font Awesome classes, e.g. fa-regular fa-calendar-check",
+            "parent": "field_ph_actions"
+          },
+          {
+            "key": "field_ph_act_link",
+            "label": "Link (title = button text)",
+            "name": "action_link",
+            "type": "link",
+            "return_format": "array",
+            "parent": "field_ph_actions"
+          }
+        ]
+      },
+      {
+        "key": "field_ph_tab_features",
+        "label": "Feature Strip",
+        "name": "",
+        "type": "tab",
+        "placement": "top",
+        "endpoint": 0
+      },
+      {
+        "key": "field_ph_features",
+        "label": "Features",
+        "name": "feature_strip",
+        "type": "repeater",
+        "instructions": "Icon + text items in the white strip under the hero (up to 6).",
+        "layout": "block",
+        "min": 0,
+        "max": 6,
+        "button_label": "Add Feature",
+        "sub_fields": [
+          {
+            "key": "field_ph_feat_icon",
+            "label": "Icon",
+            "name": "feature_icon",
+            "type": "image",
+            "return_format": "array",
+            "preview_size": "thumbnail",
+            "library": "all",
+            "mime_types": "svg, png, jpg, webp",
+            "parent": "field_ph_features"
+          },
+          {
+            "key": "field_ph_feat_text",
+            "label": "Text",
+            "name": "feature_text",
+            "type": "text",
+            "parent": "field_ph_features"
+          }
+        ]
+      }
+    ],
+    "location": [
+      [
+        { "param": "page_template", "operator": "==", "value": "page-apartments.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-villas.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-plots.php" }
+      ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": ""
+  }
+]
