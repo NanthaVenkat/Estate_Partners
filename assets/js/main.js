@@ -653,3 +653,117 @@ if (document.querySelector(".similar-projects-swiper")) {
     },
   });
 }
+
+/* ---------- Property page shared interactions ---------- */
+
+// Gallery swiper
+if (document.querySelector(".apartment-gallery-swiper") && window.Swiper) {
+  new Swiper(".apartment-gallery-swiper", {
+    slidesPerView: 1.15,
+    spaceBetween: 20,
+    grabCursor: true,
+    watchOverflow: true,
+    centeredSlides: true,
+    loop: true,
+    pagination: {
+      el: ".apartment-gallery-swiper .swiper-pagination",
+      clickable: true,
+    },
+    breakpoints: {
+      640: { slidesPerView: 2, spaceBetween: 24 },
+      1024: { slidesPerView: 1.5, spaceBetween: 28 },
+    },
+  });
+}
+
+// Process swiper
+if (document.querySelector(".process-swiper") && window.Swiper) {
+  new Swiper(".process-swiper", {
+    slidesPerView: 1.2,
+    spaceBetween: 0,
+    grabCursor: true,
+    watchOverflow: true,
+    breakpoints: {
+      640: { slidesPerView: 2 },
+      768: { slidesPerView: 3 },
+      1024: { slidesPerView: 4 },
+      1280: { slidesPerView: 6 },
+    },
+  });
+}
+
+// Tab system with IntersectionObserver active highlighting
+(function () {
+  var tabs = document.querySelectorAll('[data-tab]');
+
+  function setActiveTab(activeTab) {
+    tabs.forEach(function(tab) {
+      var active = tab === activeTab;
+      tab.classList.toggle('bg-gold', active);
+      tab.classList.toggle('text-white', active);
+      tab.classList.toggle('border-gold', active);
+      tab.classList.toggle('text-[#302F5A]', !active);
+      tab.classList.toggle('border-ink-line', !active);
+    });
+  }
+
+  if ('IntersectionObserver' in window && tabs.length) {
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (!entry.isIntersecting) return;
+        var activeTab = document.querySelector('[data-tab][href="#' + entry.target.id + '"]');
+        if (activeTab) setActiveTab(activeTab);
+      });
+    }, {
+      rootMargin: '-40% 0px -55% 0px'
+    });
+
+    tabs.forEach(function(tab) {
+      var section = document.querySelector(tab.getAttribute('href'));
+      if (section) observer.observe(section);
+    });
+  }
+})();
+
+// FAQ details toggle
+document.querySelectorAll('details').forEach(function(details) {
+  var plus = details.querySelector('.faq-plus');
+  var minus = details.querySelector('.faq-minus');
+  if (!plus || !minus) return;
+
+  function syncIcon() {
+    plus.classList.toggle('hidden', details.open);
+    minus.classList.toggle('hidden', !details.open);
+  }
+
+  syncIcon();
+  details.addEventListener('toggle', syncIcon);
+});
+
+// Accordion (specifications)
+var accordionHeader = document.getElementById('accordionHeader');
+var specificationsBody = document.getElementById('specificationsBody');
+var chevronIcon = document.getElementById('chevronIcon');
+
+if (accordionHeader && specificationsBody && chevronIcon) {
+  accordionHeader.addEventListener('click', function() {
+    var isCollapsed = specificationsBody.classList.contains('collapsed');
+
+    if (isCollapsed) {
+      specificationsBody.classList.remove('collapsed');
+      chevronIcon.classList.remove('rotated');
+      accordionHeader.setAttribute('aria-expanded', 'true');
+    } else {
+      specificationsBody.classList.add('collapsed');
+      chevronIcon.classList.add('rotated');
+      accordionHeader.setAttribute('aria-expanded', 'false');
+    }
+  });
+}
+
+// WPForms submit text
+var submitText = document.getElementById('wpforms-submit-41');
+if (submitText) {
+  submitText.innerText = 'Get Lowest Price';
+  console.log(submitText.innerText);
+}

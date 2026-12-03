@@ -1,0 +1,77 @@
+[
+  {
+    "key": "group_project_page_supported_by",
+    "title": "Project Page - Supported By",
+    "fields": [
+      {
+        "key": "field_sb_tab_content",
+        "label": "Supported By Content",
+        "name": "",
+        "type": "tab",
+        "placement": "top",
+        "endpoint": 0
+      },
+      {
+        "key": "field_sb_small_heading",
+        "label": "Small Heading",
+        "name": "supportedby_small_heading",
+        "type": "text",
+        "default_value": "finanace"
+      },
+      {
+        "key": "field_sb_heading",
+        "label": "Heading (H2)",
+        "name": "supportedby_heading",
+        "type": "text",
+        "default_value": "Supported By"
+      },
+      {
+        "key": "field_sb_images",
+        "label": "Supported By Images",
+        "name": "supportedby_images",
+        "type": "repeater",
+        "instructions": "Logos of banks / financial institutions supporting the project.",
+        "layout": "block",
+        "min": 0,
+        "max": 8,
+        "button_label": "Add Image",
+        "collapsed": "field_sb_image",
+        "sub_fields": [
+          {
+            "key": "field_sb_image",
+            "label": "Image",
+            "name": "supportedby_image",
+            "type": "image",
+            "instructions": "Bank / finance partner logo.",
+            "return_format": "array",
+            "preview_size": "thumbnail",
+            "library": "all",
+            "parent": "field_sb_images"
+          }
+        ]
+      }
+    ],
+    "location": [
+      [
+        { "param": "page_template", "operator": "==", "value": "page-apartments.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-villas.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-plots.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-plots copy.php" }
+      ]
+    ],
+    "menu_order": 14,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": ""
+  }
+]

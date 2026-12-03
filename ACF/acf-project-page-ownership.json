@@ -1,0 +1,114 @@
+[
+  {
+    "key": "group_project_page_ownership",
+    "title": "Project Page - Ownership vs Investment",
+    "fields": [
+      {
+        "key": "field_ow_tab_content",
+        "label": "Ownership vs Investment Content",
+        "name": "",
+        "type": "tab",
+        "placement": "top",
+        "endpoint": 0
+      },
+      {
+        "key": "field_ow_small_heading",
+        "label": "Small Heading",
+        "name": "ownership_small_heading",
+        "type": "text",
+        "default_value": "Home vs Investment"
+      },
+      {
+        "key": "field_ow_heading",
+        "label": "Heading (H2)",
+        "name": "ownership_heading",
+        "type": "text",
+        "default_value": "Build Your Dream Home or Invest for Tomorrow"
+      },
+      {
+        "key": "field_ow_text",
+        "label": "Description",
+        "name": "ownership_text",
+        "type": "textarea",
+        "rows": 3,
+        "new_lines": "br",
+        "default_value": "Create the home you've always dreamed of or make a smart investment for a brighter future."
+      },
+      {
+        "key": "field_ow_card1_heading",
+        "label": "Card 1 Header (Navy)",
+        "name": "ownership_card1_heading",
+        "type": "text",
+        "default_value": "Build Your Home"
+      },
+      {
+        "key": "field_ow_card1_items",
+        "label": "Card 1 Items",
+        "name": "ownership_card1_items",
+        "type": "repeater",
+        "instructions": "Up to 4 checklist items for the first card.",
+        "layout": "block",
+        "min": 0,
+        "max": 4,
+        "button_label": "Add Item",
+        "collapsed": "field_ow_c1_item",
+        "sub_fields": [
+          {
+            "key": "field_ow_c1_item",
+            "label": "Item Text",
+            "name": "card1_item",
+            "type": "text",
+            "parent": "field_ow_card1_items"
+          }
+        ]
+      },
+      {
+        "key": "field_ow_card2_heading",
+        "label": "Card 2 Header (Gold)",
+        "name": "ownership_card2_heading",
+        "type": "text",
+        "default_value": "Invest for Future"
+      },
+      {
+        "key": "field_ow_card2_items",
+        "label": "Card 2 Items",
+        "name": "ownership_card2_items",
+        "type": "repeater",
+        "instructions": "Up to 4 checklist items for the second card.",
+        "layout": "block",
+        "min": 0,
+        "max": 4,
+        "button_label": "Add Item",
+        "collapsed": "field_ow_c2_item",
+        "sub_fields": [
+          {
+            "key": "field_ow_c2_item",
+            "label": "Item Text",
+            "name": "card2_item",
+            "type": "text",
+            "parent": "field_ow_card2_items"
+          }
+        ]
+      }
+    ],
+    "location": [
+      [
+        { "param": "page_template", "operator": "==", "value": "page-apartments.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-villas.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-plots.php" }
+      ]
+    ],
+    "menu_order": 12,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": ""
+  }
+]

@@ -692,6 +692,8 @@ financial arrangements, and legal checks relevant to your circumstances.</p>
 		</div>
 	</section>
 
+	<?php get_template_part('template-parts/property-landing-old/faq'); ?>
+
 	<!-- ======================= FAQ ======================= -->
 	<section class="bg-brand-cream py-16 sm:py-20">
 		<div class="<?php echo esc_attr($container); ?>">

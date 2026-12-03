@@ -1,0 +1,59 @@
+[
+  {
+    "key": "group_project_page_location_benefits",
+    "title": "Project Page - Location Benefits",
+    "fields": [
+      {
+        "key": "field_lb_tab_content",
+        "label": "Location Benefits Content",
+        "name": "",
+        "type": "tab",
+        "placement": "top",
+        "endpoint": 0
+      },
+      {
+        "key": "field_lb_heading",
+        "label": "Heading (H2)",
+        "name": "locationbenefits_heading",
+        "type": "text",
+        "default_value": "Location Benefits"
+      },
+      {
+        "key": "field_lb_text",
+        "label": "Description",
+        "name": "locationbenefits_text",
+        "type": "textarea",
+        "rows": 3,
+        "new_lines": "br",
+        "default_value": "Describe the location benefits and nearby landmarks here."
+      },
+      {
+        "key": "field_lb_map_url",
+        "label": "Google Maps Embed URL",
+        "name": "locationbenefits_map_url",
+        "type": "url",
+        "instructions": "Paste the Google Maps embed iframe src URL.",
+        "default_value": "https://www.google.com/maps/embed?pb=!1m13!1m8!1m3!1d4644.755859975757!2d77.02221!3d11.063585!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTHCsDAzJzQ5LjQiTiA3N8KwMDEnMjkuMyJF!5e1!3m2!1sen!2sin!4v1794394948275!5m2!1sen!2sin"
+      }
+    ],
+    "location": [
+      [
+        { "param": "page_template", "operator": "==", "value": "page-apartments.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-villas.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-plots.php" }
+      ]
+    ],
+    "menu_order": 10,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": ""
+  }
+]

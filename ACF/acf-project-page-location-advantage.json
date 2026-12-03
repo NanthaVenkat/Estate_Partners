@@ -1,0 +1,108 @@
+[
+  {
+    "key": "group_project_page_location_advantage",
+    "title": "Project Page - Location Advantage",
+    "fields": [
+      {
+        "key": "field_la_tab_content",
+        "label": "Location Advantage Content",
+        "name": "",
+        "type": "tab",
+        "placement": "top",
+        "endpoint": 0
+      },
+      {
+        "key": "field_la_image",
+        "label": "Image",
+        "name": "location_image",
+        "type": "image",
+        "instructions": "Image shown on the left (desktop) / top (mobile).",
+        "return_format": "array",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_la_small_heading",
+        "label": "Small Heading",
+        "name": "location_small_heading",
+        "type": "text",
+        "default_value": "Location Advantage"
+      },
+      {
+        "key": "field_la_heading",
+        "label": "Heading (H2)",
+        "name": "location_heading",
+        "type": "text",
+        "default_value": "Life & Connectivity"
+      },
+      {
+        "key": "field_la_scores",
+        "label": "Score Items",
+        "name": "location_scores",
+        "type": "repeater",
+        "instructions": "Up to 6 score categories (Connectivity, Education, Healthcare, etc.). Each has an icon, title, score out of 10 and description.",
+        "layout": "block",
+        "min": 0,
+        "max": 6,
+        "button_label": "Add Score",
+        "collapsed": "field_la_title",
+        "sub_fields": [
+          {
+            "key": "field_la_icon",
+            "label": "Icon",
+            "name": "score_icon",
+            "type": "image",
+            "instructions": "SVG/PNG icon for the category.",
+            "return_format": "array",
+            "preview_size": "thumbnail",
+            "library": "all",
+            "mime_types": "svg, png, jpg, webp",
+            "parent": "field_la_scores"
+          },
+          {
+            "key": "field_la_title",
+            "label": "Title",
+            "name": "score_title",
+            "type": "text",
+            "parent": "field_la_scores"
+          },
+          {
+            "key": "field_la_score",
+            "label": "Score (out of 10)",
+            "name": "score_value",
+            "type": "number",
+            "instructions": "Enter a number from 0 to 10. The progress bar width is score × 10%.",
+            "default_value": 8,
+            "parent": "field_la_scores"
+          },
+          {
+            "key": "field_la_desc",
+            "label": "Description",
+            "name": "score_desc",
+            "type": "text",
+            "parent": "field_la_scores"
+          }
+        ]
+      }
+    ],
+    "location": [
+      [
+        { "param": "page_template", "operator": "==", "value": "page-apartments.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-villas.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-plots.php" }
+      ]
+    ],
+    "menu_order": 4,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": ""
+  }
+]

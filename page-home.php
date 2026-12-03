@@ -1017,7 +1017,7 @@ $img_uri = get_template_directory_uri() . '/assets/images';
             </div>
 
             <div class="project-tab-wrr flex flex-wrap justify-center gap-3 reveal" role="tablist" aria-label="Project category">
-                <button type="button" class="project-tab active border border-white/30 rounded-full px-8 py-2 text-sm font-semibold tracking-wider" data-target="panel-all" data-type="all" role="tab" aria-selected="true">All Projects</button>
+                <button type="button" class="project-tab active border border-gold/30 bg-white rounded-full px-8 py-2 text-sm font-semibold tracking-wider" data-target="panel-all" data-type="all" role="tab" aria-selected="true">All Projects</button>
                 <button type="button" class="project-tab border border-gold/30 bg-white rounded-full px-8 py-2 text-sm font-semibold tracking-wider" data-target="apartment" data-type="apartment" role="tab" aria-selected="false">Apartments</button>
                 <button type="button" class="project-tab border border-gold/30 bg-white rounded-full px-8 py-2 text-sm font-semibold tracking-wider" data-target="villas" data-type="villas" role="tab" aria-selected="false">Villas</button>
                 <button type="button" class="project-tab border border-gold/30 bg-white rounded-full px-8 py-2 text-sm font-semibold tracking-wider" data-target="plots" data-type="plots" role="tab" aria-selected="false">Plots</button>

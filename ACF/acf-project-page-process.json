@@ -1,0 +1,98 @@
+[
+  {
+    "key": "group_project_page_process",
+    "title": "Project Page - Buyer Journey",
+    "fields": [
+      {
+        "key": "field_pr_tab_content",
+        "label": "Buyer Journey Content",
+        "name": "",
+        "type": "tab",
+        "placement": "top",
+        "endpoint": 0
+      },
+      {
+        "key": "field_pr_small_heading",
+        "label": "Small Heading",
+        "name": "process_small_heading",
+        "type": "text",
+        "default_value": "Process"
+      },
+      {
+        "key": "field_pr_heading",
+        "label": "Heading (H2)",
+        "name": "process_heading",
+        "type": "text",
+        "default_value": "Buyers Journey"
+      },
+      {
+        "key": "field_pr_text",
+        "label": "Description",
+        "name": "process_text",
+        "type": "textarea",
+        "rows": 3,
+        "new_lines": "br",
+        "default_value": "A simple, transparent approach designed to make your buying journey smooth and hassle-free."
+      },
+      {
+        "key": "field_pr_steps",
+        "label": "Process Steps",
+        "name": "process_steps",
+        "type": "repeater",
+        "instructions": "Up to 6 steps (icon, title, description). Each step is numbered automatically.",
+        "layout": "block",
+        "min": 0,
+        "max": 6,
+        "button_label": "Add Step",
+        "collapsed": "field_pr_title",
+        "sub_fields": [
+          {
+            "key": "field_pr_icon",
+            "label": "Icon",
+            "name": "step_icon",
+            "type": "image",
+            "instructions": "SVG/PNG icon for the step.",
+            "return_format": "array",
+            "preview_size": "thumbnail",
+            "library": "all",
+            "mime_types": "svg, png, jpg, webp",
+            "parent": "field_pr_steps"
+          },
+          {
+            "key": "field_pr_title",
+            "label": "Title",
+            "name": "step_title",
+            "type": "text",
+            "parent": "field_pr_steps"
+          },
+          {
+            "key": "field_pr_text",
+            "label": "Description",
+            "name": "step_text",
+            "type": "text",
+            "parent": "field_pr_steps"
+          }
+        ]
+      }
+    ],
+    "location": [
+      [
+        { "param": "page_template", "operator": "==", "value": "page-apartments.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-villas.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-plots.php" }
+      ]
+    ],
+    "menu_order": 11,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": ""
+  }
+]

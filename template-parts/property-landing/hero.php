@@ -22,7 +22,7 @@ $features  = get_field('feature_strip') ?: array();
         <div class="absolute inset-0 bg-gradient-to-r from-[#131313]/80 via-[#131313]/50 to-[#131313]/20"></div>
     </div>
     <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 grid xl:grid-cols-[1.2fr_0.8fr] gap-10 items-center">
-        <?php $is_plots_page = is_page_template('page-plots copy.php'); ?>
+        <?php $is_plots_page = is_page_template('page-plots.php') || is_page_template('page-plots copy.php'); ?>
 
             <?php if (! $is_plots_page) : ?>
                 <!-- 1st: Non page-plots.php (Light / White text) -->

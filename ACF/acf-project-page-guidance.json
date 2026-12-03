@@ -1,0 +1,99 @@
+[
+  {
+    "key": "group_project_page_guidance",
+    "title": "Project Page - Who Is It For",
+    "fields": [
+      {
+        "key": "field_gu_tab_content",
+        "label": "Who Is It For Content",
+        "name": "",
+        "type": "tab",
+        "placement": "top",
+        "endpoint": 0
+      },
+      {
+        "key": "field_gu_small_heading",
+        "label": "Small Heading (above H2)",
+        "name": "guidance_small_heading",
+        "type": "text",
+        "default_value": "Who Is It For"
+      },
+      {
+        "key": "field_gu_heading",
+        "label": "Main Heading (H2)",
+        "name": "guidance_heading",
+        "type": "text",
+        "default_value": "Who Is This Project For?"
+      },
+      {
+        "key": "field_gu_cards",
+        "label": "Buyer Cards",
+        "name": "guidance_cards",
+        "type": "repeater",
+        "instructions": "Up to 3 buyer profile cards (icon, title, description).",
+        "layout": "block",
+        "min": 0,
+        "max": 3,
+        "button_label": "Add Card",
+        "collapsed": "field_gu_title",
+        "sub_fields": [
+          {
+            "key": "field_gu_icon",
+            "label": "Icon",
+            "name": "card_icon",
+            "type": "image",
+            "instructions": "SVG/PNG icon shown beside the card.",
+            "return_format": "array",
+            "preview_size": "thumbnail",
+            "library": "all",
+            "mime_types": "svg, png, jpg, webp",
+            "parent": "field_gu_cards"
+          },
+          {
+            "key": "field_gu_title",
+            "label": "Title",
+            "name": "card_title",
+            "type": "text",
+            "parent": "field_gu_cards"
+          },
+          {
+            "key": "field_gu_text",
+            "label": "Description",
+            "name": "card_text",
+            "type": "text",
+            "parent": "field_gu_cards"
+          }
+        ]
+      },
+      {
+        "key": "field_gu_image",
+        "label": "Image",
+        "name": "guidance_image",
+        "type": "image",
+        "instructions": "Image shown on the right (desktop) / bottom (mobile).",
+        "return_format": "array",
+        "preview_size": "medium",
+        "library": "all"
+      }
+    ],
+    "location": [
+      [
+        { "param": "page_template", "operator": "==", "value": "page-apartments.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-villas.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-plots.php" }
+      ]
+    ],
+    "menu_order": 5,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": ""
+  }
+]

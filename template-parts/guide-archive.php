@@ -51,8 +51,7 @@ $guide_page_title   = $guide_current_term instanceof WP_Term
 									class="flex items-center justify-between rounded-lg px-[14px] py-[18px] text-sm font-semibold text-white no-underline transition-colors hover:bg-white hover:text-[#b5864d] <?php echo ($guide_current_term instanceof WP_Term && (int) $guide_current_term->term_id === (int) $guide_term->term_id) ? 'bg-white !text-[#b5864d]' : ''; ?>"
 									<?php echo ($guide_current_term instanceof WP_Term && (int) $guide_current_term->term_id === (int) $guide_term->term_id) ? 'aria-current="page"' : ''; ?>>
 									<span><?php echo esc_html($guide_term->name); ?></span>
-									<span aria-hidden="true"><?php echo $guide_arrow_svg; // phpcs:ignore WordPress.Security.EscapeOutput 
-																?></span>
+									<span aria-hidden="true"><?php echo $guide_arrow_svg; ?></span>
 								</a>
 							</li>
 						<?php endif; ?>
@@ -135,5 +134,3 @@ $guide_page_title   = $guide_current_term instanceof WP_Term
 		<?php endif; ?>
 	</section>
 </div>
-
-

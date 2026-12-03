@@ -1,0 +1,116 @@
+[
+  {
+    "key": "group_project_page_buyer_guidance",
+    "title": "Project Page - Buyer Guidance",
+    "fields": [
+      {
+        "key": "field_bg_tab_content",
+        "label": "Buyer Guidance Content",
+        "name": "",
+        "type": "tab",
+        "placement": "top",
+        "endpoint": 0
+      },
+      {
+        "key": "field_bg_small_heading",
+        "label": "Small Heading",
+        "name": "buyerguidance_small_heading",
+        "type": "text",
+        "default_value": "LATEST PRICE"
+      },
+      {
+        "key": "field_bg_heading",
+        "label": "Heading (H2)",
+        "name": "buyerguidance_heading",
+        "type": "text",
+        "default_value": "Get the Latest Price"
+      },
+      {
+        "key": "field_bg_text",
+        "label": "Description",
+        "name": "buyerguidance_text",
+        "type": "textarea",
+        "rows": 3,
+        "new_lines": "br",
+        "default_value": "Get the latest price, availability and project details."
+      },
+      {
+        "key": "field_bg_factors_heading",
+        "label": "Factors Heading",
+        "name": "buyerguidance_factors_heading",
+        "type": "text",
+        "default_value": "Prices can vary based on:"
+      },
+      {
+        "key": "field_bg_factors",
+        "label": "Price Factors",
+        "name": "buyerguidance_factors",
+        "type": "repeater",
+        "instructions": "Up to 6 factors (icon + text) that affect pricing.",
+        "layout": "block",
+        "min": 0,
+        "max": 6,
+        "button_label": "Add Factor",
+        "collapsed": "field_bg_factor_icon",
+        "sub_fields": [
+          {
+            "key": "field_bg_factor_icon",
+            "label": "Icon",
+            "name": "factor_icon",
+            "type": "image",
+            "instructions": "SVG/PNG icon for the factor.",
+            "return_format": "array",
+            "preview_size": "thumbnail",
+            "library": "all",
+            "mime_types": "svg, png, jpg, webp",
+            "parent": "field_bg_factors"
+          },
+          {
+            "key": "field_bg_factor_text",
+            "label": "Text",
+            "name": "factor_text",
+            "type": "text",
+            "parent": "field_bg_factors"
+          }
+        ]
+      },
+      {
+        "key": "field_bg_form_shortcode",
+        "label": "Enquiry Form Shortcode",
+        "name": "buyerguidance_form_shortcode",
+        "type": "text",
+        "instructions": "WPForms shortcode, e.g. [wpforms id=\"41\"]",
+        "default_value": "[wpforms id=\"41\"]"
+      },
+      {
+        "key": "field_bg_image",
+        "label": "Background Image",
+        "name": "buyerguidance_image",
+        "type": "image",
+        "instructions": "Background image shown on the right.",
+        "return_format": "array",
+        "preview_size": "medium",
+        "library": "all"
+      }
+    ],
+    "location": [
+      [
+        { "param": "page_template", "operator": "==", "value": "page-apartments.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-villas.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-plots.php" }
+      ]
+    ],
+    "menu_order": 13,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": ""
+  }
+]

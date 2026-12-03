@@ -688,7 +688,7 @@ function ep_render_projects($paged = 1, $type = '')
 
     $properties = new WP_Query($args);
 
-    echo '<div class="project-pannel-wrr grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">';
+    echo '<div class="project-pannel-wrr grid sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6">';
     if ($properties->have_posts()) {
         while ($properties->have_posts()) {
             $properties->the_post();

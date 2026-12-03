@@ -1,0 +1,74 @@
+[
+  {
+    "key": "group_project_page_gallery",
+    "title": "Project Page - Gallery",
+    "fields": [
+      {
+        "key": "field_ga_tab_content",
+        "label": "Gallery Content",
+        "name": "",
+        "type": "tab",
+        "placement": "top",
+        "endpoint": 0
+      },
+      {
+        "key": "field_ga_small_heading",
+        "label": "Small Heading",
+        "name": "gallery_small_heading",
+        "type": "text",
+        "default_value": "From Our Gallery"
+      },
+      {
+        "key": "field_ga_heading",
+        "label": "Heading (H2)",
+        "name": "gallery_heading",
+        "type": "text",
+        "default_value": "From Our Gallery"
+      },
+      {
+        "key": "field_ga_images",
+        "label": "Gallery Images",
+        "name": "gallery_images",
+        "type": "repeater",
+        "instructions": "Images shown in the gallery swiper (aspect 4:2).",
+        "layout": "block",
+        "min": 0,
+        "max": 20,
+        "button_label": "Add Image",
+        "collapsed": "field_ga_image",
+        "sub_fields": [
+          {
+            "key": "field_ga_image",
+            "label": "Image",
+            "name": "gallery_image",
+            "type": "image",
+            "instructions": "Gallery slide image.",
+            "return_format": "array",
+            "preview_size": "medium",
+            "library": "all",
+            "parent": "field_ga_images"
+          }
+        ]
+      }
+    ],
+    "location": [
+      [
+        { "param": "page_template", "operator": "==", "value": "page-apartments.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-villas.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-plots.php" }
+      ]
+    ],
+    "menu_order": 8,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": ""
+  }
+]

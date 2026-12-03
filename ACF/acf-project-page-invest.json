@@ -1,0 +1,121 @@
+[
+  {
+    "key": "group_project_page_invest",
+    "title": "Project Page - Why Invest",
+    "fields": [
+      {
+        "key": "field_iv_tab_content",
+        "label": "Why Invest Content",
+        "name": "",
+        "type": "tab",
+        "placement": "top",
+        "endpoint": 0
+      },
+      {
+        "key": "field_iv_heading",
+        "label": "Heading (H2)",
+        "name": "invest_heading",
+        "type": "text",
+        "default_value": "Why Invest in Ganapathy?"
+      },
+      {
+        "key": "field_iv_text",
+        "label": "Description",
+        "name": "invest_text",
+        "type": "textarea",
+        "rows": 4,
+        "new_lines": "br",
+        "default_value": "Describe why this location is a good investment. Mention connectivity, demand and growth potential."
+      },
+      {
+        "key": "field_iv_image",
+        "label": "Center Image",
+        "name": "invest_image",
+        "type": "image",
+        "instructions": "Image shown in the centre on desktop (first on mobile).",
+        "return_format": "array",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_iv_left_points",
+        "label": "Left Column Points",
+        "name": "invest_left_points",
+        "type": "repeater",
+        "instructions": "Points shown in the left column (right-aligned text, gold bar on right). Up to 3.",
+        "layout": "block",
+        "min": 0,
+        "max": 3,
+        "button_label": "Add Left Point",
+        "collapsed": "field_iv_left_title",
+        "sub_fields": [
+          {
+            "key": "field_iv_left_title",
+            "label": "Title",
+            "name": "left_title",
+            "type": "text",
+            "parent": "field_iv_left_points"
+          },
+          {
+            "key": "field_iv_left_text",
+            "label": "Text",
+            "name": "left_text",
+            "type": "textarea",
+            "rows": 3,
+            "new_lines": "",
+            "parent": "field_iv_left_points"
+          }
+        ]
+      },
+      {
+        "key": "field_iv_right_points",
+        "label": "Right Column Points",
+        "name": "invest_right_points",
+        "type": "repeater",
+        "instructions": "Points shown in the right column (left-aligned text, gold bar on left). Up to 3.",
+        "layout": "block",
+        "min": 0,
+        "max": 3,
+        "button_label": "Add Right Point",
+        "collapsed": "field_iv_right_title",
+        "sub_fields": [
+          {
+            "key": "field_iv_right_title",
+            "label": "Title",
+            "name": "right_title",
+            "type": "text",
+            "parent": "field_iv_right_points"
+          },
+          {
+            "key": "field_iv_right_text",
+            "label": "Text",
+            "name": "right_text",
+            "type": "textarea",
+            "rows": 3,
+            "new_lines": "",
+            "parent": "field_iv_right_points"
+          }
+        ]
+      }
+    ],
+    "location": [
+      [
+        { "param": "page_template", "operator": "==", "value": "page-apartments.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-villas.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-plots.php" }
+      ]
+    ],
+    "menu_order": 3,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": ""
+  }
+]

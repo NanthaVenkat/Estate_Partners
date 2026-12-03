@@ -1,0 +1,77 @@
+[
+  {
+    "key": "group_project_page_about",
+    "title": "Project Page - About",
+    "fields": [
+      {
+        "key": "field_ab_tab_content",
+        "label": "About Content",
+        "name": "",
+        "type": "tab",
+        "placement": "top",
+        "endpoint": 0
+      },
+      {
+        "key": "field_ab_image",
+        "label": "Image",
+        "name": "about_image",
+        "type": "image",
+        "instructions": "Image shown on the left (desktop) / top (mobile).",
+        "return_format": "array",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_ab_small_heading",
+        "label": "Small Heading (above H2)",
+        "name": "about_small_heading",
+        "type": "text",
+        "default_value": "Your Dream Home",
+        "instructions": "Small gold uppercase label above the main heading."
+      },
+      {
+        "key": "field_ab_heading",
+        "label": "Main Heading (H2)",
+        "name": "about_heading",
+        "type": "text",
+        "default_value": "Begins with the Right Foundation"
+      },
+      {
+        "key": "field_ab_text",
+        "label": "Description (Paragraphs)",
+        "name": "about_text",
+        "type": "textarea",
+        "rows": 6,
+        "new_lines": "br",
+        "default_value": "Describe the project here. Add details about location, scale, approvals and what makes it special for buyers and investors."
+      },
+      {
+        "key": "field_ab_button_text",
+        "label": "Button Text",
+        "name": "about_button_text",
+        "type": "text",
+        "default_value": "know more details",
+        "instructions": "Text for the enquiry button."
+      }
+    ],
+    "location": [
+      [
+        { "param": "page_template", "operator": "==", "value": "page-apartments.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-villas.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-plots.php" }
+      ]
+    ],
+    "menu_order": 2,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": ""
+  }
+]

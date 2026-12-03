@@ -1,0 +1,98 @@
+[
+  {
+    "key": "group_project_page_why_choose",
+    "title": "Project Page - Why Choose",
+    "fields": [
+      {
+        "key": "field_wc_tab_content",
+        "label": "Why Choose Content",
+        "name": "",
+        "type": "tab",
+        "placement": "top",
+        "endpoint": 0
+      },
+      {
+        "key": "field_wc_small_heading",
+        "label": "Small Heading",
+        "name": "why_small_heading",
+        "type": "text",
+        "default_value": "Why Us"
+      },
+      {
+        "key": "field_wc_heading",
+        "label": "Heading (H2)",
+        "name": "why_heading",
+        "type": "text",
+        "default_value": "Why Choose This Project"
+      },
+      {
+        "key": "field_wc_text",
+        "label": "Description",
+        "name": "why_text",
+        "type": "textarea",
+        "rows": 3,
+        "new_lines": "br",
+        "default_value": "Well-planned homes in prime locations, giving you the perfect foundation for a brighter future."
+      },
+      {
+        "key": "field_wc_cards",
+        "label": "Why Choose Cards",
+        "name": "why_cards",
+        "type": "repeater",
+        "instructions": "Up to 6 cards shown in a swiper-style grid (icon, title, description).",
+        "layout": "block",
+        "min": 0,
+        "max": 6,
+        "button_label": "Add Card",
+        "collapsed": "field_wc_title",
+        "sub_fields": [
+          {
+            "key": "field_wc_icon",
+            "label": "Icon",
+            "name": "card_icon",
+            "type": "image",
+            "instructions": "SVG/PNG icon shown in the gold circle.",
+            "return_format": "array",
+            "preview_size": "thumbnail",
+            "library": "all",
+            "mime_types": "svg, png, jpg, webp",
+            "parent": "field_wc_cards"
+          },
+          {
+            "key": "field_wc_title",
+            "label": "Title",
+            "name": "card_title",
+            "type": "text",
+            "parent": "field_wc_cards"
+          },
+          {
+            "key": "field_wc_text",
+            "label": "Description",
+            "name": "card_text",
+            "type": "text",
+            "parent": "field_wc_cards"
+          }
+        ]
+      }
+    ],
+    "location": [
+      [
+        { "param": "page_template", "operator": "==", "value": "page-apartments.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-villas.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-plots.php" }
+      ]
+    ],
+    "menu_order": 6,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": ""
+  }
+]
