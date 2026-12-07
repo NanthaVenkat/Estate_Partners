@@ -328,3 +328,32 @@ details[open] > summary .faq-minus {
 .pagination .page-numbers.dots {
     border: none;
 }
+
+.effetGradient,
+.effetGradient:hover,
+.js-open-enquiry-modal,
+.js-open-enquiry-modal:hover,
+button[type="submit"].wpforms-submit,
+button[type="submit"].wpforms-submit:hover {
+    background-image: linear-gradient(-45deg, #a15600, #eed3b0, #a15600, #eed3b0) !important;
+    background-size: 400% 400% !important;
+    -webkit-animation: Gradientbutton 3s ease infinite !important;
+    -moz-animation: Gradientbutton 3s ease infinite !important;
+    animation: Gradientbutton 3s ease infinite !important;
+    color: #fff !important;
+    border: none !important;
+}
+
+@keyframes Gradientbutton {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
