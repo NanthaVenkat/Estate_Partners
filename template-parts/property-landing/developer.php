@@ -8,8 +8,8 @@
                         alt="Infinium Realty" class="w-14" loading="lazy" />
                 </span>
                 <div>
-                    <p class="text-gold font-semibold uppercase text-xs tracking-wide">Developer</p>
-                    <h2 class="font-prata text-3xl text-[#302F5A]">Infinium Realty</h2>
+                    <p class="section-eyebrow">Developer</p>
+                    <h2 class="font-prata text-3xl text-navy">Infinium Realty</h2>
                 </div>
                 <p class="text-xs leading-relaxed">Infinium Realty focuses on developing premium residential properties
                     in Coimbatore, with projects designed around location, planning and long-term usability. Infinium
@@ -18,7 +18,7 @@
             </div>
 
             <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-12 mt-12">
-                <h2 class="font-semibold text-center sm:col-span-2 xl:col-span-3 text-3xl text-[#302F5A]">OTHER PROJECTS
+                <h2 class="font-semibold text-center sm:col-span-2 xl:col-span-3 text-3xl text-navy">OTHER PROJECTS
                 </h2>
                 <?php
                 $properties = new WP_Query(array(

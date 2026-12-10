@@ -26,7 +26,7 @@ $guide_page_title   = $guide_current_term instanceof WP_Term
 
 <div class="mx-auto my-[42px] grid max-w-[1440px] grid-cols-[350px_minmax(0,1fr)] gap-[30px] px-8 max-[1024px]:grid-cols-1">
 	<aside>
-		<div class="rounded-[18px] bg-[#2e2a5e] px-9 pt-9 pb-10 text-white">
+		<div class="rounded-[18px] bg-navy px-9 pt-9 pb-10 text-white">
 			<div class="mb-[26px] flex items-center gap-[22px]">
 				<span class="grid size-[62px] shrink-0 place-items-center rounded-xl bg-white text-[#b5864d]">
 					<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
@@ -60,8 +60,8 @@ $guide_page_title   = $guide_current_term instanceof WP_Term
 			<?php endif; ?>
 		</div>
 
-		<div class="mt-7 rounded-[18px] border border-[#ecd9c6] bg-[#fbf6f1] px-4 pt-7 pb-4">
-			<h2 class="mb-[22px] text-center font-prata text-2xl font-normal text-[#2e2a5e]">
+		<div class="mt-7 rounded-[18px] border border-[#ecd9c6] bg-cream px-4 pt-7 pb-4">
+			<h2 class="mb-[22px] text-center font-prata text-2xl font-normal text-navy">
 				<?php esc_html_e('Talk to our Experts for Guidance', 'estatepartners'); ?>
 			</h2>
 			<div class="rounded-[10px] border border-[#ecd9c6] bg-white p-4">
@@ -78,19 +78,19 @@ $guide_page_title   = $guide_current_term instanceof WP_Term
 					? get_the_excerpt()
 					: wp_trim_words(wp_strip_all_tags(get_the_content()), 32);
 				?>
-				<article <?php post_class('grid grid-cols-[200px_minmax(0,1fr)_40px] items-center gap-7 rounded-lg border border-[#ecd9c6] bg-[#fbf6f1] p-[14px_40px_14px_14px] max-[640px]:grid-cols-1 max-[640px]:p-[14px]'); ?>>
+				<article <?php post_class('grid grid-cols-[200px_minmax(0,1fr)_40px] items-center gap-7 rounded-lg border border-[#ecd9c6] bg-cream p-[14px_40px_14px_14px] max-[640px]:grid-cols-1 max-[640px]:p-[14px]'); ?>>
 					<a href="<?php the_permalink(); ?>" class="block h-[135px] overflow-hidden rounded-md bg-[#e8e1d9] max-[640px]:h-[180px]">
 						<?php if (has_post_thumbnail()) : ?>
 							<?php the_post_thumbnail('medium_large', array('class' => 'block h-full w-full object-cover')); ?>
 						<?php else : ?>
-							<span class="grid h-full w-full place-items-center text-4xl text-[#2e2a5e]" aria-hidden="true">
+							<span class="grid h-full w-full place-items-center text-4xl text-navy" aria-hidden="true">
 								<i class="fa-solid fa-book-open"></i>
 							</span>
 						<?php endif; ?>
 					</a>
 
 					<div class="min-w-0">
-						<span class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase text-[#b5864d]">
+						<span class="inline-flex items-center gap-2 text-xs font-semibold uppercase text-[#b5864d]">
 							<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
 								<rect x="3" y="5" width="18" height="16" rx="2" />
 								<path d="M3 10h18M8 3v4M16 3v4" />
@@ -98,12 +98,12 @@ $guide_page_title   = $guide_current_term instanceof WP_Term
 							<time datetime="<?php echo esc_attr(get_the_date(DATE_W3C)); ?>"><?php echo esc_html(get_the_date('M d, Y')); ?></time>
 						</span>
 						<h2 class="mt-[10px] mb-2 text-lg font-semibold">
-							<a href="<?php the_permalink(); ?>" class="text-[#2e2a5e] no-underline hover:text-[#b5864d]"><?php the_title(); ?></a>
+							<a href="<?php the_permalink(); ?>" class="text-navy no-underline hover:text-[#b5864d]"><?php the_title(); ?></a>
 						</h2>
 						<p class="m-0 line-clamp-3 text-[13px] leading-[1.5]"><?php echo esc_html($guide_excerpt); ?></p>
 					</div>
 
-					<a href="<?php the_permalink(); ?>" class="grid size-10 place-items-center justify-self-end rounded-full bg-[#2e2a5e] text-white max-[640px]:justify-self-end" aria-label="<?php echo esc_attr(get_the_title()); ?>">
+					<a href="<?php the_permalink(); ?>" class="grid size-10 place-items-center justify-self-end rounded-full bg-navy text-white max-[640px]:justify-self-end" aria-label="<?php echo esc_attr(get_the_title()); ?>">
 						<?php echo $guide_arrow_svg; // phpcs:ignore WordPress.Security.EscapeOutput 
 						?>
 					</a>
@@ -122,13 +122,13 @@ $guide_page_title   = $guide_current_term instanceof WP_Term
 			if ($guide_pagination) :
 			?>
 				<nav
-					class="mt-4 text-xs [&_ul]:flex [&_ul]:justify-end [&_ul]:gap-3 [&_a]:inline-flex [&_a]:min-h-8 [&_a]:min-w-8 [&_a]:items-center [&_a]:justify-center [&_a]:rounded [&_a]:border [&_a]:border-[#ecd9c6] [&_a]:px-2 [&_a]:text-[#888] [&_a:hover]:border-[#b5864d] [&_a:hover]:text-[#b5864d] [&_.current]:rounded [&_.current]:bg-[#2e2a5e] [&_.current]:px-2 [&_.current]:py-1 [&_.current]:text-white"
+					class="mt-4 text-xs [&_ul]:flex [&_ul]:justify-end [&_ul]:gap-3 [&_a]:inline-flex [&_a]:min-h-8 [&_a]:min-w-8 [&_a]:items-center [&_a]:justify-center [&_a]:rounded [&_a]:border [&_a]:border-[#ecd9c6] [&_a]:px-2 [&_a]:text-[#888] [&_a:hover]:border-[#b5864d] [&_a:hover]:text-[#b5864d] [&_.current]:rounded [&_.current]:bg-navy [&_.current]:px-2 [&_.current]:py-1 [&_.current]:text-white"
 					aria-label="<?php esc_attr_e('Guide pagination', 'estatepartners'); ?>">
 					<?php echo wp_kses_post($guide_pagination); ?>
 				</nav>
 			<?php endif; ?>
 		<?php else : ?>
-			<p class="rounded-lg border border-[#ecd9c6] bg-[#fbf6f1] px-5 py-8 text-center text-sm text-[#3a3a3a]">
+			<p class="rounded-lg border border-[#ecd9c6] bg-cream px-5 py-8 text-center text-sm text-[#3a3a3a]">
 				<?php esc_html_e('No guides found yet.', 'estatepartners'); ?>
 			</p>
 		<?php endif; ?>

@@ -37,8 +37,8 @@ $cent_ranges = array(
 
 $types = get_terms(array('taxonomy' => 'property_type', 'hide_empty' => true));
 
-$chip = 'inline-block cursor-pointer select-none rounded-full border border-gold/30 bg-white px-4 py-2 text-sm font-semibold text-[#302F5A] transition-colors hover:border-gold peer-checked:border-[#302F5A] peer-checked:bg-[#302F5A] peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-gold';
-$head = 'text-[#404042] px-4 py-2 rounded-sm bg-[#FCF7F3] mb-4';
+$chip = 'inline-block cursor-pointer select-none rounded-full border border-gold/30 bg-white px-4 py-2 text-sm font-semibold text-navy transition-colors hover:border-gold peer-checked:border-navy peer-checked:bg-navy peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-gold';
+$head = 'text-[#404042] px-4 py-2 rounded-sm bg-cream mb-4';
 ?>
 <aside data-project-filters data-target="<?php echo esc_attr($target); ?>"
     class="border border-[#B3814E80] rounded-xl p-4 h-fit lg:sticky lg:top-28 h-max" aria-label="Project filters">
@@ -47,7 +47,7 @@ $head = 'text-[#404042] px-4 py-2 rounded-sm bg-[#FCF7F3] mb-4';
         <h4 class="text-lg font-semibold text-[#404042]">Filters</h4>
         <button type="button" data-filter-reset class="text-sm font-semibold text-gold hover:underline">Reset</button>
     </div>
-    <p data-filter-count class="mb-6 text-sm text-[#6B6B6B]" aria-live="polite"></p>
+    <p data-filter-count class="mb-6 text-sm text-muted" aria-live="polite"></p>
 
     <?php if (is_page_template('page-project.php')): ?>
         <?php if ($show_type && $types && !is_wp_error($types)): ?>

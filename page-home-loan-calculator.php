@@ -33,10 +33,10 @@ $loan = array(
 );
 
 $container = 'container mx-auto px-4 sm:px-6 lg:px-8';
-$h2        = 'text-xl sm:text-2xl font-semibold text-[#302F5A]';
-$h3        = 'font-semibold text-[#302F5A]';
-$p         = 'text-sm sm:text-base leading-relaxed text-[#444444]';
-$ul        = 'list-disc pl-6 space-y-1 text-sm sm:text-base leading-relaxed text-[#444444]';
+$h2        = 'text-xl sm:text-2xl font-semibold text-navy';
+$h3        = 'font-semibold text-navy';
+$p         = 'text-sm sm:text-base leading-relaxed text-body';
+$ul        = 'list-disc pl-6 space-y-1 text-sm sm:text-base leading-relaxed text-body';
 
 $factors = array(
     array('Loan Amount',          'The amount you borrow directly affects your monthly repayment.'),
@@ -97,7 +97,7 @@ $schema = array(
 );
 
 /* Shared classes for the slider rows. */
-$value_input = 'w-24 bg-transparent border-0 border-b border-[#9a9a9a] text-right text-sm text-[#444444] outline-none focus:border-gold py-0.5';
+$value_input = 'w-24 bg-transparent border-0 border-b border-[#9a9a9a] text-right text-sm text-body outline-none focus:border-gold py-0.5';
 ?>
 
 <style>
@@ -159,7 +159,7 @@ $value_input = 'w-24 bg-transparent border-0 border-b border-[#9a9a9a] text-righ
     <!-- ======================= PAGE TITLE ======================= -->
     <section class="pt-10 sm:pt-12">
         <div class="<?php echo esc_attr($container); ?>">
-            <h1 class="font-prata text-[#302F5A] text-3xl sm:text-4xl leading-tight"><?php echo esc_html(get_the_title() ? get_the_title() : __('Home Loan EMI Calculator', $td)); ?></h1>
+            <h1 class="section-title"><?php echo esc_html(get_the_title() ? get_the_title() : __('Home Loan EMI Calculator', $td)); ?></h1>
             <span class="mt-3 block h-[0.1875rem] w-14 rounded bg-gold"></span>
         </div>
     </section>
@@ -184,67 +184,67 @@ $value_input = 'w-24 bg-transparent border-0 border-b border-[#9a9a9a] text-righ
 
                     <!-- Loan amount -->
                     <div>
-                        <div class="flex items-center justify-between gap-4 text-sm text-[#444444]">
+                        <div class="flex items-center justify-between gap-4 text-sm text-body">
                             <label for="emi-amount"><?php esc_html_e('Loan Amount', $td); ?></label>
                             <span class="inline-flex items-center gap-1.5">₹ <input id="emi-amount" type="text" inputmode="numeric" autocomplete="off" class="<?php echo esc_attr($value_input); ?>" /></span>
                         </div>
                         <input id="emi-amount-range" type="range" min="0" max="1000" step="1" value="0" class="emi-range" aria-label="<?php esc_attr_e('Loan amount slider', $td); ?>" />
-                        <div class="flex justify-between text-xs text-[#444444]"><span>5 Lac</span><span>20 Cr</span></div>
+                        <div class="flex justify-between text-xs text-body"><span>5 Lac</span><span>20 Cr</span></div>
                     </div>
 
                     <!-- Tenure -->
                     <div>
-                        <div class="flex items-center justify-between gap-4 text-sm text-[#444444]">
+                        <div class="flex items-center justify-between gap-4 text-sm text-body">
                             <label for="emi-years"><?php esc_html_e('Loan Tenure', $td); ?></label>
                             <span class="inline-flex items-center gap-1.5"><input id="emi-years" type="text" inputmode="numeric" maxlength="2" autocomplete="off" class="<?php echo esc_attr($value_input); ?> !w-14" /> <?php esc_html_e('Years', $td); ?></span>
                         </div>
                         <input id="emi-years-range" type="range" min="<?php echo esc_attr($loan['min_years']); ?>" max="<?php echo esc_attr($loan['max_years']); ?>" step="1" value="<?php echo esc_attr($loan['def_years']); ?>" class="emi-range" aria-label="<?php esc_attr_e('Loan tenure slider', $td); ?>" />
-                        <div class="flex justify-between text-xs text-[#444444]"><span><?php echo esc_html($loan['min_years']); ?></span><span><?php echo esc_html($loan['max_years']); ?></span></div>
+                        <div class="flex justify-between text-xs text-body"><span><?php echo esc_html($loan['min_years']); ?></span><span><?php echo esc_html($loan['max_years']); ?></span></div>
                     </div>
 
                     <!-- Interest rate -->
                     <div>
-                        <div class="flex items-center justify-between gap-4 text-sm text-[#444444]">
+                        <div class="flex items-center justify-between gap-4 text-sm text-body">
                             <label for="emi-rate"><?php esc_html_e('Rate Of Interest', $td); ?></label>
                             <span class="inline-flex items-center gap-1.5"><input id="emi-rate" type="text" inputmode="decimal" maxlength="5" autocomplete="off" class="<?php echo esc_attr($value_input); ?> !w-14" /> %</span>
                         </div>
                         <input id="emi-rate-range" type="range" min="<?php echo esc_attr($loan['min_rate']); ?>" max="<?php echo esc_attr($loan['max_rate']); ?>" step="0.1" value="<?php echo esc_attr($loan['def_rate']); ?>" class="emi-range" aria-label="<?php esc_attr_e('Interest rate slider', $td); ?>" />
-                        <div class="flex justify-between text-xs text-[#444444]"><span><?php echo esc_html($loan['min_rate']); ?></span><span><?php echo esc_html($loan['max_rate']); ?></span></div>
+                        <div class="flex justify-between text-xs text-body"><span><?php echo esc_html($loan['min_rate']); ?></span><span><?php echo esc_html($loan['max_rate']); ?></span></div>
                     </div>
                 </div>
 
                 <!-- Monthly EMI box -->
-                <div class="bg-[#fbf6f0] border border-ink-line rounded-md px-6 py-12 lg:py-20 text-center text-[#302F5A]" aria-live="polite">
-                    <p class="text-sm"><?php esc_html_e('Monthly Loan EMI', $td); ?></p>
-                    <p id="emi-value" class="mt-4 text-3xl font-semibold">₹ 0</p>
-                    <p id="emi-words" class="mt-5 text-xs text-[#444444] leading-relaxed min-h-[2rem]"></p>
+                <div class="bg-cream border border-ink-line rounded-md px-6 py-12 lg:py-20 text-center text-navy" aria-live="polite">
+                    <p class="text-sm font-medium"><?php esc_html_e('Monthly Loan EMI', $td); ?></p>
+                    <p id="emi-value" class="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight break-words">₹ 0</p>
+                    <p id="emi-words" class="mt-5 text-xs text-body leading-relaxed min-h-[2rem]"></p>
                 </div>
 
                 <!-- Payment breakdown -->
                 <div class="text-center">
-                    <h2 class="text-xl font-medium text-[#302F5A]"><?php esc_html_e('Payment Breakdown', $td); ?></h2>
+                    <h2 class="text-xl font-medium text-navy"><?php esc_html_e('Payment Breakdown', $td); ?></h2>
 
                     <svg id="emi-chart" class="mx-auto mt-5 w-full max-w-[16.25rem]" viewBox="0 0 210 110" role="img" aria-label="Principal versus interest" fill="none">
                         <path id="emi-arc-principal" d="M20 105 A85 85 0 0 1 190 105" pathLength="100" stroke="#b3814e" stroke-width="40" stroke-dasharray="50 50" />
                         <path id="emi-arc-interest" d="M20 105 A85 85 0 0 1 190 105" pathLength="100" stroke="#302F5A" stroke-width="40" stroke-dasharray="50 50" stroke-dashoffset="-50" />
                     </svg>
 
-                    <ul class="mt-6 space-y-3 text-xs text-[#444444]">
+                    <ul class="mt-6 space-y-3 text-xs text-body">
                         <li class="flex items-center justify-between gap-3">
                             <span class="inline-flex items-center gap-2"><span class="w-3 h-3 bg-[#b3814e] inline-block"></span><?php esc_html_e('Principal Amount', $td); ?></span>
                             <span id="emi-principal">₹ 0</span>
                         </li>
                         <li class="flex items-center justify-between gap-3">
-                            <span class="inline-flex items-center gap-2"><span class="w-3 h-3 bg-[#302F5A] inline-block"></span><?php esc_html_e('Interest Payable', $td); ?></span>
+                            <span class="inline-flex items-center gap-2"><span class="w-3 h-3 bg-navy inline-block"></span><?php esc_html_e('Interest Payable', $td); ?></span>
                             <span id="emi-interest">₹ 0</span>
                         </li>
                     </ul>
-                    <p class="mt-4 flex items-center justify-between gap-3 text-sm font-medium text-[#302F5A]">
+                    <p class="mt-4 flex items-center justify-between gap-3 text-sm font-medium text-navy">
                         <span><?php esc_html_e('Total Amount Payable', $td); ?></span>
                         <span id="emi-total">₹ 0</span>
                     </p>
 
-                    <a id="emi-view-schedule" href="#emi-schedule" class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded bg-[#302F5A] hover:bg-ink text-white text-sm font-medium px-6 py-3.5 transition-colors">
+                    <a id="emi-view-schedule" href="#emi-schedule" class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded bg-navy hover:bg-ink text-white text-sm font-medium px-6 py-3.5 transition-colors">
                         <?php esc_html_e('View EMI Schedule', $td); ?> <i class="fa-solid fa-arrow-right-long text-xs" aria-hidden="true"></i>
                     </a>
                 </div>
@@ -255,8 +255,8 @@ $value_input = 'w-24 bg-transparent border-0 border-b border-[#9a9a9a] text-righ
     <!-- ======================= EMI PAYMENT SCHEDULE ======================= -->
     <section id="emi-schedule" class="pb-10 sm:pb-14 scroll-mt-28">
         <div class="<?php echo esc_attr($container); ?>">
-            <div class="rounded-xl border border-ink-line bg-[#fbf6f0] p-5 sm:p-10">
-                <h2 class="text-gold font-bold uppercase tracking-wide text-base sm:text-lg"><?php esc_html_e('EMI Payment Schedule', $td); ?></h2>
+            <div class="rounded-xl border border-ink-line bg-cream p-5 sm:p-10">
+                <h2 class="text-gold-dark font-bold uppercase tracking-wide text-base sm:text-lg"><?php esc_html_e('EMI Payment Schedule', $td); ?></h2>
                 <div id="emi-schedule-list" class="mt-6 space-y-4"></div>
             </div>
         </div>
@@ -274,18 +274,18 @@ $value_input = 'w-24 bg-transparent border-0 border-b border-[#9a9a9a] text-righ
                 <p class="mt-6 <?php echo esc_attr($p); ?>"><?php esc_html_e('A home loan EMI is the amount you repay to the lender every month towards your principal and interest.', $td); ?></p>
                 <p class="mt-3 <?php echo esc_attr($p); ?>"><?php esc_html_e('Your EMI is primarily determined by three factors:', $td); ?></p>
                 <ul class="mt-2 <?php echo esc_attr($ul); ?>">
-                    <li><strong class="text-[#302F5A]"><?php esc_html_e('Loan Amount:', $td); ?></strong> <?php esc_html_e('A higher loan amount generally results in a higher EMI.', $td); ?></li>
-                    <li><strong class="text-[#302F5A]"><?php esc_html_e('Interest Rate:', $td); ?></strong> <?php esc_html_e('A higher interest rate increases both the EMI and total interest payable.', $td); ?></li>
-                    <li><strong class="text-[#302F5A]"><?php esc_html_e('Loan Tenure:', $td); ?></strong> <?php esc_html_e('A longer tenure generally reduces the monthly EMI but increases the total interest paid over the loan period.', $td); ?></li>
+                    <li><strong class="text-navy"><?php esc_html_e('Loan Amount:', $td); ?></strong> <?php esc_html_e('A higher loan amount generally results in a higher EMI.', $td); ?></li>
+                    <li><strong class="text-navy"><?php esc_html_e('Interest Rate:', $td); ?></strong> <?php esc_html_e('A higher interest rate increases both the EMI and total interest payable.', $td); ?></li>
+                    <li><strong class="text-navy"><?php esc_html_e('Loan Tenure:', $td); ?></strong> <?php esc_html_e('A longer tenure generally reduces the monthly EMI but increases the total interest paid over the loan period.', $td); ?></li>
                 </ul>
 
                 <h3 class="mt-6 <?php echo esc_attr($h3); ?>"><?php esc_html_e('Home Loan EMI Formula', $td); ?></h3>
                 <p class="mt-2 <?php echo esc_attr($p); ?>">EMI = [P × R × (1 + R)<sup>n</sup>] / [(1 + R)<sup>n</sup> − 1]</p>
                 <p class="mt-3 <?php echo esc_attr($p); ?>"><?php esc_html_e('Where:', $td); ?></p>
                 <ul class="mt-2 <?php echo esc_attr($ul); ?>">
-                    <li><strong class="text-[#302F5A]">P</strong> = <?php esc_html_e('Principal loan amount', $td); ?></li>
-                    <li><strong class="text-[#302F5A]">R</strong> = <?php esc_html_e('Monthly interest rate', $td); ?></li>
-                    <li><strong class="text-[#302F5A]">N</strong> = <?php esc_html_e('Total number of monthly instalments', $td); ?></li>
+                    <li><strong class="text-navy">P</strong> = <?php esc_html_e('Principal loan amount', $td); ?></li>
+                    <li><strong class="text-navy">R</strong> = <?php esc_html_e('Monthly interest rate', $td); ?></li>
+                    <li><strong class="text-navy">N</strong> = <?php esc_html_e('Total number of monthly instalments', $td); ?></li>
                 </ul>
                 <p class="mt-4 <?php echo esc_attr($p); ?>"><?php esc_html_e('The calculator performs this calculation automatically, so you only need to enter your loan details.', $td); ?></p>
             </div>
@@ -351,12 +351,12 @@ $value_input = 'w-24 bg-transparent border-0 border-b border-[#9a9a9a] text-righ
                 <div class="flex items-center gap-5">
                     <span class="hidden sm:inline-flex w-14 h-14 shrink-0 rounded-full bg-white shadow items-center justify-center text-gold text-xl"><i class="fa-solid fa-house-circle-check" aria-hidden="true"></i></span>
                     <div>
-                        <p class="text-xs uppercase tracking-wide text-[#444444]"><?php esc_html_e('Explore Projects', $td); ?></p>
-                        <p class="mt-1 text-lg font-semibold text-[#302F5A]"><?php esc_html_e('Planning to Buy a Property in Coimbatore?', $td); ?></p>
-                        <p class="mt-1 text-sm text-[#444444]"><?php esc_html_e('Explore properties by location, price, plot size and approval status.', $td); ?></p>
+                        <p class="text-xs uppercase tracking-wide text-body"><?php esc_html_e('Explore Projects', $td); ?></p>
+                        <p class="mt-1 text-lg font-semibold text-navy"><?php esc_html_e('Planning to Buy a Property in Coimbatore?', $td); ?></p>
+                        <p class="mt-1 text-sm text-body"><?php esc_html_e('Explore properties by location, price, plot size and approval status.', $td); ?></p>
                     </div>
                 </div>
-                <a href="<?php echo esc_url($home . '#projects'); ?>" class="inline-flex items-center justify-center gap-2 shrink-0 bg-[#302F5A] hover:bg-ink text-white font-semibold text-sm px-8 py-4 rounded-lg transition-colors"><?php esc_html_e('Explore Projects', $td); ?> <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
+                <a href="<?php echo esc_url($home . '#projects'); ?>" class="inline-flex items-center justify-center gap-2 shrink-0 bg-navy hover:bg-ink text-white font-semibold text-sm px-8 py-4 rounded-lg transition-colors"><?php esc_html_e('Explore Projects', $td); ?> <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
             </div>
 
         </div>
@@ -365,19 +365,19 @@ $value_input = 'w-24 bg-transparent border-0 border-b border-[#9a9a9a] text-righ
     <!-- ======================= FAQ ======================= -->
     <section class="bg-brand-cream py-16 sm:py-20">
         <div class="<?php echo esc_attr($container); ?>">
-            <h2 class="reveal font-prata text-[#302F5A] text-3xl sm:text-4xl leading-tight text-center"><?php esc_html_e('FAQs', $td); ?></h2>
+            <h2 class="reveal section-title text-center"><?php esc_html_e('FAQs', $td); ?></h2>
 
             <div class="reveal mt-10 max-w-3xl mx-auto">
                 <?php foreach ($faqs as $i => $faq) : ?>
                     <details name="emi-faq" class="border-b border-[#d9cdbd]" <?php echo 0 === $i ? 'open' : ''; ?>>
-                        <summary class="flex items-center justify-between gap-6 cursor-pointer list-none py-5 text-[#302F5A] font-medium [&::-webkit-details-marker]:hidden">
+                        <summary class="flex items-center justify-between gap-6 cursor-pointer list-none py-5 text-navy font-medium [&::-webkit-details-marker]:hidden">
                             <span><?php echo esc_html(($i + 1) . '. ' . $faq['q']); ?></span>
                             <span class="shrink-0 text-gold">
                                 <span class="faq-plus"><i class="fa-solid fa-plus" aria-hidden="true"></i></span>
                                 <span class="faq-minus"><i class="fa-solid fa-minus" aria-hidden="true"></i></span>
                             </span>
                         </summary>
-                        <p class="pb-5 pr-10 pl-5 text-sm leading-relaxed text-[#444444]"><?php echo esc_html($faq['a']); ?></p>
+                        <p class="pb-5 pr-10 pl-5 text-sm leading-relaxed text-body"><?php echo esc_html($faq['a']); ?></p>
                     </details>
                 <?php endforeach; ?>
             </div>
@@ -590,21 +590,21 @@ $value_input = 'w-24 bg-transparent border-0 border-b border-[#9a9a9a] text-righ
 
                 return '<div class="rounded-lg border border-ink-line bg-white shadow-sm" data-year="' + y + '">' +
                     '<button type="button" class="emi-year-toggle flex w-full items-center justify-between gap-4 px-5 sm:px-6 py-5 text-left" aria-expanded="' + open + '">' +
-                    '<span><span class="block text-lg font-semibold text-gold">' + y + '</span><span class="block text-xs text-[#444444]">Monthly Payment</span></span>' +
-                    '<span class="flex items-center gap-4 text-xs text-[#444444]"><span class="emi-toggle-label">' + (open ? 'Hide' : 'Show') + ' Monthly Breakup</span>' +
+                    '<span><span class="block text-lg font-semibold text-gold">' + y + '</span><span class="block text-xs text-body">Monthly Payment</span></span>' +
+                    '<span class="flex items-center gap-4 text-xs text-body"><span class="emi-toggle-label">' + (open ? 'Hide' : 'Show') + ' Monthly Breakup</span>' +
                     '<i class="emi-toggle-icon fa-solid ' + (open ? 'fa-caret-up' : 'fa-caret-down') + '" aria-hidden="true"></i></span>' +
                     '</button>' +
                     '<div class="emi-year-panel px-3 pb-3 sm:px-5 sm:pb-5' + (open ? '' : ' hidden') + '">' +
                     '<div class="overflow-x-auto rounded-md border border-ink-line">' +
                     '<table class="w-full min-w-[40rem] text-sm text-left">' +
-                    '<thead class="bg-[#302F5A] text-white"><tr>' +
+                    '<thead class="bg-navy text-white"><tr>' +
                     '<th class="px-6 py-4 font-semibold border-r border-white/20">Months</th>' +
                     '<th class="px-6 py-4 font-semibold border-r border-white/20">Principal</th>' +
                     '<th class="px-6 py-4 font-semibold border-r border-white/20">Interest</th>' +
                     '<th class="px-6 py-4 font-semibold border-r border-white/20">Total Payment</th>' +
                     '<th class="px-6 py-4 font-semibold">Balance</th>' +
                     '</tr></thead>' +
-                    '<tbody class="text-[#444444]">' + body + '</tbody>' +
+                    '<tbody class="text-body">' + body + '</tbody>' +
                     '</table>' +
                     '</div>' +
                     '</div>' +

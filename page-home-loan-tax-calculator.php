@@ -66,10 +66,10 @@ foreach ($tax['slabs'] as $slab) {
 }
 
 $container = 'container mx-auto px-4 sm:px-6 lg:px-8';
-$h2        = 'text-xl sm:text-2xl font-semibold text-[#302F5A]';
-$h3        = 'font-semibold text-[#302F5A]';
-$p         = 'text-sm sm:text-base leading-relaxed text-[#444444]';
-$ul        = 'list-disc pl-6 space-y-2 text-sm sm:text-base leading-relaxed text-[#444444]';
+$h2        = 'text-xl sm:text-2xl font-semibold text-navy';
+$h3        = 'font-semibold text-navy';
+$p         = 'text-sm sm:text-base leading-relaxed text-body';
+$ul        = 'list-disc pl-6 space-y-2 text-sm sm:text-base leading-relaxed text-body';
 $th        = 'px-6 py-5 font-semibold border-r border-white/20 last:border-r-0';
 $td_cell   = 'px-6 py-5 border-r border-ink-line last:border-r-0';
 $strong    = array('strong' => array('class' => array()));
@@ -122,7 +122,7 @@ $schema = array(
     ),
 );
 
-$field = 'w-full h-12 rounded-md bg-white text-[#444444] text-sm pl-10 pr-5 outline-none focus:ring-2 focus:ring-gold-light';
+$field = 'w-full h-12 rounded-md bg-white text-body text-sm pl-10 pr-5 outline-none focus:ring-2 focus:ring-gold-light';
 ?>
 
 <main id="primary" class="site-main">
@@ -130,7 +130,7 @@ $field = 'w-full h-12 rounded-md bg-white text-[#444444] text-sm pl-10 pr-5 outl
     <!-- ======================= PAGE TITLE ======================= -->
     <section class="pt-10 sm:pt-12">
         <div class="<?php echo esc_attr($container); ?>">
-            <h1 class="font-prata text-[#302F5A] text-3xl sm:text-4xl leading-tight"><?php echo esc_html(get_the_title() ? get_the_title() : __('Home Loan Tax Benefit Calculator', $td)); ?></h1>
+            <h1 class="section-title"><?php echo esc_html(get_the_title() ? get_the_title() : __('Home Loan Tax Benefit Calculator', $td)); ?></h1>
             <span class="mt-3 block h-[0.1875rem] w-14 rounded bg-gold"></span>
         </div>
     </section>
@@ -143,11 +143,11 @@ $field = 'w-full h-12 rounded-md bg-white text-[#444444] text-sm pl-10 pr-5 outl
                 data-config="<?php echo esc_attr(wp_json_encode($tax)); ?>">
 
                 <!-- Inputs -->
-                <div class="bg-[#302F5A] text-white p-6 sm:p-10 lg:p-12 space-y-8">
+                <div class="bg-navy text-white p-6 sm:p-10 lg:p-12 space-y-8">
                     <div>
                         <label for="tb-gross" class="block text-lg font-semibold mb-3"><?php esc_html_e('Enter Gross Income (Annual)', $td); ?></label>
                         <div class="relative">
-                            <span class="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-sm text-[#444444]" aria-hidden="true">₹</span>
+                            <span class="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-sm text-body" aria-hidden="true">₹</span>
                             <input id="tb-gross" type="text" inputmode="numeric" autocomplete="off" class="<?php echo esc_attr($field); ?>" />
                         </div>
                     </div>
@@ -155,7 +155,7 @@ $field = 'w-full h-12 rounded-md bg-white text-[#444444] text-sm pl-10 pr-5 outl
                     <div>
                         <label for="tb-interest" class="block text-lg font-semibold mb-3"><?php esc_html_e('Enter Interest Paid on Home Loan', $td); ?></label>
                         <div class="relative">
-                            <span class="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-sm text-[#444444]" aria-hidden="true">₹</span>
+                            <span class="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-sm text-body" aria-hidden="true">₹</span>
                             <input id="tb-interest" type="text" inputmode="numeric" autocomplete="off" class="<?php echo esc_attr($field); ?>" />
                         </div>
                     </div>
@@ -163,14 +163,14 @@ $field = 'w-full h-12 rounded-md bg-white text-[#444444] text-sm pl-10 pr-5 outl
                     <div>
                         <label for="tb-principal" class="block text-lg font-semibold mb-3"><?php esc_html_e('Enter Principal Repaid on Home Loan', $td); ?></label>
                         <div class="relative">
-                            <span class="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-sm text-[#444444]" aria-hidden="true">₹</span>
+                            <span class="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-sm text-body" aria-hidden="true">₹</span>
                             <input id="tb-principal" type="text" inputmode="numeric" autocomplete="off" class="<?php echo esc_attr($field); ?>" />
                         </div>
                     </div>
                 </div>
 
                 <!-- Results -->
-                <div class="bg-[#fbf6f0] text-[#302F5A] p-6 sm:p-10 lg:p-14 flex flex-col justify-center" aria-live="polite">
+                <div class="bg-cream text-navy p-6 sm:p-10 lg:p-14 flex flex-col justify-center" aria-live="polite">
                     <p class="text-center text-lg sm:text-xl font-medium leading-snug">
                         <?php esc_html_e('Total income tax benefit with a Home Loan', $td); ?>
                         <span id="tb-benefit" class="font-semibold whitespace-nowrap">₹ 0</span>
@@ -178,16 +178,16 @@ $field = 'w-full h-12 rounded-md bg-white text-[#444444] text-sm pl-10 pr-5 outl
 
                     <div class="mt-10 space-y-6">
                         <div class="flex items-end justify-between gap-4 border-b border-[#cfc4b4] pb-3">
-                            <p class="text-sm text-[#6f6f6f]"><?php esc_html_e('Income tax payable without a Home Loan -', $td); ?></p>
+                            <p class="text-sm text-muted"><?php esc_html_e('Income tax payable without a Home Loan -', $td); ?></p>
                             <p id="tb-without" class="text-lg font-semibold whitespace-nowrap">₹ 0</p>
                         </div>
                         <div class="flex items-end justify-between gap-4 border-b border-[#cfc4b4] pb-3">
-                            <p class="text-sm text-[#6f6f6f]"><?php esc_html_e('Income tax payable with a Home Loan -', $td); ?></p>
+                            <p class="text-sm text-muted"><?php esc_html_e('Income tax payable with a Home Loan -', $td); ?></p>
                             <p id="tb-with" class="text-lg font-semibold whitespace-nowrap">₹ 0</p>
                         </div>
                     </div>
 
-                    <p id="tb-detail" class="mt-6 text-xs leading-relaxed text-[#6f6f6f]"></p>
+                    <p id="tb-detail" class="mt-6 text-xs leading-relaxed text-muted"></p>
                 </div>
             </div>
         </div>
@@ -204,9 +204,9 @@ $field = 'w-full h-12 rounded-md bg-white text-[#444444] text-sm pl-10 pr-5 outl
 
                 <p class="mt-6 <?php echo esc_attr($p); ?>"><?php esc_html_e('Two main deductions are relevant to most home loans:', $td); ?></p>
                 <ul class="mt-3 <?php echo esc_attr($ul); ?>">
-                    <li><strong class="text-[#302F5A]"><?php esc_html_e('Section 80C:', $td); ?></strong> <?php echo esc_html(sprintf('Principal repayment can qualify for deduction, subject to the overall ₹%s lakh limit under Section 80C in the old tax regime.', $l80c)); ?></li>
-                    <li><strong class="text-[#302F5A]"><?php esc_html_e('Section 24(b):', $td); ?></strong> <?php echo esc_html(sprintf('Interest paid on a housing loan for a self-occupied property can qualify for deduction up to ₹%s lakh under the old tax regime, subject to conditions.', $l24b)); ?></li>
-                    <li><?php echo wp_kses(__('Tax treatment differs between the <strong class="text-[#302F5A]">old and new tax regimes.</strong> This calculator uses the old tax regime, because home-loan deductions on a self-occupied property are generally not available in the new regime.', $td), $strong); ?></li>
+                    <li><strong class="text-navy"><?php esc_html_e('Section 80C:', $td); ?></strong> <?php echo esc_html(sprintf('Principal repayment can qualify for deduction, subject to the overall ₹%s lakh limit under Section 80C in the old tax regime.', $l80c)); ?></li>
+                    <li><strong class="text-navy"><?php esc_html_e('Section 24(b):', $td); ?></strong> <?php echo esc_html(sprintf('Interest paid on a housing loan for a self-occupied property can qualify for deduction up to ₹%s lakh under the old tax regime, subject to conditions.', $l24b)); ?></li>
+                    <li><?php echo wp_kses(__('Tax treatment differs between the <strong class="text-navy">old and new tax regimes.</strong> This calculator uses the old tax regime, because home-loan deductions on a self-occupied property are generally not available in the new regime.', $td), $strong); ?></li>
                 </ul>
             </div>
 
@@ -217,14 +217,14 @@ $field = 'w-full h-12 rounded-md bg-white text-[#444444] text-sm pl-10 pr-5 outl
                 <div class="mt-6 overflow-hidden rounded-lg border border-ink-line">
                     <div class="overflow-x-auto">
                         <table class="w-full min-w-[40rem] text-sm text-center">
-                            <thead class="bg-[#302F5A] text-white">
+                            <thead class="bg-navy text-white">
                                 <tr>
                                     <th scope="col" class="<?php echo esc_attr($th); ?>"><?php esc_html_e('Tax Benefit', $td); ?></th>
                                     <th scope="col" class="<?php echo esc_attr($th); ?>"><?php esc_html_e('What It Covers', $td); ?></th>
                                     <th scope="col" class="<?php echo esc_attr($th); ?>"><?php esc_html_e('Limit', $td); ?></th>
                                 </tr>
                             </thead>
-                            <tbody class="text-[#444444]">
+                            <tbody class="text-body">
                                 <?php foreach ($glance as $row) : ?>
                                     <tr class="border-b border-ink-line last:border-b-0">
                                         <td class="<?php echo esc_attr($td_cell); ?>"><?php echo esc_html($row[0]); ?></td>
@@ -249,13 +249,13 @@ $field = 'w-full h-12 rounded-md bg-white text-[#444444] text-sm pl-10 pr-5 outl
 
                 <div class="mt-4 max-w-md overflow-hidden rounded-lg border border-ink-line">
                     <table class="w-full text-sm text-center">
-                        <thead class="bg-[#302F5A] text-white">
+                        <thead class="bg-navy text-white">
                             <tr>
                                 <th scope="col" class="<?php echo esc_attr($th); ?>"><?php esc_html_e('Taxable Income', $td); ?></th>
                                 <th scope="col" class="<?php echo esc_attr($th); ?>"><?php esc_html_e('Tax Rate', $td); ?></th>
                             </tr>
                         </thead>
-                        <tbody class="text-[#444444]">
+                        <tbody class="text-body">
                             <?php foreach ($slab_rows as $row) : ?>
                                 <tr class="border-b border-ink-line last:border-b-0">
                                     <td class="<?php echo esc_attr($td_cell); ?>"><?php echo esc_html($row[0]); ?></td>
@@ -273,7 +273,7 @@ $field = 'w-full h-12 rounded-md bg-white text-[#444444] text-sm pl-10 pr-5 outl
                     <li><?php echo esc_html(sprintf('The ₹%s lakh Section 80C limit is assumed to be otherwise unused. If PPF, EPF, insurance premiums or other investments already use it up, your home-loan principal may add little or no further benefit.', $l80c)); ?></li>
                     <li><?php esc_html_e('No other deductions or exemptions are considered.', $td); ?></li>
                 </ul>
-                <p class="mt-4 <?php echo esc_attr($p); ?>"><strong class="text-[#302F5A]"><?php esc_html_e('Note:', $td); ?></strong> <?php esc_html_e('Results are estimates for general information and are not tax advice. Tax rules change and individual situations differ, so please confirm your actual liability with a qualified tax professional.', $td); ?></p>
+                <p class="mt-4 <?php echo esc_attr($p); ?>"><strong class="text-navy"><?php esc_html_e('Note:', $td); ?></strong> <?php esc_html_e('Results are estimates for general information and are not tax advice. Tax rules change and individual situations differ, so please confirm your actual liability with a qualified tax professional.', $td); ?></p>
             </div>
 
             <!-- Explore projects box -->
@@ -281,12 +281,12 @@ $field = 'w-full h-12 rounded-md bg-white text-[#444444] text-sm pl-10 pr-5 outl
                 <div class="flex items-center gap-5">
                     <span class="hidden sm:inline-flex w-14 h-14 shrink-0 rounded-full bg-white shadow items-center justify-center text-gold text-xl"><i class="fa-solid fa-house-circle-check" aria-hidden="true"></i></span>
                     <div>
-                        <p class="text-xs uppercase tracking-wide text-[#444444]"><?php esc_html_e('Explore Projects', $td); ?></p>
-                        <p class="mt-1 text-lg font-semibold text-[#302F5A]"><?php esc_html_e('Planning to Buy a Property in Coimbatore?', $td); ?></p>
-                        <p class="mt-1 text-sm text-[#444444]"><?php esc_html_e('Explore properties by location, price, plot size and approval status.', $td); ?></p>
+                        <p class="text-xs uppercase tracking-wide text-body"><?php esc_html_e('Explore Projects', $td); ?></p>
+                        <p class="mt-1 text-lg font-semibold text-navy"><?php esc_html_e('Planning to Buy a Property in Coimbatore?', $td); ?></p>
+                        <p class="mt-1 text-sm text-body"><?php esc_html_e('Explore properties by location, price, plot size and approval status.', $td); ?></p>
                     </div>
                 </div>
-                <a href="<?php echo esc_url($home . '#projects'); ?>" class="inline-flex items-center justify-center gap-2 shrink-0 bg-[#302F5A] hover:bg-ink text-white font-semibold text-sm px-8 py-4 rounded-lg transition-colors"><?php esc_html_e('Explore Projects', $td); ?> <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
+                <a href="<?php echo esc_url($home . '#projects'); ?>" class="inline-flex items-center justify-center gap-2 shrink-0 bg-navy hover:bg-ink text-white font-semibold text-sm px-8 py-4 rounded-lg transition-colors"><?php esc_html_e('Explore Projects', $td); ?> <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
             </div>
 
         </div>
@@ -295,19 +295,19 @@ $field = 'w-full h-12 rounded-md bg-white text-[#444444] text-sm pl-10 pr-5 outl
     <!-- ======================= FAQ ======================= -->
     <section class="bg-brand-cream py-16 sm:py-20">
         <div class="<?php echo esc_attr($container); ?>">
-            <h2 class="reveal font-prata text-[#302F5A] text-3xl sm:text-4xl leading-tight text-center"><?php esc_html_e('FAQs', $td); ?></h2>
+            <h2 class="reveal section-title text-center"><?php esc_html_e('FAQs', $td); ?></h2>
 
             <div class="reveal mt-10 max-w-3xl mx-auto">
                 <?php foreach ($faqs as $i => $faq) : ?>
                     <details name="tb-faq" class="border-b border-[#d9cdbd]" <?php echo 0 === $i ? 'open' : ''; ?>>
-                        <summary class="flex items-center justify-between gap-6 cursor-pointer list-none py-5 text-[#302F5A] font-medium [&::-webkit-details-marker]:hidden">
+                        <summary class="flex items-center justify-between gap-6 cursor-pointer list-none py-5 text-navy font-medium [&::-webkit-details-marker]:hidden">
                             <span><?php echo esc_html(($i + 1) . '. ' . $faq['q']); ?></span>
                             <span class="shrink-0 text-gold">
                                 <span class="faq-plus"><i class="fa-solid fa-plus" aria-hidden="true"></i></span>
                                 <span class="faq-minus"><i class="fa-solid fa-minus" aria-hidden="true"></i></span>
                             </span>
                         </summary>
-                        <p class="pb-5 pr-10 pl-5 text-sm leading-relaxed text-[#444444]"><?php echo esc_html($faq['a']); ?></p>
+                        <p class="pb-5 pr-10 pl-5 text-sm leading-relaxed text-body"><?php echo esc_html($faq['a']); ?></p>
                     </details>
                 <?php endforeach; ?>
             </div>

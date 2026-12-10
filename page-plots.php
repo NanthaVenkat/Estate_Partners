@@ -19,7 +19,7 @@ get_header();
 $td   = 'vnktheme-textdomain';
 $container = 'container mx-auto px-4 sm:px-6 lg:px-8';
 $section   = 'py-16 sm:py-20 lg:py-24';
-$h2        = 'font-prata text-[#302F5A] text-3xl sm:text-4xl leading-tight';
+$h2        = 'font-prata text-navy text-3xl sm:text-4xl leading-tight';
 $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Nadu 641014';
 
 ?>
@@ -98,10 +98,10 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
             <div class="mx-auto max-w-5xl mt-10 grid gap-8">
 
                 <div class="text-center">
-                    <h2 class="font-prata text-3xl sm:text-4xl text-[#302F5A] mt-2 mb-6">Pricing</h2>
+                    <h2 class="section-title mt-2 mb-6">Pricing</h2>
                     <div class="overflow-x-auto">
                         <table class="w-full text-sm border border-ink-line rounded-xl overflow-hidden">
-                            <thead class="bg-[#302F5A] text-white">
+                            <thead class="bg-navy text-white">
                                 <tr>
                                     <th class="px-4 py-3">PHASE</th>
                                     <th class="px-4 py-3">CENT</th>
@@ -132,25 +132,26 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
     <?php get_template_part('template-parts/property-landing/ownership-vs-investment'); ?>
 
     <!-- ======================= LAYOUT / FLOOR PLANS ======================= -->
+    <?php $apartment_img_url = isset($apartment_img_url) ? $apartment_img_url : ''; // used by the disabled block below; avoids PHP warnings ?>
     <!-- <section id="layout" class="py-16 sm:py-20 scroll-mt-28">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center">
-                <p class="text-gold font-semibold uppercase tracking-wide text-sm">Floor Plans</p>
-                <h2 class="font-prata text-3xl sm:text-4xl text-[#302F5A] mt-2">Choose Your Layout</h2>
+                <p class="section-eyebrow">Floor Plans</p>
+                <h2 class="section-title mt-2">Choose Your Layout</h2>
             </div>
 
             Tower tabs
             <div class="mt-8 flex flex-wrap justify-center gap-3">
                 <button type="button" class="fp-type px-5 py-2 rounded-full text-sm font-medium bg-gold text-white" data-fp-type="executive">Executive Tower</button>
-                <button type="button" class="fp-type px-5 py-2 rounded-full text-sm font-medium bg-white text-[#302F5A] border border-ink-line" data-fp-type="signature">Signature Tower</button>
+                <button type="button" class="fp-type px-5 py-2 rounded-full text-sm font-medium bg-white text-navy border border-ink-line" data-fp-type="signature">Signature Tower</button>
             </div>
 
             Executive Tower
             <div class="fp-panel mt-10" data-fp-panel="executive">
                 <div class="flex flex-wrap gap-3 mb-6">
                     <button type="button" class="fp-plan px-4 py-2 rounded-md text-sm font-medium bg-gold text-white" data-fp-plan="<?php echo esc_url($apartment_img_url . 'plan-1.jpg'); ?>">2 BHK – 2537 sq.ft</button>
-                    <button type="button" class="fp-plan px-4 py-2 rounded-md text-sm font-medium bg-white text-[#302F5A] border border-ink-line" data-fp-plan="<?php echo esc_url($apartment_img_url . 'plan-2.jpg'); ?>">3 BHK – 3764 sq.ft</button>
-                    <button type="button" class="fp-plan px-4 py-2 rounded-md text-sm font-medium bg-white text-[#302F5A] border border-ink-line" data-fp-plan="<?php echo esc_url($apartment_img_url . 'plan-3.jpg'); ?>">3 BHK – 2964 sq.ft</button>
+                    <button type="button" class="fp-plan px-4 py-2 rounded-md text-sm font-medium bg-white text-navy border border-ink-line" data-fp-plan="<?php echo esc_url($apartment_img_url . 'plan-2.jpg'); ?>">3 BHK – 3764 sq.ft</button>
+                    <button type="button" class="fp-plan px-4 py-2 rounded-md text-sm font-medium bg-white text-navy border border-ink-line" data-fp-plan="<?php echo esc_url($apartment_img_url . 'plan-3.jpg'); ?>">3 BHK – 2964 sq.ft</button>
                 </div>
                 <img src="<?php echo esc_url($apartment_img_url . 'plan-1.jpg'); ?>" alt="Floor plan" class="fp-image w-full max-w-3xl mx-auto rounded-2xl border border-ink-line" />
             </div>
@@ -159,7 +160,7 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
             <div class="fp-panel mt-10 hidden" data-fp-panel="signature">
                 <div class="flex flex-wrap gap-3 mb-6">
                     <button type="button" class="fp-plan px-4 py-2 rounded-md text-sm font-medium bg-gold text-white" data-fp-plan="<?php echo esc_url($apartment_img_url . 'plan-4.jpg'); ?>">3.5 BHK – 3850 sq.ft</button>
-                    <button type="button" class="fp-plan px-4 py-2 rounded-md text-sm font-medium bg-white text-[#302F5A] border border-ink-line" data-fp-plan="<?php echo esc_url($apartment_img_url . 'plan-5.jpg'); ?>">4 BHK – 3961 sq.ft</button>
+                    <button type="button" class="fp-plan px-4 py-2 rounded-md text-sm font-medium bg-white text-navy border border-ink-line" data-fp-plan="<?php echo esc_url($apartment_img_url . 'plan-5.jpg'); ?>">4 BHK – 3961 sq.ft</button>
                 </div>
                 <img src="<?php echo esc_url($apartment_img_url . 'plan-4.jpg'); ?>" alt="Floor plan" class="fp-image w-full max-w-3xl mx-auto rounded-2xl border border-ink-line" />
             </div>
@@ -181,14 +182,14 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
             <div class="relative grid lg:grid-cols-2 gap-6 z-10">
                 <div class="text-gold">
                     <p class="font-bold uppercase tracking-[0.18em] text-sm mb-3">site visit</p>
-                    <h2 class="font-prata text-3xl sm:text-4xl leading-tight"><span class="text-[#302F5A]">See It. Walk It. </span><br class="hidden sm:inline-block">Imagine Your Home.</h2>
+                    <h2 class="font-prata text-3xl sm:text-4xl leading-tight"><span class="text-navy">See It. Walk It. </span><br class="hidden sm:inline-block">Imagine Your Home.</h2>
                 </div>
 
                 <div id="enquire" class="bg-white rounded-xl shadow-xl p-6 sm:p-8 scroll-mt-28 max-w-lg lg:ml-auto">
-                    <p id="site-visit" class="font-bold text-gold uppercase tracking-[0.18em] text-sm mb-3 text-center">SCHEDULE A</p>
-                    <h2 class="font-prata text-2xl text-[#302F5A] text-center">Free Site Visit to Aara Enclave</h2>
+                    <p id="site-visit" class="font-bold text-gold-dark uppercase tracking-[0.18em] text-sm mb-3 text-center">SCHEDULE A</p>
+                    <h2 class="font-prata text-2xl text-navy text-center">Free Site Visit to Aara Enclave</h2>
                     <?php echo do_shortcode('[wpforms id="300"]'); ?>
-                    <p class="flex items-center gap-6 p-4 rounded-xl border border-[#B3814E80] bg-[#FCF7F3] text-[#404042]"><i class="fa-solid fa-taxi text-gold text-3xl"></i> Free cab assistance available — subject to availability.</p>
+                    <p class="flex items-center gap-6 p-4 rounded-xl border border-[#B3814E80] bg-cream text-[#404042]"><i class="fa-solid fa-taxi text-gold text-3xl"></i> Free cab assistance available — subject to availability.</p>
                 </div>
             </div>
 
@@ -199,9 +200,9 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
     <section id="about" class="py-16 sm:py-20 lg:py-24 scroll-mt-24">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
-            <div class="reveal sm:text-lg text-[#444444]">
-                <p class="text-gold font-bold uppercase tracking-[0.18em] text-sm mb-3">assistance</p>
-                <h2 class="font-prata text-[#302F5A] text-3xl sm:text-4xl leading-tight">NRI Assistance</h2>
+            <div class="reveal sm:text-lg text-body">
+                <p class="section-eyebrow mb-3">assistance</p>
+                <h2 class="section-title">NRI Assistance</h2>
                 <p class="mt-5 leading-relaxed">For NRIs looking to invest back home, Adissia offers a seamless and structured land buying experience. From remote assistance to verified legal documentation and guided processes, every detail is handled with care.</p>
                 <p class="mt-4 leading-relaxed">This ensures your investment in Coimbatore is secure, transparent,
                     and easy to manage, no matter where you are.</p>
@@ -236,14 +237,14 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
                     <img src="https://estatepartners.in/wp-content/uploads/2026/11/Aara_Enclave_Logo.png" alt="Aara enclave" class="w-14" loading="lazy" />
                 </span>
                 <div>
-                    <p class="text-gold font-semibold uppercase text-xs tracking-wide mb-3">Developer</p>
-                    <h2 class="font-prata text-3xl text-[#302F5A]">Aara Enclave</h2>
+                    <p class="section-eyebrow mb-3">Developer</p>
+                    <h2 class="font-prata text-3xl text-navy">Aara Enclave</h2>
                 </div>
                 <p class="text-sm leading-relaxed">Aara enclave focuses on developing residential and commercial properties in Coimbatore, with projects designed around location, planning and long-term usability.</p>
             </div>
 
             <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-12 lg:gap-18 mt-12">
-                <h2 class="font-semibold text-center sm:col-span-2 xl:col-span-3 text-3xl text-[#302F5A]">OTHER PROJECTS</h2>
+                <h2 class="font-semibold text-center sm:col-span-2 xl:col-span-3 text-3xl text-navy">OTHER PROJECTS</h2>
                 <?php
                 $properties = new WP_Query(array(
                     'post_type' => 'project',
@@ -272,7 +273,7 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
     <?php get_template_part('template-parts/section-similar-projects', null, array('type' => 'plots', 'developer' => 'aara-space')); ?>
 
     <!-- Nearby Projects -->
-    <section id="nearby-projects" class="bg-[#302F5A] py-12 sm:py-16">
+    <section id="nearby-projects" class="bg-navy py-12 sm:py-16">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
 
             <div class="text-center text-white">
@@ -283,47 +284,47 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
             <div class="mt-8 sm:mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
 
                 <!-- Card: Ganapathy -->
-                <article class="rounded-lg bg-[#fbf6f1] border border-gray-200 overflow-hidden">
+                <article class="rounded-lg bg-cream border border-gray-200 overflow-hidden">
                     <header class="flex items-center gap-4 px-5 py-5 border-b border-gold/20">
                         <span
                             class="w-11 h-11 shrink-0 rounded-full bg-white inline-flex items-center justify-center text-gold"><i
                                 class="fa-solid fa-location-dot"></i></span>
-                        <h3 class="text-lg font-semibold text-gold">Ganapathy, Coimbatore</h3>
+                        <h3 class="text-lg font-semibold text-gold-dark">Ganapathy, Coimbatore</h3>
                     </header>
                     <ul class="m-4 sm:m-5 rounded-lg bg-white border border-gold/30 divide-y divide-gray-200">
                         <li>
                             <a href="javascript:void(0)"
-                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-[#fbf6f1] transition-colors">
+                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-cream transition-colors">
                                 <span>
                                     <span class="block text-base font-semibold text-gold">15 New Plots</span>
                                     <span class="block text-sm text-[#131313] mt-0.5">in Ganapathy, Coimbatore</span>
                                 </span>
                                 <span
-                                    class="w-6 h-6 shrink-0 rounded-full bg-[#302F5A] text-white text-[0.625rem] inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
+                                    class="w-6 h-6 shrink-0 rounded-full bg-navy text-white text-xs inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
                                         class="fa-solid fa-arrow-right"></i></span>
                             </a>
                         </li>
                         <li>
                             <a href="javascript:void(0)"
-                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-[#fbf6f1] transition-colors">
+                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-cream transition-colors">
                                 <span>
                                     <span class="block text-base font-semibold text-gold">2 Apartments for Sale</span>
                                     <span class="block text-sm text-[#131313] mt-0.5">in Ganapathy, Coimbatore</span>
                                 </span>
                                 <span
-                                    class="w-6 h-6 shrink-0 rounded-full bg-[#302F5A] text-white text-[0.625rem] inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
+                                    class="w-6 h-6 shrink-0 rounded-full bg-navy text-white text-xs inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
                                         class="fa-solid fa-arrow-right"></i></span>
                             </a>
                         </li>
                         <li>
                             <a href="javascript:void(0)"
-                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-[#fbf6f1] transition-colors">
+                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-cream transition-colors">
                                 <span>
                                     <span class="block text-base font-semibold text-gold">2 Villas for Sale</span>
                                     <span class="block text-sm text-[#131313] mt-0.5">in Ganapathy, Coimbatore</span>
                                 </span>
                                 <span
-                                    class="w-6 h-6 shrink-0 rounded-full bg-[#302F5A] text-white text-[0.625rem] inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
+                                    class="w-6 h-6 shrink-0 rounded-full bg-navy text-white text-xs inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
                                         class="fa-solid fa-arrow-right"></i></span>
                             </a>
                         </li>
@@ -331,47 +332,47 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
                 </article>
 
                 <!-- Card: Vadavalli -->
-                <article class="rounded-lg bg-[#fbf6f1] border border-gray-200 overflow-hidden">
+                <article class="rounded-lg bg-cream border border-gray-200 overflow-hidden">
                     <header class="flex items-center gap-4 px-5 py-5 border-b border-gold/20">
                         <span
                             class="w-11 h-11 shrink-0 rounded-full bg-white inline-flex items-center justify-center text-gold"><i
                                 class="fa-solid fa-location-dot"></i></span>
-                        <h3 class="text-lg font-semibold text-gold">Vadavalli, Coimbatore</h3>
+                        <h3 class="text-lg font-semibold text-gold-dark">Vadavalli, Coimbatore</h3>
                     </header>
                     <ul class="m-4 sm:m-5 rounded-lg bg-white border border-gold/30 divide-y divide-gray-200">
                         <li>
                             <a href="javascript:void(0)"
-                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-[#fbf6f1] transition-colors">
+                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-cream transition-colors">
                                 <span>
                                     <span class="block text-base font-semibold text-gold">15 New Plots</span>
                                     <span class="block text-sm text-[#131313] mt-0.5">in Vadavalli, Coimbatore</span>
                                 </span>
                                 <span
-                                    class="w-6 h-6 shrink-0 rounded-full bg-[#302F5A] text-white text-[0.625rem] inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
+                                    class="w-6 h-6 shrink-0 rounded-full bg-navy text-white text-xs inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
                                         class="fa-solid fa-arrow-right"></i></span>
                             </a>
                         </li>
                         <li>
                             <a href="javascript:void(0)"
-                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-[#fbf6f1] transition-colors">
+                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-cream transition-colors">
                                 <span>
                                     <span class="block text-base font-semibold text-gold">2 Apartments for Sale</span>
                                     <span class="block text-sm text-[#131313] mt-0.5">in Vadavalli, Coimbatore</span>
                                 </span>
                                 <span
-                                    class="w-6 h-6 shrink-0 rounded-full bg-[#302F5A] text-white text-[0.625rem] inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
+                                    class="w-6 h-6 shrink-0 rounded-full bg-navy text-white text-xs inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
                                         class="fa-solid fa-arrow-right"></i></span>
                             </a>
                         </li>
                         <li>
                             <a href="javascript:void(0)"
-                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-[#fbf6f1] transition-colors">
+                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-cream transition-colors">
                                 <span>
                                     <span class="block text-base font-semibold text-gold">2 Villas for Sale</span>
                                     <span class="block text-sm text-[#131313] mt-0.5">in Vadavalli, Coimbatore</span>
                                 </span>
                                 <span
-                                    class="w-6 h-6 shrink-0 rounded-full bg-[#302F5A] text-white text-[0.625rem] inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
+                                    class="w-6 h-6 shrink-0 rounded-full bg-navy text-white text-xs inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
                                         class="fa-solid fa-arrow-right"></i></span>
                             </a>
                         </li>
@@ -379,47 +380,47 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
                 </article>
 
                 <!-- Card: Thudiyalur -->
-                <article class="rounded-lg bg-[#fbf6f1] border border-gray-200 overflow-hidden">
+                <article class="rounded-lg bg-cream border border-gray-200 overflow-hidden">
                     <header class="flex items-center gap-4 px-5 py-5 border-b border-gold/20">
                         <span
                             class="w-11 h-11 shrink-0 rounded-full bg-white inline-flex items-center justify-center text-gold"><i
                                 class="fa-solid fa-location-dot"></i></span>
-                        <h3 class="text-lg font-semibold text-gold">Thudiyalur, Coimbatore</h3>
+                        <h3 class="text-lg font-semibold text-gold-dark">Thudiyalur, Coimbatore</h3>
                     </header>
                     <ul class="m-4 sm:m-5 rounded-lg bg-white border border-gold/30 divide-y divide-gray-200">
                         <li>
                             <a href="javascript:void(0)"
-                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-[#fbf6f1] transition-colors">
+                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-cream transition-colors">
                                 <span>
                                     <span class="block text-base font-semibold text-gold">15 New Plots</span>
                                     <span class="block text-sm text-[#131313] mt-0.5">in Thudiyalur, Coimbatore</span>
                                 </span>
                                 <span
-                                    class="w-6 h-6 shrink-0 rounded-full bg-[#302F5A] text-white text-[0.625rem] inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
+                                    class="w-6 h-6 shrink-0 rounded-full bg-navy text-white text-xs inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
                                         class="fa-solid fa-arrow-right"></i></span>
                             </a>
                         </li>
                         <li>
                             <a href="javascript:void(0)"
-                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-[#fbf6f1] transition-colors">
+                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-cream transition-colors">
                                 <span>
                                     <span class="block text-base font-semibold text-gold">2 Apartments for Sale</span>
                                     <span class="block text-sm text-[#131313] mt-0.5">in Thudiyalur, Coimbatore</span>
                                 </span>
                                 <span
-                                    class="w-6 h-6 shrink-0 rounded-full bg-[#302F5A] text-white text-[0.625rem] inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
+                                    class="w-6 h-6 shrink-0 rounded-full bg-navy text-white text-xs inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
                                         class="fa-solid fa-arrow-right"></i></span>
                             </a>
                         </li>
                         <li>
                             <a href="javascript:void(0)"
-                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-[#fbf6f1] transition-colors">
+                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-cream transition-colors">
                                 <span>
                                     <span class="block text-base font-semibold text-gold">2 Villas for Sale</span>
                                     <span class="block text-sm text-[#131313] mt-0.5">in Thudiyalur, Coimbatore</span>
                                 </span>
                                 <span
-                                    class="w-6 h-6 shrink-0 rounded-full bg-[#302F5A] text-white text-[0.625rem] inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
+                                    class="w-6 h-6 shrink-0 rounded-full bg-navy text-white text-xs inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
                                         class="fa-solid fa-arrow-right"></i></span>
                             </a>
                         </li>
@@ -437,9 +438,9 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
     <section id="about" class="pb-16 sm:pb-20 lg:pb-24 scroll-mt-24">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8 ">
 
-            <div class="reveal text-center mb-6 sm:text-lg text-[#444444]">
-                <p class="text-gold font-bold uppercase tracking-[0.18em] text-sm mb-3">finanace</p>
-                <h2 class="font-prata text-[#302F5A] text-3xl sm:text-4xl leading-tight">Supported By</h2>
+            <div class="reveal text-center mb-6 sm:text-lg text-body">
+                <p class="section-eyebrow mb-3">finanace</p>
+                <h2 class="section-title">Supported By</h2>
             </div>
 
             <div class="flex flex-wrap justify-center gap-6">
@@ -454,7 +455,7 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
     <!-- FAQ -->
     <section class="bg-brand-cream py-16 sm:py-20">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
-            <h2 class="font-prata text-3xl sm:text-4xl text-[#302F5A] text-center">FAQs</h2>
+            <h2 class="section-title text-center">FAQs</h2>
             <div class="mt-8 divide-y divide-gold/30 border-b border-gold/30">
                 <details class="py-4" open>
                     <summary class="cursor-pointer list-none flex items-center justify-between gap-4 text-sm sm:text-base font-medium text-[#222]">
@@ -531,7 +532,6 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
 </a>
 
 <!-- Floating WhatsApp -->
-<?php get_template_part('template-parts/property-landing/floating-whatsapp'); ?>
 
 <!-- Page scripts (gallery swiper, tabs, FAQ toggle, accordion, etc.) -->
 <?php get_template_part('template-parts/property-landing/scripts'); ?>

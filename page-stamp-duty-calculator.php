@@ -30,8 +30,8 @@ $calc = array(
 );
 
 $container = 'container mx-auto px-4 sm:px-6 lg:px-8';
-$h2        = 'text-xl sm:text-2xl font-semibold text-[#302F5A]';
-$p         = 'text-sm sm:text-base leading-relaxed text-[#444444]';
+$h2        = 'text-xl sm:text-2xl font-semibold text-navy';
+$p         = 'text-sm sm:text-base leading-relaxed text-body';
 
 $steps = array(
     array('title' => '1. Enter Property Value',        'text' => 'Provide the applicable property value — either the agreed sale price or the guideline value, whichever is higher.'),
@@ -148,7 +148,7 @@ $schema = array(
     <!-- ======================= PAGE TITLE ======================= -->
     <section class="pt-10 sm:pt-12">
         <div class="<?php echo esc_attr($container); ?>">
-            <h1 class="font-prata text-[#302F5A] text-3xl sm:text-4xl leading-tight"><?php echo esc_html(get_the_title() ? get_the_title() : __('Stamp Duty Calculator', $td)); ?></h1>
+            <h1 class="section-title"><?php echo esc_html(get_the_title() ? get_the_title() : __('Stamp Duty Calculator', $td)); ?></h1>
             <span class="mt-3 block h-[0.1875rem] w-14 rounded bg-gold"></span>
         </div>
     </section>
@@ -166,30 +166,30 @@ $schema = array(
                 data-max="<?php echo esc_attr($calc['max']); ?>">
 
                 <!-- Inputs -->
-                <form id="sd-form" class="bg-[#302F5A] text-white p-6 sm:p-10 lg:p-12 space-y-8" novalidate>
+                <form id="sd-form" class="bg-navy text-white p-6 sm:p-10 lg:p-12 space-y-8" novalidate>
 
                     <div>
                         <label for="sd-gender" class="block text-lg font-semibold mb-3"><?php esc_html_e('Select Gender', $td); ?></label>
                         <div class="relative">
-                            <select id="sd-gender" class="w-full appearance-none h-12 rounded-md bg-white text-[#444444] text-sm px-5 pr-10 outline-none focus:ring-2 focus:ring-gold-light">
+                            <select id="sd-gender" class="w-full appearance-none h-12 rounded-md bg-white text-body text-sm px-5 pr-10 outline-none focus:ring-2 focus:ring-gold-light">
                                 <option value="male"><?php esc_html_e('Male', $td); ?></option>
                                 <option value="female"><?php esc_html_e('Female', $td); ?></option>
                                 <option value="other"><?php esc_html_e('Other', $td); ?></option>
                             </select>
-                            <i class="fa-solid fa-caret-down pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#444444] text-xs" aria-hidden="true"></i>
+                            <i class="fa-solid fa-caret-down pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-body text-xs" aria-hidden="true"></i>
                         </div>
                     </div>
 
                     <div>
                         <label for="sd-state" class="block text-lg font-semibold mb-3"><?php esc_html_e('State', $td); ?></label>
-                        <input id="sd-state" type="text" value="Tamil Nadu" readonly aria-readonly="true" class="w-full h-12 rounded-md bg-white text-[#444444] text-sm px-5 outline-none" />
+                        <input id="sd-state" type="text" value="Tamil Nadu" readonly aria-readonly="true" class="w-full h-12 rounded-md bg-white text-body text-sm px-5 outline-none" />
                     </div>
 
                     <div>
                         <label for="sd-value" class="block text-lg font-semibold mb-3"><?php esc_html_e('Enter your Property Value', $td); ?></label>
                         <div class="relative">
-                            <span class="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-sm text-[#444444]" aria-hidden="true">₹</span>
-                            <input id="sd-value" type="text" inputmode="numeric" autocomplete="off" placeholder="10,00,000" class="w-full h-12 rounded-md bg-white text-[#444444] text-sm pl-10 pr-5 outline-none focus:ring-2 focus:ring-gold-light" />
+                            <span class="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-sm text-body" aria-hidden="true">₹</span>
+                            <input id="sd-value" type="text" inputmode="numeric" autocomplete="off" placeholder="10,00,000" class="w-full h-12 rounded-md bg-white text-body text-sm pl-10 pr-5 outline-none focus:ring-2 focus:ring-gold-light" />
                         </div>
                         <p id="sd-error" class="mt-2 text-sm text-[#ffb4b4] hidden" role="alert"></p>
 
@@ -204,34 +204,34 @@ $schema = array(
                         </div>
                     </div>
 
-                    <!-- <button type="submit" class="w-full h-12 rounded-md bg-gold hover:bg-gold-dark text-white font-semibold transition-colors">
+                    <!-- <button type="submit" class="w-full h-12 rounded-md bg-gold-dark hover:bg-gold text-white font-semibold transition-colors">
                         <   ?php esc_html_e('Calculate Stamp Duty', $td); ?>
                     </button> -->
                 </form>
 
                 <!-- Results -->
-                <div id="sd-results" class="bg-[#fbf6f0] text-[#302F5A] flex flex-col divide-y divide-ink-line" aria-live="polite">
+                <div id="sd-results" class="bg-cream text-navy flex flex-col divide-y divide-ink-line" aria-live="polite">
 
                     <div class="flex-1 flex flex-col items-center justify-center text-center px-6 py-10 lg:py-8">
                         <p class="text-sm"><?php esc_html_e('Stamp Duty for your property is', $td); ?></p>
                         <p id="sd-stamp-amt" class="mt-4 text-3xl font-semibold">₹0</p>
-                        <span class="mt-1 mb-3 block w-40 border-t border-[#302F5A]/40"></span>
+                        <span class="mt-1 mb-3 block w-40 border-t border-navy/40"></span>
                         <p class="text-lg"><?php esc_html_e('Stamp Duty for your property is', $td); ?> <span id="sd-stamp-rate">0.00%</span></p>
                     </div>
 
                     <div class="flex-1 flex flex-col items-center justify-center text-center px-6 py-10 lg:py-8">
                         <p class="text-sm"><?php esc_html_e('Registration Fee for your property is', $td); ?></p>
                         <p id="sd-reg-amt" class="mt-4 text-3xl font-semibold">₹0</p>
-                        <span class="mt-1 mb-3 block w-40 border-t border-[#302F5A]/40"></span>
+                        <span class="mt-1 mb-3 block w-40 border-t border-navy/40"></span>
                         <p class="text-lg"><?php esc_html_e('Registration Fee for your property is', $td); ?> <span id="sd-reg-rate">0.00%</span></p>
                     </div>
 
                     <div class="flex-1 flex flex-col items-center justify-center text-center px-6 py-10 lg:py-8">
                         <p class="text-sm"><?php esc_html_e('Stamp Duty + Registration Fee = Total Fee', $td); ?></p>
                         <p id="sd-total-amt" class="mt-4 text-3xl font-semibold">₹0</p>
-                        <span class="mt-1 mb-3 block w-40 border-t border-[#302F5A]/40"></span>
+                        <span class="mt-1 mb-3 block w-40 border-t border-navy/40"></span>
                         <p class="text-lg"><?php esc_html_e('Total Fee for your property is', $td); ?> <span id="sd-total-rate">0.00%</span></p>
-                        <p id="sd-note" class="mt-4 max-w-sm text-xs text-[#6f6f6f] hidden"></p>
+                        <p id="sd-note" class="mt-4 max-w-sm text-xs text-muted hidden"></p>
                     </div>
                 </div>
             </div>
@@ -249,13 +249,13 @@ $schema = array(
 
                 <p class="mt-6 <?php echo esc_attr($p); ?>"><?php esc_html_e('Estimate the stamp duty and registration charges payable when purchasing a plot, apartment, or villa in Tamil Nadu. Enter your property value above to get an indicative breakdown of government charges.', $td); ?></p>
 
-                <h3 class="mt-5 font-semibold text-[#302F5A]"><?php esc_html_e('How to Calculate Your Property Registration Cost', $td); ?></h3>
+                <h3 class="mt-5 font-semibold text-navy"><?php esc_html_e('How to Calculate Your Property Registration Cost', $td); ?></h3>
                 <p class="mt-2 <?php echo esc_attr($p); ?>"><?php esc_html_e('Use the calculator above to estimate your stamp duty and registration charges in three steps:', $td); ?></p>
 
                 <div class="mt-4 space-y-4">
                     <?php foreach ($steps as $step) : ?>
                         <div>
-                            <h4 class="font-semibold text-[#302F5A]"><?php echo esc_html($step['title']); ?></h4>
+                            <h4 class="font-semibold text-navy"><?php echo esc_html($step['title']); ?></h4>
                             <p class="mt-1 pl-4 <?php echo esc_attr($p); ?>"><?php echo esc_html($step['text']); ?></p>
                         </div>
                     <?php endforeach; ?>
@@ -271,13 +271,13 @@ $schema = array(
 
                 <div class="mt-8 max-w-xl overflow-hidden rounded-lg border border-ink-line">
                     <table class="w-full text-sm text-center">
-                        <thead class="bg-[#302F5A] text-white">
+                        <thead class="bg-navy text-white">
                             <tr>
                                 <th scope="col" class="w-1/2 px-6 py-5 font-semibold border-r border-white/20"><?php esc_html_e('Charge', $td); ?></th>
                                 <th scope="col" class="w-1/2 px-6 py-5 font-semibold"><?php esc_html_e('What It Covers', $td); ?></th>
                             </tr>
                         </thead>
-                        <tbody class="text-[#444444]">
+                        <tbody class="text-body">
                             <tr class="border-b border-ink-line">
                                 <td class="px-6 py-5 border-r border-ink-line"><?php esc_html_e('Stamp Duty', $td); ?></td>
                                 <td class="px-6 py-5"><?php echo esc_html($calc['stamp']); ?>% <?php esc_html_e('of property value', $td); ?></td>
@@ -286,7 +286,7 @@ $schema = array(
                                 <td class="px-6 py-5 border-r border-ink-line"><?php esc_html_e('Registration Fee', $td); ?></td>
                                 <td class="px-6 py-5"><?php echo esc_html($calc['reg']); ?>% <?php esc_html_e('of property value', $td); ?></td>
                             </tr>
-                            <tr class="font-semibold text-[#302F5A]">
+                            <tr class="font-semibold text-navy">
                                 <td class="px-6 py-5 border-r border-ink-line"><?php esc_html_e('Total', $td); ?></td>
                                 <td class="px-6 py-5"><?php esc_html_e('Approximately', $td); ?> <?php echo esc_html($calc['stamp'] + $calc['reg']); ?>%</td>
                             </tr>
@@ -294,7 +294,7 @@ $schema = array(
                     </table>
                 </div>
 
-                <p class="mt-6 <?php echo esc_attr($p); ?>"><strong class="text-[#302F5A]"><?php esc_html_e('Concession for women buyers:', $td); ?></strong>
+                <p class="mt-6 <?php echo esc_attr($p); ?>"><strong class="text-navy"><?php esc_html_e('Concession for women buyers:', $td); ?></strong>
                     <?php
                     printf(
                         /* translators: 1: concessional rate, 2: normal rate */
@@ -304,7 +304,7 @@ $schema = array(
                     );
                     ?>
                 </p>
-                <p class="mt-3 <?php echo esc_attr($p); ?>"><strong class="text-[#302F5A]"><?php esc_html_e('Note:', $td); ?></strong> <?php esc_html_e('Rates are set by the Tamil Nadu government and are subject to revision. Always verify the current rate on the TNREGINET portal or with your local Sub-Registrar office before completing registration.', $td); ?></p>
+                <p class="mt-3 <?php echo esc_attr($p); ?>"><strong class="text-navy"><?php esc_html_e('Note:', $td); ?></strong> <?php esc_html_e('Rates are set by the Tamil Nadu government and are subject to revision. Always verify the current rate on the TNREGINET portal or with your local Sub-Registrar office before completing registration.', $td); ?></p>
             </div>
 
             <!-- Guideline value -->
@@ -312,8 +312,8 @@ $schema = array(
                 <h2 class="<?php echo esc_attr($h2); ?>"><?php esc_html_e('Guideline Value & Property Value: What’s the Difference?', $td); ?></h2>
                 <span class="mt-3 block h-[0.1875rem] w-14 rounded bg-gold"></span>
 
-                <p class="mt-6 <?php echo esc_attr($p); ?>"><?php echo wp_kses(__('Stamp duty in Tamil Nadu is calculated on the <strong class="text-[#302F5A]">higher of two values:</strong> the guideline value (the government’s notified minimum value for a location, also called guidance value) and the value stated in the sale agreement. This means that even if you negotiate a lower price, stamp duty is still computed on the guideline value if it exceeds the agreed price.', $td), array('strong' => array('class' => array()))); ?></p>
-                <p class="mt-3 <?php echo esc_attr($p); ?>"><strong class="text-[#302F5A]"><?php esc_html_e('Tip:', $td); ?></strong> <?php esc_html_e('Guideline values vary by locality and are revised periodically by the Tamil Nadu government. Check the applicable guideline value for your property’s specific location on TNREGINET before finalizing your budget — it may differ from the market price you’re quoted.', $td); ?></p>
+                <p class="mt-6 <?php echo esc_attr($p); ?>"><?php echo wp_kses(__('Stamp duty in Tamil Nadu is calculated on the <strong class="text-navy">higher of two values:</strong> the guideline value (the government’s notified minimum value for a location, also called guidance value) and the value stated in the sale agreement. This means that even if you negotiate a lower price, stamp duty is still computed on the guideline value if it exceeds the agreed price.', $td), array('strong' => array('class' => array()))); ?></p>
+                <p class="mt-3 <?php echo esc_attr($p); ?>"><strong class="text-navy"><?php esc_html_e('Tip:', $td); ?></strong> <?php esc_html_e('Guideline values vary by locality and are revised periodically by the Tamil Nadu government. Check the applicable guideline value for your property’s specific location on TNREGINET before finalizing your budget — it may differ from the market price you’re quoted.', $td); ?></p>
             </div>
 
             <!-- Other costs -->
@@ -324,7 +324,7 @@ $schema = array(
                 <p class="mt-6 <?php echo esc_attr($p); ?>"><?php esc_html_e('Stamp duty and registration charges are a significant part of your purchase cost, but not the only one. Depending on the property and transaction type, you should also budget for:', $td); ?></p>
                 <ul class="mt-3 list-disc pl-6 space-y-1 <?php echo esc_attr($p); ?>">
                     <?php foreach ($other_costs as $cost) : ?>
-                        <li><strong class="text-[#302F5A]"><?php echo esc_html($cost[0]); ?></strong> - <?php echo esc_html($cost[1]); ?></li>
+                        <li><strong class="text-navy"><?php echo esc_html($cost[0]); ?></strong> - <?php echo esc_html($cost[1]); ?></li>
                     <?php endforeach; ?>
                 </ul>
                 <p class="mt-4 <?php echo esc_attr($p); ?>"><?php esc_html_e('Accounting for these upfront helps you plan your total property budget more accurately, rather than being surprised by additional costs at registration.', $td); ?></p>
@@ -336,8 +336,8 @@ $schema = array(
                 <span class="mt-3 block h-[0.1875rem] w-14 rounded bg-gold"></span>
 
                 <p class="mt-6 <?php echo esc_attr($p); ?>"><?php esc_html_e('Use the Stamp Duty Calculator to estimate your registration expenses before finalizing a property purchase. Understanding these charges upfront helps you plan your total budget accurately.', $td); ?></p>
-                <a href="#stamp-calculator" class="mt-4 inline-flex items-center gap-2 font-semibold text-[#302F5A] hover:text-gold transition-colors"><?php esc_html_e('Calculate Your Stamp Duty & Registration Charges', $td); ?> <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
-                <p class="mt-4 <?php echo esc_attr($p); ?>"><strong class="text-[#302F5A]"><?php esc_html_e('Disclaimer:', $td); ?></strong> <?php esc_html_e('The information on this page is for general informational purposes only and does not constitute legal, tax, or financial advice. Stamp duty and registration rates are set by the Tamil Nadu government and are subject to change. Please verify current rates on the TNREGINET portal or with your local Sub-Registrar office before completing any property transaction.', $td); ?></p>
+                <a href="#stamp-calculator" class="mt-4 inline-flex items-center gap-2 font-semibold text-navy hover:text-gold transition-colors"><?php esc_html_e('Calculate Your Stamp Duty & Registration Charges', $td); ?> <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
+                <p class="mt-4 <?php echo esc_attr($p); ?>"><strong class="text-navy"><?php esc_html_e('Disclaimer:', $td); ?></strong> <?php esc_html_e('The information on this page is for general informational purposes only and does not constitute legal, tax, or financial advice. Stamp duty and registration rates are set by the Tamil Nadu government and are subject to change. Please verify current rates on the TNREGINET portal or with your local Sub-Registrar office before completing any property transaction.', $td); ?></p>
             </div>
 
             <!-- Explore projects box -->
@@ -345,12 +345,12 @@ $schema = array(
                 <div class="flex items-center gap-5">
                     <span class="hidden sm:inline-flex w-14 h-14 shrink-0 rounded-full bg-white shadow items-center justify-center text-gold text-xl"><i class="fa-solid fa-house-circle-check" aria-hidden="true"></i></span>
                     <div>
-                        <p class="text-xs uppercase tracking-wide text-[#444444]"><?php esc_html_e('Explore Projects', $td); ?></p>
-                        <p class="mt-1 text-lg font-semibold text-[#302F5A]"><?php esc_html_e('Planning to Buy a Property in Coimbatore?', $td); ?></p>
-                        <p class="mt-1 text-sm text-[#444444]"><?php esc_html_e('Explore properties by location, price, plot size and approval status.', $td); ?></p>
+                        <p class="text-xs uppercase tracking-wide text-body"><?php esc_html_e('Explore Projects', $td); ?></p>
+                        <p class="mt-1 text-lg font-semibold text-navy"><?php esc_html_e('Planning to Buy a Property in Coimbatore?', $td); ?></p>
+                        <p class="mt-1 text-sm text-body"><?php esc_html_e('Explore properties by location, price, plot size and approval status.', $td); ?></p>
                     </div>
                 </div>
-                <a href="<?php echo esc_url($home . '#projects'); ?>" class="inline-flex items-center justify-center gap-2 shrink-0 bg-[#302F5A] hover:bg-ink text-white font-semibold text-sm px-8 py-4 rounded-lg transition-colors"><?php esc_html_e('Explore Projects', $td); ?> <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
+                <a href="<?php echo esc_url($home . '#projects'); ?>" class="inline-flex items-center justify-center gap-2 shrink-0 bg-navy hover:bg-ink text-white font-semibold text-sm px-8 py-4 rounded-lg transition-colors"><?php esc_html_e('Explore Projects', $td); ?> <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
             </div>
 
         </div>
@@ -359,19 +359,19 @@ $schema = array(
     <!-- ======================= FAQ ======================= -->
     <section class="bg-brand-cream py-16 sm:py-20">
         <div class="<?php echo esc_attr($container); ?>">
-            <h2 class="reveal font-prata text-[#302F5A] text-3xl sm:text-4xl leading-tight text-center"><?php esc_html_e('FAQs', $td); ?></h2>
+            <h2 class="reveal section-title text-center"><?php esc_html_e('FAQs', $td); ?></h2>
 
             <div class="reveal mt-10 max-w-3xl mx-auto">
                 <?php foreach ($faqs as $i => $faq) : ?>
                     <details name="emi-faq" class="border-b border-[#d9cdbd]" <?php echo 0 === $i ? 'open' : ''; ?>>
-                        <summary class="flex items-center justify-between gap-6 cursor-pointer list-none py-5 text-[#302F5A] font-medium [&::-webkit-details-marker]:hidden">
+                        <summary class="flex items-center justify-between gap-6 cursor-pointer list-none py-5 text-navy font-medium [&::-webkit-details-marker]:hidden">
                             <span><?php echo esc_html(($i + 1) . '. ' . $faq['q']); ?></span>
                             <span class="shrink-0 text-gold">
                                 <span class="faq-plus"><i class="fa-solid fa-plus" aria-hidden="true"></i></span>
                                 <span class="faq-minus"><i class="fa-solid fa-minus" aria-hidden="true"></i></span>
                             </span>
                         </summary>
-                        <p class="pb-5 pr-10 pl-5 text-sm leading-relaxed text-[#444444]"><?php echo esc_html($faq['a']); ?></p>
+                        <p class="pb-5 pr-10 pl-5 text-sm leading-relaxed text-body"><?php echo esc_html($faq['a']); ?></p>
                     </details>
                 <?php endforeach; ?>
             </div>

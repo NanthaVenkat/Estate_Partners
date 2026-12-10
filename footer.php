@@ -32,15 +32,15 @@ get_template_part('template-parts/property-landing/floating-whatsapp');
 <!-- ======================= CTA STRIP ======================= -->
 <section class="bg-gold">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-        <h2 class="text-white text-2xl sm:text-3xl xl:text-4xl leading-tight">Let’s help you find a space that truly feels home</h2>
-        <a href="tel:+917092958830" class="inline-flex items-center gap-3 bg-[#302F5A] hover:bg-ink text-white font-semibold text-xl px-7 py-4 rounded-lg transition-colors shrink-0">
+        <h2 class="font-prata text-white text-2xl sm:text-3xl xl:text-4xl leading-tight text-balance">Let’s help you find a space that truly feels home</h2>
+        <a href="tel:+917092958830" class="inline-flex items-center gap-3 bg-navy hover:bg-ink text-white font-semibold text-xl px-7 py-4 rounded-lg transition-colors shrink-0">
             <i class="fa-solid fa-phone text-lg" aria-hidden="true"></i> +91 70929 58830
         </a>
     </div>
 </section>
 
 <!-- ======================= FOOTER ======================= -->
-<footer id="contact" class="bg-[#302E5A] text-white scroll-mt-24">
+<footer id="contact" class="bg-navy text-white scroll-mt-24">
 
     <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
         <!-- Brand -->
@@ -53,27 +53,27 @@ get_template_part('template-parts/property-landing/floating-whatsapp');
 
         <!-- Quick links -->
         <nav aria-label="Quick links">
-            <p class="text-xl mb-5">Quick Links</p>
+            <p class="font-prata text-xl mb-5">Quick Links</p>
             <ul class="space-y-3 text-sm">
-                <li><a href="https://estatepartners.in/" class="footer-link">Home</a></li>
-                <li><a href="https://estatepartners.in/about-us/" class="footer-link">About Us</a></li>
-                <li><a href="https://estatepartners.in/contact-us/" class="footer-link">Contact Us </a></li>
-                <li><a href="https://estatepartners.in/blog/" class="footer-link">Blog</a></li>
-                <li><a href="<?php echo esc_url($home . '#enquire'); ?>" class="footer-link">NRI Guide</a></li>
-                <li><a href="<?php echo esc_url($home . '#enquire'); ?>" class="footer-link">New Buyers guide</a></li>
-                <li><a href="https://estatepartners.in/privacy-policy/" class="footer-link">Privacy Policy</a></li>
-                <li><a href="https://estatepartners.in/terms-and-conditions/" class="footer-link">Term & Conditions</a></li>
+                <li><a href="<?php echo esc_url(home_url('/')); ?>" class="footer-link">Home</a></li>
+                <li><a href="<?php echo esc_url(home_url('/about-us/')); ?>" class="footer-link">About Us</a></li>
+                <li><a href="<?php echo esc_url(home_url('/contact-us/')); ?>" class="footer-link">Contact Us</a></li>
+                <li><a href="<?php echo esc_url(home_url('/blog/')); ?>" class="footer-link">Blog</a></li>
+                <li><a href="<?php echo esc_url(get_post_type_archive_link('nriguidence') ?: $home . '#enquire'); ?>" class="footer-link">NRI Guide</a></li>
+                <li><a href="<?php echo esc_url(get_post_type_archive_link('buyersguide') ?: $home . '#enquire'); ?>" class="footer-link">New Buyers guide</a></li>
+                <li><a href="<?php echo esc_url(home_url('/privacy-policy/')); ?>" class="footer-link">Privacy Policy</a></li>
+                <li><a href="<?php echo esc_url(home_url('/terms-and-conditions/')); ?>" class="footer-link">Terms &amp; Conditions</a></li>
             </ul>
         </nav>
 
         <!-- Projects -->
         <nav aria-label="Explore projects">
-            <p class="text-xl mb-5">Projects</p>
+            <p class="font-prata text-xl mb-5">Projects</p>
             <ul class="space-y-3 text-sm">
-                <li><a href="https://estatepartners.in/all-projects/" class="footer-link">All Projects</a></li>
-                <li><a href="https://estatepartners.in/apartments/" class="footer-link">Apartments</a></li>
-                <li><a href="https://estatepartners.in/villas/" class="footer-link">Villas</a></li>
-                <li><a href="https://estatepartners.in/plots/" class="footer-link">Plots</a></li>
+                <li><a href="<?php echo esc_url(home_url('/all-projects/')); ?>" class="footer-link">All Projects</a></li>
+                <li><a href="<?php echo esc_url(home_url('/apartments/')); ?>" class="footer-link">Apartments</a></li>
+                <li><a href="<?php echo esc_url(home_url('/villas/')); ?>" class="footer-link">Villas</a></li>
+                <li><a href="<?php echo esc_url(home_url('/plots/')); ?>" class="footer-link">Plots</a></li>
             </ul>
         </nav>
 
@@ -98,6 +98,7 @@ get_template_part('template-parts/property-landing/floating-whatsapp');
                 </div> -->
             </div>
         </div>
+    </div>
 </footer>
 
 <?php wp_footer(); ?>

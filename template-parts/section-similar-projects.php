@@ -31,8 +31,8 @@ if ($properties->have_posts()) : ?>
     <section class="bg-white py-16 sm:py-20">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center">
-                <p class="text-gold font-bold uppercase tracking-[0.18em] text-sm mb-3">for you</p>
-                <h2 class="font-prata text-[#302F5A] text-3xl sm:text-4xl leading-tight">Similar Projects</h2>
+                <p class="section-eyebrow mb-3">for you</p>
+                <h2 class="section-title">Similar Projects</h2>
             </div>
 
             <div class="swiper similar-projects-swiper mt-12">
@@ -47,8 +47,8 @@ if ($properties->have_posts()) : ?>
                 <div class="flex items-center justify-between mt-8">
                     <div class="similar-projects-pagination swiper-pagination !static !w-auto"></div>
                     <div class="flex items-center gap-3">
-                        <button class="similar-projects-prev w-12 h-12 rounded-full border border-[#302F5A]/30 inline-flex items-center justify-center hover:bg-[#302F5A] hover:text-white transition-colors" aria-label="Previous"><i class="fa-solid fa-arrow-left"></i></button>
-                        <button class="similar-projects-next w-12 h-12 rounded-full border border-[#302F5A]/30 inline-flex items-center justify-center hover:bg-[#302F5A] hover:text-white transition-colors" aria-label="Next"><i class="fa-solid fa-arrow-right"></i></button>
+                        <button class="similar-projects-prev w-12 h-12 rounded-full border border-navy/30 inline-flex items-center justify-center hover:bg-navy hover:text-white transition-colors" aria-label="Previous"><i class="fa-solid fa-arrow-left"></i></button>
+                        <button class="similar-projects-next w-12 h-12 rounded-full border border-navy/30 inline-flex items-center justify-center hover:bg-navy hover:text-white transition-colors" aria-label="Next"><i class="fa-solid fa-arrow-right"></i></button>
                     </div>
                 </div>
             </div>

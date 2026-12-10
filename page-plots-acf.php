@@ -91,10 +91,10 @@ get_header();
             <div class="mx-auto max-w-5xl mt-10 grid gap-8">
 
                 <div class="text-center">
-                    <h2 class="font-prata text-3xl sm:text-4xl text-[#302F5A] mt-2 mb-6">Pricing</h2>
+                    <h2 class="section-title mt-2 mb-6">Pricing</h2>
                     <div class="overflow-x-auto">
                         <table class="w-full text-sm border border-ink-line rounded-xl overflow-hidden">
-                            <thead class="bg-[#302F5A] text-white">
+                            <thead class="bg-navy text-white">
                                 <tr>
                                     <th class="px-4 py-3">PHASE</th>
                                     <th class="px-4 py-3">CENT</th>
@@ -144,14 +144,14 @@ get_header();
             <div class="relative grid lg:grid-cols-2 gap-6 z-10">
                 <div class="text-gold">
                     <p class="font-bold uppercase tracking-[0.18em] text-sm mb-3">site visit</p>
-                    <h2 class="font-prata text-3xl sm:text-4xl leading-tight"><span class="text-[#302F5A]">See It. Walk It. </span><br class="hidden sm:inline-block">Imagine Your Home.</h2>
+                    <h2 class="font-prata text-3xl sm:text-4xl leading-tight"><span class="text-navy">See It. Walk It. </span><br class="hidden sm:inline-block">Imagine Your Home.</h2>
                 </div>
 
                 <div id="enquire" class="bg-white rounded-xl shadow-xl p-6 sm:p-8 scroll-mt-28 max-w-lg lg:ml-auto">
-                    <p id="site-visit" class="font-bold text-gold uppercase tracking-[0.18em] text-sm mb-3 text-center">SCHEDULE A</p>
-                    <h2 class="font-prata text-2xl text-[#302F5A] text-center">Free Site Visit to Aara Enclave</h2>
+                    <p id="site-visit" class="font-bold text-gold-dark uppercase tracking-[0.18em] text-sm mb-3 text-center">SCHEDULE A</p>
+                    <h2 class="font-prata text-2xl text-navy text-center">Free Site Visit to Aara Enclave</h2>
                     <?php echo do_shortcode('[wpforms id="300"]'); ?>
-                    <p class="flex items-center gap-6 p-4 rounded-xl border border-[#B3814E80] bg-[#FCF7F3] text-[#404042]"><i class="fa-solid fa-taxi text-gold text-3xl"></i> Free cab assistance available — subject to availability.</p>
+                    <p class="flex items-center gap-6 p-4 rounded-xl border border-[#B3814E80] bg-cream text-[#404042]"><i class="fa-solid fa-taxi text-gold text-3xl"></i> Free cab assistance available — subject to availability.</p>
                 </div>
             </div>
 
@@ -162,9 +162,9 @@ get_header();
     <section id="about" class="py-16 sm:py-20 lg:py-24 scroll-mt-24">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
-            <div class="reveal sm:text-lg text-[#444444]">
-                <p class="text-gold font-bold uppercase tracking-[0.18em] text-sm mb-3">assistance</p>
-                <h2 class="font-prata text-[#302F5A] text-3xl sm:text-4xl leading-tight">NRI Assistance</h2>
+            <div class="reveal sm:text-lg text-body">
+                <p class="section-eyebrow mb-3">assistance</p>
+                <h2 class="section-title">NRI Assistance</h2>
                 <p class="mt-5 leading-relaxed">For NRIs looking to invest back home, Adissia offers a seamless and structured land buying experience. From remote assistance to verified legal documentation and guided processes, every detail is handled with care.</p>
                 <p class="mt-4 leading-relaxed">This ensures your investment in Coimbatore is secure, transparent,
                     and easy to manage, no matter where you are.</p>
@@ -201,24 +201,24 @@ get_header();
                 </div>
             </div>
 
-            <div class="grid lg:grid-cols-3 bg-[#FCF7F3] p-6 sm:p-12 rounded-3xl border border-[#B3814E80] gap-6">
+            <div class="grid lg:grid-cols-3 bg-cream p-6 sm:p-12 rounded-3xl border border-[#B3814E80] gap-6">
                 <h2 class="text-gold font-prata text-xl lg:text-2xl font-semibold text-center col-span-2 md:col-span-3">Ready to Find Your Plots?</h2>
-                <p class="max-w-4xl mx-auto text-[#444444] leading-relaxed col-span-3">Get the Latest Price, Availability & Project Details</p>
+                <p class="max-w-4xl mx-auto text-body leading-relaxed col-span-3">Get the Latest Price, Availability & Project Details</p>
 
                 <div class="col-span-3">
                     <?php echo do_shortcode('[wpforms id="41"]'); ?>
                 </div>
                 <div class="col-span-3 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-2 2xl:grid-cols-3 gap-4 text-base">
                     <a href="#site-visit" class="p-2 xl:py-3 xl:px-4 border border-[#B3814E] rounded-md flex items-center gap-3">
-                        <i class="fa-solid fa-phone text-xl xl:text-2xl text-[#302F5A] border p-3 rounded-full"></i>
+                        <i class="fa-solid fa-phone text-xl xl:text-2xl text-navy border p-3 rounded-full"></i>
                         Get Free Consultation
                     </a>
                     <a href="http://estatepartners.in/wp-content/uploads/2026/11/Aaraspaces-Brochure.pdf" class="p-2 xl:py-3 xl:px-4 border border-[#B3814E] rounded-md flex items-center gap-3">
-                        <i class="fa-brands fa-whatsapp text-xl xl:text-2xl text-[#302F5A] border p-3 rounded-full"></i>
+                        <i class="fa-brands fa-whatsapp text-xl xl:text-2xl text-navy border p-3 rounded-full"></i>
                         WhatsApp
                     </a>
                     <a href="https://wa.me/917092958830" class="p-2 xl:py-3 xl:px-4 border border-[#B3814E] rounded-md flex items-center gap-3">
-                        <i class="fa-regular fa-calendar-check text-xl xl:text-2xl text-[#302F5A] border p-3 rounded-full"></i>
+                        <i class="fa-regular fa-calendar-check text-xl xl:text-2xl text-navy border p-3 rounded-full"></i>
                         Book Site Visit
                     </a>
                 </div>
@@ -236,14 +236,14 @@ get_header();
                     <img src="https://estatepartners.in/wp-content/uploads/2026/11/Aara_Enclave_Logo.png" alt="Aara enclave" class="w-14" loading="lazy" />
                 </span>
                 <div>
-                    <p class="text-gold font-semibold uppercase text-xs tracking-wide mb-3">Developer</p>
-                    <h2 class="font-prata text-3xl text-[#302F5A]">Aara Enclave</h2>
+                    <p class="section-eyebrow mb-3">Developer</p>
+                    <h2 class="font-prata text-3xl text-navy">Aara Enclave</h2>
                 </div>
                 <p class="text-sm leading-relaxed">Aara enclave focuses on developing residential and commercial properties in Coimbatore, with projects designed around location, planning and long-term usability.</p>
             </div>
 
             <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-12 lg:gap-18 mt-12">
-                <h2 class="font-semibold text-center sm:col-span-2 xl:col-span-3 text-3xl text-[#302F5A]">OTHER PROJECTS</h2>
+                <h2 class="font-semibold text-center sm:col-span-2 xl:col-span-3 text-3xl text-navy">OTHER PROJECTS</h2>
                 <?php
                 $properties = new WP_Query(array(
                     'post_type' => 'project',
@@ -283,7 +283,7 @@ get_header();
     <!-- FAQ -->
     <section class="bg-brand-cream py-16 sm:py-20">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
-            <h2 class="font-prata text-3xl sm:text-4xl text-[#302F5A] text-center">FAQs</h2>
+            <h2 class="section-title text-center">FAQs</h2>
             <div class="mt-8 divide-y divide-gold/30 border-b border-gold/30">
                 <details class="py-4" open>
                     <summary class="cursor-pointer list-none flex items-center justify-between gap-4 text-sm sm:text-base font-medium text-[#222]">
@@ -355,7 +355,6 @@ get_header();
 </main>
 
 <!-- Floating WhatsApp -->
-<?php get_template_part('template-parts/property-landing/floating-whatsapp'); ?>
 
 <!-- Page scripts (gallery swiper, tabs, FAQ toggle, accordion, etc.) -->
 <?php get_template_part('template-parts/property-landing/scripts'); ?>

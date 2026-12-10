@@ -23,9 +23,9 @@ $home = home_url('/');
 $container = 'container mx-auto px-4 sm:px-6 lg:px-8';
 $section   = 'py-16 sm:py-20 lg:py-24';
 $eyebrow   = 'text-gold font-bold uppercase tracking-[0.18em] text-sm mb-3';
-$h2        = 'font-prata text-[#302F5A] text-3xl sm:text-4xl leading-tight';
-$body      = 'sm:text-lg text-[#444444]';
-$btn_gold  = 'inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-white font-semibold px-7 py-3.5 rounded-lg transition-colors';
+$h2        = 'font-prata text-navy text-3xl sm:text-4xl leading-tight';
+$body      = 'sm:text-lg text-body';
+$btn_gold  = 'inline-flex items-center gap-2 bg-gold-dark hover:bg-gold text-white font-semibold px-7 py-3.5 rounded-lg transition-colors';
 
 /* ------------------------------------------------------------------ *
  * Content (edit text here; the markup below loops over these arrays)
@@ -150,8 +150,8 @@ $faqs = array(
                 <h1 class="font-prata text-4xl sm:text-5xl lg:text-6xl leading-tight"><?php esc_html_e('Building Trust, One Home at a Time', $td); ?></h1>
                 <p class="mt-5 sm:text-lg leading-relaxed text-white/90"><?php esc_html_e('For over a decade, Estate Partners has helped families and investors find verified, well-located properties across Coimbatore.', $td); ?></p>
                 <div class="mt-8 flex flex-wrap gap-4">
-                    <a href="https://estatepartners.in/all-projects/" class="<?php echo esc_attr($btn_gold); ?>"><?php esc_html_e('Explore Our Properties', $td); ?> <i class="fa-solid fa-arrow-right text-sm"></i></a>
-                    <button type="button" class="js-open-enquiry-modal inline-flex items-center gap-2 border border-white hover:bg-white hover:text-[#302F5A] text-white font-semibold px-7 py-3.5 rounded-lg transition-colors"><?php esc_html_e('Talk to Our Experts', $td); ?> <i class="fa-solid fa-arrow-right text-sm"></i></button>
+                    <a href="<?php echo esc_url(home_url('/all-projects/')); ?>" class="<?php echo esc_attr($btn_gold); ?>"><?php esc_html_e('Explore Our Properties', $td); ?> <i class="fa-solid fa-arrow-right text-sm"></i></a>
+                    <button type="button" class="js-open-enquiry-modal inline-flex items-center gap-2 border border-white hover:bg-white hover:text-navy text-white font-semibold px-7 py-3.5 rounded-lg transition-colors"><?php esc_html_e('Talk to Our Experts', $td); ?> <i class="fa-solid fa-arrow-right text-sm"></i></button>
                     <!-- <button type="button"
                         class="js-open-enquiry-modal hidden md:inline-flex items-center gap-2 bg-[#B3814E] text-white font-medium text-sm px-6 py-3 rounded-lg hover:bg-gold-dark transition-colors whitespace-nowrap">
                         <i class="fa-regular fa-paper-plane text-sm" aria-hidden="true"></i>
@@ -170,8 +170,8 @@ $faqs = array(
                     <div class="flex items-center justify-center gap-3 lg:px-4">
                         <img src="<?php echo esc_attr($stat['icon']); ?>" alt="<?php echo esc_html($stat['label']); ?>" class="w-12 h-12">
                         <div>
-                            <p class="text-xl lg:text-2xl font-semibold text-[#302F5A] leading-none"><?php echo esc_html($stat['num']); ?></p>
-                            <p class="mt-1 text-xs text-[#444444]"><?php echo esc_html($stat['label']); ?></p>
+                            <p class="text-xl lg:text-2xl font-semibold text-navy leading-none"><?php echo esc_html($stat['num']); ?></p>
+                            <p class="mt-1 text-xs text-body"><?php echo esc_html($stat['label']); ?></p>
                         </div>
                     </div>
                 <?php endforeach; ?>
@@ -213,21 +213,21 @@ $faqs = array(
                 <img src="https://estatepartners.in/wp-content/uploads/2026/11/about-beam.svg" alt="" class="absolute left-0 -top-12 h-[22.5rem] w-full">
 
                 <!-- Nodes -->
-                <span class="absolute left-[30%] top-[35.8%] -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-[#302F5A] text-white inline-flex items-center justify-center text-2xl shadow-lg"><i class="fa-solid <?php echo esc_attr($vmo['vision']['icon']); ?>"></i></span>
-                <span class="absolute left-1/2 top-[50%] -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-[#302F5A] text-white inline-flex items-center justify-center text-2xl shadow-lg"><i class="fa-solid <?php echo esc_attr($vmo['mission']['icon']); ?>"></i></span>
-                <span class="absolute left-[70%] top-[35.8%] -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-[#302F5A] text-white inline-flex items-center justify-center text-2xl shadow-lg"><i class="fa-solid <?php echo esc_attr($vmo['objective']['icon']); ?>"></i></span>
+                <span class="absolute left-[30%] top-[35.8%] -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-navy text-white inline-flex items-center justify-center text-2xl shadow-lg"><i class="fa-solid <?php echo esc_attr($vmo['vision']['icon']); ?>"></i></span>
+                <span class="absolute left-1/2 top-[50%] -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-navy text-white inline-flex items-center justify-center text-2xl shadow-lg"><i class="fa-solid <?php echo esc_attr($vmo['mission']['icon']); ?>"></i></span>
+                <span class="absolute left-[70%] top-[35.8%] -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-navy text-white inline-flex items-center justify-center text-2xl shadow-lg"><i class="fa-solid <?php echo esc_attr($vmo['objective']['icon']); ?>"></i></span>
 
                 <!-- Texts -->
                 <div class="absolute left-0 top-[42%] w-[32%] text-center <?php echo esc_attr($body); ?>">
-                    <h3 class="font-prata text-[#302F5A] text-3xl"><?php echo esc_html($vmo['vision']['title']); ?></h3>
+                    <h3 class="font-prata text-navy text-3xl"><?php echo esc_html($vmo['vision']['title']); ?></h3>
                     <p class="mt-3 text-base leading-relaxed"><?php echo esc_html($vmo['vision']['text']); ?></p>
                 </div>
                 <div class="absolute right-0 top-[42%] w-[32%] text-center <?php echo esc_attr($body); ?>">
-                    <h3 class="font-prata text-[#302F5A] text-3xl"><?php echo esc_html($vmo['objective']['title']); ?></h3>
+                    <h3 class="font-prata text-navy text-3xl"><?php echo esc_html($vmo['objective']['title']); ?></h3>
                     <p class="mt-3 text-base leading-relaxed"><?php echo esc_html($vmo['objective']['text']); ?></p>
                 </div>
                 <div class="absolute left-1/2 top-[66%] -translate-x-1/2 w-[38%] text-center <?php echo esc_attr($body); ?>">
-                    <h3 class="font-prata text-[#302F5A] text-3xl"><?php echo esc_html($vmo['mission']['title']); ?></h3>
+                    <h3 class="font-prata text-navy text-3xl"><?php echo esc_html($vmo['mission']['title']); ?></h3>
                     <p class="mt-3 text-base leading-relaxed"><?php echo esc_html($vmo['mission']['text']); ?></p>
                 </div>
             </div>
@@ -242,9 +242,9 @@ $faqs = array(
                 <div class="grid gap-8 <?php echo esc_attr($body); ?>">
                     <?php foreach (array('vision', 'mission', 'objective') as $key) : ?>
                         <div class="reveal flex items-start gap-5">
-                            <span class="w-14 h-14 rounded-full bg-[#302F5A] text-gold-light inline-flex items-center justify-center text-xl shrink-0"><i class="fa-solid <?php echo esc_attr($vmo[$key]['icon']); ?>"></i></span>
+                            <span class="w-14 h-14 rounded-full bg-navy text-gold-light inline-flex items-center justify-center text-xl shrink-0"><i class="fa-solid <?php echo esc_attr($vmo[$key]['icon']); ?>"></i></span>
                             <div>
-                                <h3 class="font-prata text-[#302F5A] text-2xl sm:text-3xl"><?php echo esc_html($vmo[$key]['title']); ?></h3>
+                                <h3 class="font-prata text-navy text-2xl sm:text-3xl"><?php echo esc_html($vmo[$key]['title']); ?></h3>
                                 <p class="mt-2 text-base leading-relaxed"><?php echo esc_html($vmo[$key]['text']); ?></p>
                             </div>
                         </div>
@@ -264,13 +264,13 @@ $faqs = array(
             <div class="reveal">
                 <p class="<?php echo esc_attr($eyebrow); ?>"><?php esc_html_e('Estate Partners', $td); ?></p>
                 <h2 class="<?php echo esc_attr($h2); ?>"><?php esc_html_e('What Sets Estate Partners Apart', $td); ?></h2>
-                <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-8 text-[#444444]">
+                <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-8 text-body">
                     <?php foreach ($apart as $item) : ?>
                         <div class="border-b pb-4 border-gold">
                             <span class="w-12 h-12 inline-flex items-center justify-center text-xl">
                                 <img src="<?php echo esc_attr($item['icon']); ?>" alt="<?php echo esc_html($item['title']); ?>" class="w-full h-full">
                             </span>
-                            <h3 class="mt-4 text-lg font-semibold text-gold"><?php echo esc_html($item['title']); ?></h3>
+                            <h3 class="mt-4 text-lg font-semibold text-gold-dark"><?php echo esc_html($item['title']); ?></h3>
                             <p class="mt-2 text-sm sm:text-base leading-relaxed"><?php echo esc_html($item['text']); ?></p>
                         </div>
                     <?php endforeach; ?>
@@ -285,10 +285,10 @@ $faqs = array(
             <h2 class="reveal <?php echo esc_attr($h2); ?> text-center"><?php esc_html_e('Our Values', $td); ?></h2>
             <div class="mt-10 sm:mt-12 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
                 <?php foreach ($values as $item) : ?>
-                    <div class="reveal bg-white rounded-xl shadow-lg p-7 sm:p-8 text-[#444444]">
+                    <div class="reveal bg-white rounded-xl shadow-lg p-7 sm:p-8 text-body">
                         <div class="flex items-center gap-4">
                             <img src="<?php echo esc_attr($item['icon']); ?>" alt="<?php echo esc_html($item['title']); ?>" class="w-10 h-10">
-                            <h3 class="text-[#302F5A] font-semibold text-2xl"><?php echo esc_html($item['title']); ?></h3>
+                            <h3 class="text-navy font-semibold text-2xl"><?php echo esc_html($item['title']); ?></h3>
                         </div>
                         <p class="mt-4 leading-relaxed"><?php echo esc_html($item['text']); ?></p>
                     </div>
@@ -341,17 +341,17 @@ $faqs = array(
     <section class="bg-brand-cream <?php echo esc_attr($section); ?>">
         <div class="<?php echo esc_attr($container); ?>">
             <h2 class="reveal <?php echo esc_attr($h2); ?> text-center"><?php esc_html_e('Why Choose Estate Partners', $td); ?></h2>
-            <p class="reveal mt-3 text-center text-sm text-[#444444]"><?php esc_html_e('Guided with expertise. Delivered with transparency.', $td); ?></p>
+            <p class="reveal mt-3 text-center text-sm text-body"><?php esc_html_e('Guided with expertise. Delivered with transparency.', $td); ?></p>
 
             <div class="swiper why-swiper mt-10 sm:mt-12 !py-2" style="--swiper-theme-color:#b3814e;">
                 <div class="swiper-wrapper">
                     <?php foreach ($why as $i => $item) : ?>
                         <div class="swiper-slide !h-auto">
-                            <article class="why-card group h-full rounded-2xl border border-ink-line bg-white p-7 text-[#444444] shadow-sm transition-colors duration-300 hover:bg-gold hover:border-gold hover:text-white hover:shadow-xl">
+                            <article class="why-card group h-full rounded-2xl border border-ink-line bg-white p-7 text-body shadow-sm transition-colors duration-300 hover:bg-gold hover:border-gold hover:text-white hover:shadow-xl">
                                 <span class="w-12 h-12 rounded-full bg-gold-pale text-gold inline-flex items-center justify-center text-lg transition-colors group-hover:bg-white/20 group-hover:text-white">
                                     <img src="<?php echo esc_url($item['icon']); ?>" alt="<?php echo esc_attr($item['title']); ?>" class="w-12 h-12" loading="lazy" />
                                 </span>
-                                <h3 class="mt-5 text-lg font-semibold text-[#302F5A] transition-colors group-hover:text-white"><?php echo esc_html($item['title']); ?></h3>
+                                <h3 class="mt-5 text-lg font-semibold text-navy transition-colors group-hover:text-white"><?php echo esc_html($item['title']); ?></h3>
                                 <p class="mt-3 text-sm leading-relaxed"><?php echo esc_html($item['text']); ?></p>
                             </article>
                         </div>
@@ -368,21 +368,21 @@ $faqs = array(
             <div class="reveal text-center">
                 <p class="<?php echo esc_attr($eyebrow); ?>"><?php esc_html_e('Process', $td); ?></p>
                 <h2 class="<?php echo esc_attr($h2); ?>"><?php esc_html_e('Your Journey With Estate Partner', $td); ?></h2>
-                <p class="mt-3 max-w-2xl mx-auto text-sm sm:text-base text-[#444444]"><?php esc_html_e('A simple, transparent approach designed to make your land-buying journey smooth and hassle-free.', $td); ?></p>
+                <p class="mt-3 max-w-2xl mx-auto text-sm sm:text-base text-body"><?php esc_html_e('A simple, transparent approach designed to make your land-buying journey smooth and hassle-free.', $td); ?></p>
             </div>
 
             <div class="swiper process-swiper mt-10 sm:mt-14" style="--swiper-theme-color:#b3814e;">
                 <div class="swiper-wrapper">
                     <?php foreach ($steps as $i => $step) : ?>
-                        <div class="swiper-slide !flex flex-col text-center !h-auto shadow-sm last:border-r-0 px-5 text-[#444444]">
-                            <p class="text-xs font-bold tracking-[0.18em] text-[#302F5A] "><?php echo esc_html(sprintf('STEP %d', $i + 1)); ?></p>
+                        <div class="swiper-slide !flex flex-col text-center !h-auto shadow-sm last:border-r-0 px-5 text-body">
+                            <p class="text-xs font-bold tracking-[0.18em] text-navy "><?php echo esc_html(sprintf('STEP %d', $i + 1)); ?></p>
                             <span class="rounded-full inline-flex item-center justify-center p-3 bg-white shadow-sm w-14 h-14 mx-auto mt-4">
                                 <img src="<?php echo esc_url($step['icon']); ?>" alt="<?php echo esc_attr($step['title']); ?>" class="w-full h-full" loading="lazy" />
                             </span>
-                            <h3 class="mt-4 text-sm font-bold uppercase tracking-wide text-[#302F5A]"><?php echo esc_html($step['title']); ?></h3>
+                            <h3 class="mt-4 text-sm font-bold uppercase tracking-wide text-navy"><?php echo esc_html($step['title']); ?></h3>
                             <p class="mt-3 text-sm leading-relaxed pb-3"><?php echo esc_html($step['text']); ?></p>
 
-                            <div class="mt-auto border-b-2 border-[#302F5A] h-2"></div>
+                            <div class="mt-auto border-b-2 border-navy h-2"></div>
                         </div>
                     <?php endforeach; ?>
                 </div>
@@ -392,7 +392,7 @@ $faqs = array(
     </section>
 
     <!-- ======================= HOW WE VERIFY ======================= -->
-    <section class="bg-[#302F5A] <?php echo esc_attr($section); ?>">
+    <section class="bg-navy <?php echo esc_attr($section); ?>">
         <div class="<?php echo esc_attr($container); ?>">
             <div class="reveal text-center text-white">
                 <p class="text-gold-light font-bold uppercase tracking-[0.18em] text-sm mb-3"><?php esc_html_e('Trust & Verification', $td); ?></p>
@@ -401,9 +401,9 @@ $faqs = array(
             </div>
             <div class="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <?php foreach ($verify as $item) : ?>
-                    <div class="reveal bg-white rounded-xl p-7 shadow-lg text-[#444444]">
+                    <div class="reveal bg-white rounded-xl p-7 shadow-lg text-body">
                         <span class="inline-flex items-center justify-center text-lg"><img src="<?php echo esc_url($item['icon']); ?>" alt="<?php echo esc_attr($item['title']); ?>" class="w-14 h-14" loading="lazy" /></span>
-                        <h3 class="mt-4 text-lg font-semibold text-[#302F5A]"><?php echo esc_html($item['title']); ?></h3>
+                        <h3 class="mt-4 text-lg font-semibold text-navy"><?php echo esc_html($item['title']); ?></h3>
                         <p class="mt-2 text-sm sm:text-base leading-relaxed"><?php echo esc_html($item['text']); ?></p>
                     </div>
                 <?php endforeach; ?>
@@ -421,7 +421,7 @@ $faqs = array(
 
                 <div class="mt-8 space-y-4">
                     <?php foreach ($faqs as $i => $faq) : ?>
-                        <details name="faq" class="group rounded-lg bg-white text-[#302F5A] shadow-md open:bg-gold open:text-white transition-colors" <?php echo 0 === $i ? 'open' : ''; ?>>
+                        <details name="faq" class="group rounded-lg bg-white text-navy shadow-md open:bg-gold open:text-white transition-colors" <?php echo 0 === $i ? 'open' : ''; ?>>
                             <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-6 py-4 font-semibold [&::-webkit-details-marker]:hidden">
                                 <span><?php echo esc_html($faq['q']); ?></span>
                                 <span class="w-7 h-7 rounded-full border border-current inline-flex items-center justify-center shrink-0 text-xs transition-transform group-open:rotate-180"><i class="fa-solid fa-chevron-down"></i></span>
@@ -433,7 +433,11 @@ $faqs = array(
             </div>
 
             <div class="reveal hidden lg:flex justify-center items-end self-end">
-                <img src="<?php echo esc_url($a . 'faq-person.png'); ?>" alt="" class="max-h-[40rem] w-auto object-contain object-bottom" loading="lazy" />
+                <?php
+                // $a was never defined, so this printed a broken image. Add assets/images/faq-person.png to show it.
+                if (file_exists(get_template_directory() . '/assets/images/faq-person.png')) : ?>
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/faq-person.png'); ?>" alt="" class="max-h-[40rem] w-auto object-contain object-bottom" loading="lazy" />
+                <?php endif; ?>
             </div>
         </div>
     </section>

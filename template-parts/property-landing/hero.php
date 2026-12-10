@@ -14,6 +14,7 @@ $actions   = get_field('hero_actions') ?: array();
 $features  = get_field('feature_strip') ?: array();
 ?>
 <!-- ======================= HERO ======================= -->
+<?php if ($title || $bg || $f_code) : // no ACF content yet: skip the hero, keep the feature strip ?>
 <section class="relative isolate xl:pb-14">
     <div class="absolute inset-0 -z-10">
         <?php if ($bg) : ?>
@@ -53,33 +54,32 @@ $features  = get_field('feature_strip') ?: array();
                     <?php endif; ?>
 
                     <?php if ($cta) : ?>
-                        <button type="button" class="js-open-enquiry-modal mt-8 inline-block bg-gold text-white text-base font-medium px-5 py-2 rounded-xl">
+                        <button type="button" class="js-open-enquiry-modal btn btn-primary mt-8">
                             <span><?php echo esc_html($cta); ?></span>
                         </button>
                     <?php endif; ?>
                 </div>
             <?php else : ?>
                 <!-- 2nd: page-plots.php (Dark #302F5A text, dynamic ACF fields) -->
-                <div class="text-[#302F5A]">
+                <div class="text-navy">
                     <?php if ($logo) : ?>
                         <p class="font-prata text-3xl tracking-[0.3em] uppercase"><img src="<?php echo esc_url($logo['url']); ?>" alt="<?php echo esc_attr($logo['alt'] ?? ''); ?>" class="h-14"></p>
                     <?php endif; ?>
 
                     <?php if ($title) : ?>
-                        <h1 class="font-prata text-3xl sm:text-4xl lg:text-5xl leading-tight mt-5"><?php echo esc_html($title); ?></span>
-                        </h1>
+                        <h1 class="font-prata text-3xl sm:text-4xl lg:text-5xl leading-tight mt-5"><?php echo esc_html($title); ?></h1>
                     <?php endif; ?>
 
                     <?php if ($subtitle) : ?>
-                        <p class="mt-4 text-sm sm:text-base font-medium tracking-wide text-[#302F5A]"><?php echo esc_html($subtitle); ?></p>
+                        <p class="mt-4 text-sm sm:text-base font-medium tracking-wide text-navy"><?php echo esc_html($subtitle); ?></p>
                     <?php endif; ?>
 
                     <?php if ($stats) : $last = count($stats) - 1; ?>
-                        <dl class="mt-8 flex flex-wrap gap-4 text-[#302F5A]">
+                        <dl class="mt-8 flex flex-wrap gap-4 text-navy">
                             <?php foreach ($stats as $i => $s) : ?>
-                                <div class="border-r-2 border-[#302F5A] px-4 text-center">
+                                <div class="border-r-2 border-navy px-4 text-center">
                                     <dt class="font-prata text-3xl sm:text-4xl"><?php echo esc_html($s['stat_value']); ?></dt>
-                                    <dd class="text-xs font-medium text-[#292929]"><?php echo esc_html($s['stat_label']); ?></dd>
+                                    <dd class="text-xs font-medium text-body"><?php echo esc_html($s['stat_label']); ?></dd>
                                 </div>
                             <?php endforeach; ?>
                         </dl>
@@ -88,7 +88,7 @@ $features  = get_field('feature_strip') ?: array();
                     <?php if ($cta) : ?>
                         <button
                             type="button"
-                            class="js-open-enquiry-modal mt-8 inline-block bg-gold text-white text-base font-medium px-5 py-2 rounded-lg">
+                            class="js-open-enquiry-modal btn btn-primary mt-8">
                             <span><?php echo esc_html($cta); ?></span>
                         </button>
                     <?php endif; ?>
@@ -96,9 +96,9 @@ $features  = get_field('feature_strip') ?: array();
             <?php endif; ?>
 
         <!-- Hero form -->
-        <div id="enquire" class="bg-[#F0F6FB] rounded-xl shadow-xl p-6 sm:p-8 scroll-mt-28 max-w-lg mx-auto">
+        <div id="enquire" class="bg-cream rounded-2xl shadow-xl p-6 sm:p-8 scroll-mt-28 w-full max-w-lg mx-auto">
             <?php if ($f_title) : ?>
-                <h2 class="font-prata text-2xl text-[#302F5A] text-center"><?php echo esc_html($f_title); ?></h2>
+                <h2 class="font-prata text-2xl text-navy text-center"><?php echo esc_html($f_title); ?></h2>
             <?php endif; ?>
             <?php if ($f_text) : ?>
                 <p class="text-sm text-center mt-1 mb-5"><?php echo esc_html($f_text); ?></p>
@@ -107,7 +107,7 @@ $features  = get_field('feature_strip') ?: array();
             <?php if ($f_code) echo do_shortcode($f_code); ?>
 
             <?php if ($f_note) : ?>
-                <p class="mt-4 text-xs text-center text-[#444444]"><?php echo esc_html($f_note); ?></p>
+                <p class="mt-4 text-xs text-center text-body"><?php echo esc_html($f_note); ?></p>
             <?php endif; ?>
 
             <?php if ($actions) : ?>
@@ -118,7 +118,7 @@ $features  = get_field('feature_strip') ?: array();
                         <a href="<?php echo esc_url($link['url']); ?>" target="<?php echo esc_attr($link['target'] ?: '_self'); ?>"
                             class="rounded-md py-2 px-2 bg-white shadow-2xl flex items-center gap-3">
                             <?php if (!empty($a['action_icon'])) : ?>
-                                <i class="<?php echo esc_attr($a['action_icon']); ?> bg-[#302F5A] rounded-full p-2 text-white"></i>
+                                <i class="<?php echo esc_attr($a['action_icon']); ?> bg-navy rounded-full p-2 text-white"></i>
                             <?php endif; ?>
                             <?php echo esc_html($link['title']); ?>
                         </a>
@@ -128,11 +128,12 @@ $features  = get_field('feature_strip') ?: array();
         </div>
     </div>
 </section>
+<?php endif; ?>
 
 <?php if ($features) : $total = count($features); ?>
     <!-- Feature strip -->
     <section class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 xl:-mt-18 py-12 xl:py-0">
-        <ul class="bg-white rounded-xl xl:rounded-full shadow-lg border border-ink-line grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 p-5 text-center text-base">
+        <ul class="bg-white rounded-xl xl:rounded-full shadow-lg border border-ink-line grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-y-5 p-5 text-center text-sm sm:text-base text-navy">
             <?php foreach ($features as $i => $f) :
                 // divider lines: on each breakpoint, no line after the last item of a row or after the very last item
                 $is_last = ($i === $total - 1);
@@ -140,7 +141,7 @@ $features  = get_field('feature_strip') ?: array();
                 $b_md    = (!$is_last && $i % 3 !== 2) ? 'md:border-r-1' : 'md:border-r-0';
                 $b_lg    = (!$is_last && $i % 6 !== 5) ? 'lg:border-r-1' : 'lg:border-r-0';
             ?>
-                <li class="flex flex-col items-center gap-2 border-[#19124B] <?php echo $b_base . ' ' . $b_md . ' ' . $b_lg; ?> px-3">
+                <li class="flex flex-col items-center justify-start gap-2 border-navy/20 <?php echo $b_base . ' ' . $b_md . ' ' . $b_lg; ?> px-3">
                     <?php if (!empty($f['feature_icon'])) : ?>
                         <img src="<?php echo esc_url($f['feature_icon']['url']); ?>" alt="" class="w-14 h-14">
                     <?php endif; ?>

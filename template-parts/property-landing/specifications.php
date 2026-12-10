@@ -4,10 +4,10 @@
             <div class="mx-auto max-w-5xl mt-10 grid gap-8">
 
                 <div class="text-center">
-                    <h2 class="font-prata text-3xl sm:text-4xl text-[#302F5A] mt-2 mb-6">Executive</h2>
+                    <h2 class="section-title mt-2 mb-6">Executive</h2>
                     <div class="overflow-x-auto">
                         <table class="w-full text-sm border border-ink-line rounded-xl overflow-hidden">
-                            <thead class="bg-[#302F5A] text-white">
+                            <thead class="bg-navy text-white">
                                 <tr>
                                     <th class="px-4 py-3">BHK</th>
                                     <th class="px-4 py-3">UNIT TYPE</th>
@@ -34,10 +34,10 @@
                 </div>
 
                 <div class="text-center">
-                    <h2 class="font-prata text-3xl sm:text-4xl text-[#302F5A] mt-2 mb-6">Signature</h2>
+                    <h2 class="section-title mt-2 mb-6">Signature</h2>
                     <div class="overflow-x-auto">
                         <table class="w-full text-sm border border-ink-line rounded-xl overflow-hidden">
-                            <thead class="bg-[#302F5A] text-white">
+                            <thead class="bg-navy text-white">
                                 <tr>
                                     <th class="px-4 py-3">Type</th>
                                     <th class="px-4 py-3">Category</th>

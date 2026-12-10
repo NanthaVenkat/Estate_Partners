@@ -28,7 +28,8 @@
         new Swiper(".hero-swiper", {
           slidesPerView: 1,
           spaceBetween: 0,
-          loop: true,
+          // Loop only with 2+ slides (a single slide in loop mode logs a Swiper warning).
+          loop: document.querySelectorAll(".hero-swiper .swiper-slide").length > 1,
           effect: "fade",
           fadeEffect: { crossFade: true },
           speed: 900,
@@ -262,7 +263,7 @@
       "use strict";
 
       var CHIP =
-        "inline-block cursor-pointer select-none rounded-full border border-gold/30 bg-white px-4 py-2 text-sm font-semibold text-[#302F5A] transition-colors hover:border-gold peer-checked:border-[#302F5A] peer-checked:bg-[#302F5A] peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-gold";
+        "inline-block cursor-pointer select-none rounded-full border border-gold/30 bg-white px-4 py-2 text-sm font-semibold text-navy transition-colors hover:border-gold peer-checked:border-navy peer-checked:bg-navy peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-gold";
 
       function split(value, sep) {
         return value ? value.split(sep).filter(Boolean) : [];
@@ -306,7 +307,7 @@
 
         var empty = document.createElement("p");
         empty.className =
-          "hidden col-span-full py-10 text-center text-[#444444]";
+          "hidden col-span-full py-10 text-center text-body";
         empty.textContent =
           "No projects match your filters. Try removing a filter.";
         list.appendChild(empty);
@@ -664,7 +665,7 @@ if (document.querySelector(".apartment-gallery-swiper") && window.Swiper) {
     grabCursor: true,
     watchOverflow: true,
     centeredSlides: true,
-    loop: true,
+    loop: document.querySelectorAll(".apartment-gallery-swiper .swiper-slide").length > 2,
     pagination: {
       el: ".apartment-gallery-swiper .swiper-pagination",
       clickable: true,
@@ -702,7 +703,7 @@ if (document.querySelector(".process-swiper") && window.Swiper) {
       tab.classList.toggle('bg-gold', active);
       tab.classList.toggle('text-white', active);
       tab.classList.toggle('border-gold', active);
-      tab.classList.toggle('text-[#302F5A]', !active);
+      tab.classList.toggle('text-navy', !active);
       tab.classList.toggle('border-ink-line', !active);
     });
   }

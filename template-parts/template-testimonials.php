@@ -2,7 +2,7 @@
 $testimonialTitle = get_field('testimonials_title');
 $testimonialHeading = get_field('testimonials_heading');
 ?>
-<section id="testimonials" class="py-16 sm:py-20 lg:py-24 bg-[#302F5A] scroll-mt-24">
+<section id="testimonials" class="py-16 sm:py-20 lg:py-24 bg-navy scroll-mt-24">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[30%_70%]">
         <div class="text-white max-w-4xl mx-auto mb-12 reveal">
             <p class="font-bold uppercase tracking-[0.18em] text-sm mb-3"><?php echo $testimonialTitle; ?></p>
@@ -27,7 +27,7 @@ $testimonialHeading = get_field('testimonials_heading');
                             <div class="text-gold text-6xl text-gold/50 mb-4">
                                 <i class="fa-solid fa-quote-left"></i>
                             </div>
-                            <blockquote class="text-[#302F5A]-soft leading-relaxed flex-1 mb-4">
+                            <blockquote class="text-navy-soft leading-relaxed flex-1 mb-4">
                                 <?php echo esc_html($review_content); ?>
                             </blockquote>
                             <figcaption class="mt-auto flex items-center gap-4 border-t border-[#D4D4D4] pt-6">
@@ -45,7 +45,7 @@ $testimonialHeading = get_field('testimonials_heading');
                                 <div class="flex justify-between items-center w-full">
                                     <span>
                                         <span class="block font-semibold"><?php echo esc_html($reviewer_name); ?></span>
-                                        <span class="block text-xs text-[#302F5A]"><?php echo esc_html($reviewer_details); ?></span>
+                                        <span class="block text-xs text-navy"><?php echo esc_html($reviewer_details); ?></span>
                                     </span>
 
                                     <img src="https://estatepartners.in/wp-content/uploads/2026/11/review-5.svg" alt="h-4">

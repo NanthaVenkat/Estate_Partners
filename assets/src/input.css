@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @source "../../**/*.php";
 
+/* Keep in sync with the <style type="text/tailwindcss"> block in header.php
+   (the site compiles Tailwind in the browser from that block). */
 @theme {
     --font-prata: 'Prata', serif;
     --font-poppins: 'Poppins', sans-serif;
@@ -16,6 +18,12 @@
     --color-ink-line: #e7e2d8;
 
     --color-brand-red: #ed1c24;
-    --color-brand-purple: #302e5a;
-    --color-brand-cream: #faf7f1;
+    --color-brand-purple: #302f5a;
+    --color-brand-cream: #fcf7f3;
+
+    --color-navy: #302f5a;
+    --color-navy-dark: #1b1b32;
+    --color-cream: #fcf7f3;
+    --color-body: #444444;
+    --color-muted: #6b6b6b;
 }

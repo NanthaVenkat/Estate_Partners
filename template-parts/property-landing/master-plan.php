@@ -2,11 +2,16 @@
 // ACF fields (group: "Project Page - Master Plan")
 $heading = get_field('masterplan_heading');
 $images = get_field('masterplan_images') ?: array();
+
+// Nothing to show until the ACF fields are filled in: render no empty section.
+if (!$images) {
+    return;
+}
 ?>
-<section id="about" class="py-16 sm:py-20 bg-[#FCF7F3] lg:py-24 scroll-mt-24">
+<section id="master-plan" class="py-16 sm:py-20 bg-cream lg:py-24 scroll-mt-24">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <?php if ($heading) : ?>
-            <h2 class="font-prata text-3xl sm:text-4xl text-[#302F5A] mt-2 mb-8"><?php echo esc_html($heading); ?></h2>
+            <h2 class="section-title mt-2 mb-8"><?php echo esc_html($heading); ?></h2>
         <?php endif; ?>
 
         <div class="relative max-w-5xl mx-auto">
@@ -24,8 +29,8 @@ $images = get_field('masterplan_images') ?: array();
                     </div>
 
                     <!-- Navigation Arrows -->
-                    <div class="swiper-button-prev !text-[#302F5A] after:!text-xl bg-white/90 hover:bg-white !w-10 !h-10 rounded-full shadow-md transition"></div>
-                    <div class="swiper-button-next !text-[#302F5A] after:!text-xl bg-white/90 hover:bg-white !w-10 !h-10 rounded-full shadow-md transition"></div>
+                    <div class="swiper-button-prev !text-navy after:!text-xl bg-white/90 hover:bg-white !w-10 !h-10 rounded-full shadow-md transition"></div>
+                    <div class="swiper-button-next !text-navy after:!text-xl bg-white/90 hover:bg-white !w-10 !h-10 rounded-full shadow-md transition"></div>
 
                     <!-- Pagination Dots -->
                     <div class="swiper-pagination !bottom-3"></div>
@@ -35,18 +40,13 @@ $images = get_field('masterplan_images') ?: array();
     </div>
 </section>
 
-<style>
-    .masterPlanSwiper .swiper-pagination-bullet-active {
-        background-color: #b3814e;
-    }
-</style>
 
-<!-- Include Swiper JS & Initialize -->
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<!-- Swiper itself is enqueued in functions.php; this runs once it has loaded. -->
 <script>
     document.addEventListener('DOMContentLoaded', function () {
+        if (!window.Swiper || !document.querySelector('.masterPlanSwiper')) return;
         new Swiper('.masterPlanSwiper', {
-            loop: true,
+            loop: document.querySelectorAll('.masterPlanSwiper .swiper-slide').length > 1,
             spaceBetween: 24,
             grabCursor: true,
             autoHeight: true,

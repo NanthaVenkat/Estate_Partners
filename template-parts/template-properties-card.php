@@ -64,7 +64,7 @@ $amenity_names = array_unique(array_filter(array_map('wp_strip_all_tags', $ameni
 $amen_attr = implode('|', $amenity_names);
 ?>
 
-<article class="project-pannel h-full relative bg-white rounded-2xl hover:border-gold/60 transition-colors shadow-lg"
+<article class="project-pannel h-full relative bg-white rounded-2xl hover:border-gold/60 transition-colors shadow-lg not-[.hidden]:flex flex-col"
     data-target="<?php echo esc_attr($target_class); ?>"
     data-location="<?php echo esc_attr(sanitize_title($area)); ?>"
     data-location-label="<?php echo esc_attr($area); ?>"
@@ -77,7 +77,7 @@ $amen_attr = implode('|', $amenity_names);
     <!-- Prime Location Badge -->
     <?php if ($is_target_template): ?>
         <div class="-left-4 absolute top-45 z-10">
-            <p class="rounded-e-lg rounded-tl-lg py-2 px-4 bg-[#302F5A] text-white font-semibold">Prime location</p>
+            <p class="rounded-e-lg rounded-tl-lg py-2 px-4 bg-navy text-white font-semibold">Prime location</p>
             <div class="-top-0.5 left-0.5 relative w-0 h-0 border-l-[0.625rem] border-l-transparent border-t-[0.625rem] border-t-[#1B1B32] border-r-[0.625rem] border-r-transparent -rotate-135">
             </div>
         </div>
@@ -89,33 +89,33 @@ $amen_attr = implode('|', $amenity_names);
         <?php endif; ?>
 
         <?php if ($verified) : ?>
-            <span class="absolute top-4 left-4 bg-green-600 text-white font-medium p-1.5 rounded-full text-[0.7rem]">
+            <span class="absolute top-4 left-4 inline-flex items-center gap-1 bg-green-600 text-white font-medium py-1 pl-1 pr-2.5 rounded-full text-xs">
                 <i class="fa-solid fa-check text-green-600 bg-white rounded-full p-1"></i> Verified
             </span>
         <?php endif; ?>
     </div>
 
-    <div class="p-6">
+    <div class="p-5 sm:p-6 flex-1 flex flex-col">
         <div class="flex items-center justify-between gap-6">
             <div>
-                <h3 class="text-2xl font-semibold text-gold"><?php echo esc_html($name); ?></h3>
-                <p class="text-[#302F5A] mt-1">
+                <h3 class="text-2xl font-semibold text-gold-dark"><?php echo esc_html($name); ?></h3>
+                <p class="text-navy mt-1">
                     <i class="fa-solid fa-location-dot mr-1.5"></i><?php echo esc_html($location); ?>
                 </p>
             </div>
 
             <?php if ($is_target_template): ?>
-                <a href="<?php echo esc_url($page_link); ?>" class="p-4 rounded-full bg-[#302F5A] text-white leading-1"><i class="fa-solid fa-arrow-right"></i></a>
+                <a href="<?php echo esc_url($page_link); ?>" class="p-4 rounded-full bg-navy text-white leading-1"><i class="fa-solid fa-arrow-right"></i></a>
             <?php endif; ?>
         </div>
 
         <?php if (!$is_target_template): ?>
-            <ul class="mt-4 grid grid-cols-2 gap-4 text-xs font-medium text-[#302F5A]">
+            <ul class="mt-4 grid grid-cols-2 gap-4 text-xs font-medium text-navy">
                 <?php if ($total_size) : ?>
                     <li class="flex items-center gap-2">
                         <img src="https://estatepartners.in/wp-content/uploads/2026/10/areas-1.svg" alt="">
                         <div>
-                            <h6 class="font-semibold"><?php echo esc_html($total_size_title); ?></h6>
+                            <p class="font-semibold"><?php echo esc_html($total_size_title); ?></p>
                             <p class="text-[#404042]"><?php echo esc_html($total_size); ?></p>
                         </div>
                     </li>
@@ -125,7 +125,7 @@ $amen_attr = implode('|', $amenity_names);
                     <li class="flex items-center gap-2">
                         <img src="https://estatepartners.in/wp-content/uploads/2026/10/areas-4.svg" alt="">
                         <div>
-                            <h6 class="font-semibold"><?php echo esc_html($area_acres_title); ?></h6>
+                            <p class="font-semibold"><?php echo esc_html($area_acres_title); ?></p>
                             <p class="text-[#404042]"><?php echo esc_html($area_acres); ?></p>
                         </div>
                     </li>
@@ -135,7 +135,7 @@ $amen_attr = implode('|', $amenity_names);
                     <li class="flex items-center gap-2">
                         <img src="https://estatepartners.in/wp-content/uploads/2026/10/areas-3.svg" alt="">
                         <div>
-                            <h6 class="font-semibold"><?php echo esc_html($total_units_title); ?></h6>
+                            <p class="font-semibold"><?php echo esc_html($total_units_title); ?></p>
                             <p class="text-[#404042]"><?php echo esc_html($total_units); ?></p>
                         </div>
                     </li>
@@ -145,7 +145,7 @@ $amen_attr = implode('|', $amenity_names);
                     <li class="flex items-center gap-2">
                         <img src="https://estatepartners.in/wp-content/uploads/2026/10/areas-2.svg" alt="">
                         <div>
-                            <h6 class="font-semibold"><?php echo esc_html($amenities_title); ?></h6>
+                            <p class="font-semibold"><?php echo esc_html($amenities_title); ?></p>
                             <p class='text-[#404042]'><?php echo $amenities; ?></p>
                         </div>
                     </li>
@@ -153,21 +153,21 @@ $amen_attr = implode('|', $amenity_names);
 
                 <?php if ($price) : ?>
                     <li class="col-span-2">
-                        <p class="w-full inline-block text-base px-4 py-2 rounded-lg gap-3 font-medium text-center text-white bg-[#302F5A]">
-                            <span class="font-bold"><?php echo esc_html($price); ?></span>
+                        <p class="w-full px-4 py-2.5 rounded-lg text-center text-base text-navy bg-cream border border-gold/30">
+                            <span class="font-semibold"><?php echo esc_html($price); ?></span>
                         </p>
                     </li>
                 <?php endif; ?>
             </ul>
 
-            <div class="mt-4 grid grid-cols-2 gap-4 text-xs font-medium text-[#302F5A]">
-                <a href="tel:<?php echo esc_attr($number); ?>" class="border border-[#302F5A] text-[#302F5A] text-center rounded-lg py-2 px-3">Call Us <i class="fa-solid fa-arrow-right text-xs ml-2"></i></a>
+            <div class="mt-auto pt-4 grid grid-cols-2 gap-3 text-sm font-medium text-navy">
+                <a href="tel:<?php echo esc_attr($number); ?>" class="inline-flex items-center justify-center border border-navy text-navy text-center rounded-lg py-2.5 px-3 hover:bg-navy hover:text-white transition-colors">Call Us <i class="fa-solid fa-arrow-right text-xs ml-2"></i></a>
                 <?php if (!empty($page_link)) : ?>
-                    <a href="<?php echo esc_url($page_link); ?>" class="border border-[#302F5A] text-[#302F5A] text-center rounded-lg py-2 px-3">Know More <i class="fa-solid fa-arrow-right text-xs ml-2"></i></a>
+                    <a href="<?php echo esc_url($page_link); ?>" class="inline-flex items-center justify-center border border-navy text-navy text-center rounded-lg py-2.5 px-3 hover:bg-navy hover:text-white transition-colors">Know More <i class="fa-solid fa-arrow-right text-xs ml-2"></i></a>
                 <?php else : ?>
-                    <button type="button" class="js-open-enquiry-modal border border-[#302F5A] text-[#302F5A] text-center rounded-lg py-2 px-3">
+                    <button type="button" class="js-open-enquiry-modal inline-flex items-center justify-center border border-navy text-navy text-center rounded-lg py-2.5 px-3">
                         <span>Enquire Now</span>
-                        <i class="fa-regular fa-paper-plane text-xsm ml-2"></i>
+                        <i class="fa-regular fa-paper-plane text-xs ml-2" aria-hidden="true"></i>
                     </button>
                 <?php endif; ?>
             </div>

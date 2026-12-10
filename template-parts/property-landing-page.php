@@ -36,6 +36,5 @@ get_template_part('template-parts/property-landing/styles');
     ?>
 </main>
 <?php
-get_template_part('template-parts/property-landing/floating-whatsapp');
 get_template_part('template-parts/property-landing/scripts');
 ?>

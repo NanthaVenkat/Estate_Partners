@@ -1,35 +1,41 @@
 <?php
 // ACF fields (group: "Project Page - Ownership vs Investment")
-// $container is expected to be set by the including page template.
-$small      = get_field('ownership_small_heading');
+// Template parts don't see the including page's variables, so set the container here.
+$container  = isset($container) ? $container : 'container mx-auto px-4 sm:px-6 lg:px-8';
+$small     = get_field('ownership_small_heading');
 $heading    = get_field('ownership_heading');
 $text       = get_field('ownership_text');
 $card1Head  = get_field('ownership_card1_heading');
 $card1Items = get_field('ownership_card1_items') ?: array();
 $card2Head  = get_field('ownership_card2_heading');
 $card2Items = get_field('ownership_card2_items') ?: array();
+
+// Nothing to show until the ACF fields are filled in: render no empty section.
+if (!$heading && !$card1Items && !$card2Items) {
+    return;
+}
 ?>
-    <section class="py-16 sm:py-20 lg:py-24 bg-[#FCF7F3]">
+    <section class="py-16 sm:py-20 lg:py-24 bg-cream">
         <div class="<?php echo esc_attr($container); ?>">
             <?php if ($small) : ?>
-                <p class="text-gold font-bold uppercase tracking-[0.18em] text-center text-sm mb-3"><?php echo esc_html($small); ?></p>
+                <p class="section-eyebrow text-center mb-3"><?php echo esc_html($small); ?></p>
             <?php endif; ?>
             <?php if ($heading) : ?>
-                <h2 class="reveal font-prata text-[#302F5A] text-3xl sm:text-4xl leading-tight text-center"><?php echo esc_html($heading); ?></h2>
+                <h2 class="reveal section-title text-center"><?php echo esc_html($heading); ?></h2>
             <?php endif; ?>
             <?php if ($text) : ?>
-                <p class="reveal mt-3 text-center text-sm text-[#444444]"><?php echo esc_html($text); ?></p>
+                <p class="reveal mt-3 text-center text-sm text-body"><?php echo esc_html($text); ?></p>
             <?php endif; ?>
 
             <!-- Cards Container -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto text-left mt-6">
 
                 <!-- Card 1: Navy Header -->
-                <div class="bg-[#302F5A] p-4 sm:p-5 rounded-2xl shadow-sm flex flex-col">
+                <div class="bg-navy p-4 sm:p-5 rounded-2xl shadow-sm flex flex-col">
                     <!-- Header -->
                     <div class="flex items-center space-x-3.5 mb-4 px-2 pt-1">
                         <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0 shadow-sm">
-                            <i class="fa-solid fa-house text-[#302F5A] text-base"></i>
+                            <i class="fa-solid fa-house text-navy text-base"></i>
                         </div>
                         <h3 class="text-white font-bold text-base sm:text-lg tracking-wider uppercase"><?php echo esc_html($card1Head ?: 'BUILD YOUR HOME'); ?></h3>
                     </div>

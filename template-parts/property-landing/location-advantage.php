@@ -4,6 +4,11 @@ $image     = get_field('location_image');
 $small     = get_field('location_small_heading');
 $heading   = get_field('location_heading');
 $scores    = get_field('location_scores') ?: array();
+
+// Nothing to show until the ACF fields are filled in: render no empty section.
+if (!$heading && !$scores) {
+    return;
+}
 ?>
     <section id="location-advantage" class="py-12 sm:py-16">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -21,10 +26,10 @@ $scores    = get_field('location_scores') ?: array();
                 <!-- Content -->
                 <div class="flex flex-col justify-center lg:py-8">
                     <?php if ($small) : ?>
-                        <p class="text-gold font-semibold uppercase tracking-wide text-xs"><?php echo esc_html($small); ?></p>
+                        <p class="section-eyebrow"><?php echo esc_html($small); ?></p>
                     <?php endif; ?>
                     <?php if ($heading) : ?>
-                        <h2 class="font-prata text-2xl sm:text-3xl text-[#302F5A] mt-2"><?php echo esc_html($heading); ?></h2>
+                        <h2 class="font-prata text-2xl sm:text-3xl text-navy mt-2"><?php echo esc_html($heading); ?></h2>
                     <?php endif; ?>
 
                     <?php if ($scores) : ?>
@@ -40,13 +45,13 @@ $scores    = get_field('location_scores') ?: array();
                                         <span class="w-12 h-12"><img src="<?php echo esc_url($score['score_icon']['url']); ?>" alt=""></span>
                                     <?php endif; ?>
                                     <?php if (!empty($score['score_title'])) : ?>
-                                        <h3 class="mt-3 font-semibold text-[#302F5A]"><?php echo esc_html($score['score_title']); ?></h3>
+                                        <h3 class="mt-3 font-semibold text-navy"><?php echo esc_html($score['score_title']); ?></h3>
                                     <?php endif; ?>
                                     <?php if (!empty($score['score_title'])) : ?>
-                                        <p class="mt-3 text-[#302F5A]"><span class="text-2xl font-bold"><?php echo esc_html($value); ?></span><span class="text-lg font-medium text-[#302F5A]/70">/10</span></p>
+                                        <p class="mt-3 text-navy"><span class="text-2xl font-bold"><?php echo esc_html($value); ?></span><span class="text-lg font-medium text-navy/70">/10</span></p>
                                     <?php endif; ?>
                                     <div class="mt-2 h-1.5 rounded-full bg-gray-200 overflow-hidden" role="img" aria-label="<?php echo esc_attr($label); ?>">
-                                        <div class="h-full rounded-full bg-[#302F5A]" style="width:<?php echo esc_attr($width); ?>"></div>
+                                        <div class="h-full rounded-full bg-navy" style="width:<?php echo esc_attr($width); ?>"></div>
                                     </div>
                                     <?php if (!empty($score['score_desc'])) : ?>
                                         <p class="mt-4 text-sm leading-5 text-[#4D5461]"><?php echo esc_html($score['score_desc']); ?></p>

@@ -17,7 +17,7 @@ $guide_intro     = '';
 $section   = 'py-16 sm:py-20 lg:py-24';
 $td   = 'vnktheme-textdomain';
 $eyebrow   = 'text-gold font-bold uppercase tracking-[0.18em] text-sm mb-3';
-$h2        = 'font-prata text-[#302F5A] text-3xl sm:text-4xl leading-tight';
+$h2        = 'font-prata text-navy text-3xl sm:text-4xl leading-tight';
 $container = 'container mx-auto px-4 sm:px-6 lg:px-8';
 
 $why = array(
@@ -119,7 +119,7 @@ get_header();
 ?>
 <main id="primary" class="site-main font-poppins text-[#3a3a3a]">
 	<section
-		class="relative flex min-h-[380px] items-center justify-end bg-cover bg-center text-white before:absolute before:inset-0 before:bg-[linear-gradient(90deg,rgba(0,0,0,0)_30%,rgba(0,0,0,0.6)_100%)] before:content-[''] max-[640px]:min-h-[280px] max-[640px]:justify-center"
+		class="relative flex min-h-[380px] items-center justify-end bg-cover bg-center text-white before:absolute before:inset-0 before:bg-[linear-gradient(90deg,rgba(0,0,0,0)_30%,rgba(0,0,0,0.6)_100%)] max-[640px]:before:bg-black/55 before:content-[''] max-[640px]:min-h-[280px] max-[640px]:justify-center"
 		style="background-image: url('<?php echo esc_url($guide_hero_image); ?>');">
 		<div class="relative mr-[6%] w-[min(560px,90%)] max-[640px]:m-0">
 			<h1 class="mb-2.5 font-prata text-5xl font-normal text-white max-[640px]:text-[34px]">
@@ -137,12 +137,12 @@ get_header();
 
 			<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
-				<div class="reveal sm:text-lg text-[#444444]">
-					<p class="text-gold font-bold uppercase tracking-[0.18em] text-sm mb-3">Right property</p>
-					<h2 class="font-prata text-[#302F5A] text-3xl sm:text-4xl leading-tight">Your Home in India Begins with the Right Property.</h2>
+				<div class="reveal sm:text-lg text-body">
+					<p class="section-eyebrow mb-3">Right property</p>
+					<h2 class="section-title">Your Home in India Begins with the Right Property.</h2>
 					<p class="mt-5 leading-relaxed">Living abroad shouldn't keep you from owning a home in India. Explore apartments, villas, plots, and retirement homes in Coimbatore with personalised property guidance from Estate Partners. From shortlisting the right property to understanding the buying process, we help you make informed decisions from wherever you are.</p>
 
-					<a href="https://estatepartners.in/all-projects/" class="mt-5 inline-flex items-center justify-center px-6 w-max sm:px-10 py-2 gap-2 bg-gold rounded-lg text-white text-center w-full font-semibold transition-colors">
+					<a href="https://estatepartners.in/all-projects/" class="mt-5 inline-flex items-center justify-center px-6 w-max sm:px-10 py-2 gap-2 bg-gold-dark rounded-lg text-white text-center w-full font-semibold transition-colors">
 						<span>Explore Properties</span>
 						<i class="fa-solid fa-arrow-right text-sm"></i>
 					</a>
@@ -180,7 +180,7 @@ get_header();
 					<i class="fa-solid fa-arrow-right text-lg"></i>
 				</div>
 
-				<a href="tel:+917092958830" class="py-3 px-6 rounded-xl flex gap-4 items-center bg-[#302F5A] text-white">
+				<a href="tel:+917092958830" class="py-3 px-6 rounded-xl flex gap-4 items-center bg-navy text-white">
 					<i class="fa-solid fa-phone text-2xl"></i>
 					<span class="flex gap-0 flex-col">Talk to an NRI Property Expert <span class="font-normal">Enquire Now</span></span>
 				</a>
@@ -192,18 +192,18 @@ get_header();
 	<section class="bg-brand-cream <?php echo esc_attr($section); ?>">
 		<div class="<?php echo esc_attr($container); ?>">
 			<h2 class="reveal <?php echo esc_attr($h2); ?> text-center"><?php esc_html_e("Buy Property in India, Even When You're Miles Away.", $td); ?></h2>
-			<p class="reveal mt-3 text-center text-sm text-[#444444]"><?php esc_html_e("Managing a property purchase from another country can feel complicated when you cannot visit every project, meet every representative, or handle every step in person.
+			<p class="reveal mt-3 text-center text-sm text-body"><?php esc_html_e("Managing a property purchase from another country can feel complicated when you cannot visit every project, meet every representative, or handle every step in person.
 Estate Partners helps NRIs explore property opportunities in Coimbatore with personalised guidance based on their requirements. Whether you're planning to invest, secure a home for your family, or prepare for a future return to India, our team can help you understand your options and navigate the next steps. From property shortlisting to coordinating site visits and explaining the purchase process, we help make your property search more convenient, informed, and organised.", $td); ?></p>
 
 			<div class="swiper why-swiper-nri mt-10 sm:mt-12 !py-2" style="--swiper-theme-color:#b3814e;">
 				<div class="swiper-wrapper">
 					<?php foreach ($why as $i => $item) : ?>
 						<div class="swiper-slide !h-auto">
-							<article class="why-card group h-full rounded-2xl border border-ink-line bg-white p-7 text-[#444444] shadow-sm transition-colors duration-300 hover:bg-gold hover:border-gold hover:text-white hover:shadow-xl">
+							<article class="why-card group h-full rounded-2xl border border-ink-line bg-white p-7 text-body shadow-sm transition-colors duration-300 hover:bg-gold hover:border-gold hover:text-white hover:shadow-xl">
 								<span class="w-12 h-12 rounded-full bg-gold-pale text-gold inline-flex items-center justify-center text-lg transition-colors group-hover:bg-white/20 group-hover:text-white">
 									<img src="<?php echo esc_url($item['icon']); ?>" alt="<?php echo esc_attr($item['title']); ?>" class="w-12 h-12" loading="lazy" />
 								</span>
-								<h3 class="mt-5 text-lg font-semibold text-[#302F5A] transition-colors group-hover:text-white"><?php echo esc_html($item['title']); ?></h3>
+								<h3 class="mt-5 text-lg font-semibold text-navy transition-colors group-hover:text-white"><?php echo esc_html($item['title']); ?></h3>
 								<p class="mt-3 text-sm leading-relaxed"><?php echo esc_html($item['text']); ?></p>
 							</article>
 						</div>
@@ -227,14 +227,14 @@ Estate Partners helps NRIs explore property opportunities in Coimbatore with per
 			</div>
 			<div class="reveal">
 				<h2 class="<?php echo esc_attr($h2); ?> text-start"><?php esc_html_e("What Are You Planning for Your Future in India?", $td); ?></h2>
-				<p class="reveal mt-3 text-sm text-[#444444]"><?php esc_html_e("Every NRI has a different reason for owning property in India. Whether you're building an investment portfolio, planning a future move, or securing a home for your family, explore property options that align with your goals.", $td); ?></p>
-				<div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-8 text-[#444444]">
+				<p class="reveal mt-3 text-sm text-body"><?php esc_html_e("Every NRI has a different reason for owning property in India. Whether you're building an investment portfolio, planning a future move, or securing a home for your family, explore property options that align with your goals.", $td); ?></p>
+				<div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-8 text-body">
 					<?php foreach ($apart as $item) : ?>
 						<div class="border-b pb-4 border-gold">
 							<span class="w-12 h-12 inline-flex items-center justify-center text-xl">
 								<img src="<?php echo esc_attr($item['icon']); ?>" alt="<?php echo esc_html($item['title']); ?>" class="w-full h-full">
 							</span>
-							<h3 class="mt-4 text-lg font-semibold text-gold"><?php echo esc_html($item['title']); ?></h3>
+							<h3 class="mt-4 text-lg font-semibold text-gold-dark"><?php echo esc_html($item['title']); ?></h3>
 							<p class="mt-2 text-sm sm:text-base leading-relaxed"><?php echo esc_html($item['text']); ?></p>
 						</div>
 					<?php endforeach; ?>
@@ -249,21 +249,21 @@ Estate Partners helps NRIs explore property opportunities in Coimbatore with per
 			<div class="reveal text-center">
 				<p class="<?php echo esc_attr($eyebrow); ?>"><?php esc_html_e('Process', $td); ?></p>
 				<h2 class="<?php echo esc_attr($h2); ?>"><?php esc_html_e('From Overseas Enquiry to Property Ownership', $td); ?></h2>
-				<p class="mt-3 text-sm sm:text-base text-[#444444]"><?php esc_html_e("Buying property in India while living abroad doesn't have to begin with a flight home. Start by understanding your requirements, explore suitable properties remotely, and plan your purchase with the right information and professional guidance. Our team can help you understand the process and coordinate the next steps based on your property choice and individual circumstances.", $td); ?></p>
+				<p class="mt-3 text-sm sm:text-base text-body"><?php esc_html_e("Buying property in India while living abroad doesn't have to begin with a flight home. Start by understanding your requirements, explore suitable properties remotely, and plan your purchase with the right information and professional guidance. Our team can help you understand the process and coordinate the next steps based on your property choice and individual circumstances.", $td); ?></p>
 			</div>
 
 			<div class="swiper process-swiper process-swiper-nri mt-10 sm:mt-14" style="--swiper-theme-color:#b3814e;">
 				<div class="swiper-wrapper">
 					<?php foreach ($steps as $i => $step) : ?>
-						<div class="swiper-slide !flex flex-col text-center !h-auto shadow-sm last:border-r-0 px-5 text-[#444444]">
-							<p class="text-xs font-bold tracking-[0.18em] text-[#302F5A] "><?php echo esc_html(sprintf('STEP %d', $i + 1)); ?></p>
+						<div class="swiper-slide !flex flex-col text-center !h-auto shadow-sm last:border-r-0 px-5 text-body">
+							<p class="text-xs font-bold tracking-[0.18em] text-navy "><?php echo esc_html(sprintf('STEP %d', $i + 1)); ?></p>
 							<span class="rounded-full inline-flex item-center justify-center p-3 bg-white shadow-sm w-14 h-14 mx-auto mt-4">
 								<img src="<?php echo esc_url($step['icon']); ?>" alt="<?php echo esc_attr($step['title']); ?>" class="w-full h-full" loading="lazy" />
 							</span>
-							<h3 class="mt-4 text-sm font-bold uppercase tracking-wide text-[#302F5A]"><?php echo esc_html($step['title']); ?></h3>
+							<h3 class="mt-4 text-sm font-bold uppercase tracking-wide text-navy"><?php echo esc_html($step['title']); ?></h3>
 							<p class="mt-3 text-sm leading-relaxed pb-3"><?php echo esc_html($step['text']); ?></p>
 
-							<div class="mt-auto border-b-2 border-[#302F5A] h-2"></div>
+							<div class="mt-auto border-b-2 border-navy h-2"></div>
 						</div>
 					<?php endforeach; ?>
 				</div>
@@ -279,8 +279,8 @@ Estate Partners helps NRIs explore property opportunities in Coimbatore with per
 			<!-- Heading -->
 			<div class="text-center">
 				<p class="<?php echo esc_attr($eyebrow); ?>"><?php esc_html_e('coimbatore', $td); ?></p>
-				<h2 class="font-prata text-3xl sm:text-4xl text-[#302F5A]">A City to Invest In, Live In, and Call Home</h2>
-				<p class="mt-4 text-sm sm:text-base leading-relaxed text-[#676767]">
+				<h2 class="section-title">A City to Invest In, Live In, and Call Home</h2>
+				<p class="mt-4 text-sm sm:text-base leading-relaxed text-muted">
 					Coimbatore combines a diverse economic base, established residential neighbourhoods, educational institutions, healthcare facilities, and connectivity to major destinations. For NRIs considering property ownership in India, the city offers options for family living, a future return, and long-term real-estate investment. The right property, however, depends on your preferred location, budget, intended use, and investment horizon.
 				</p>
 			</div>
@@ -298,20 +298,20 @@ Estate Partners helps NRIs explore property opportunities in Coimbatore with per
 				<ul class="lg:col-start-1 lg:row-start-1 grid sm:grid-cols-2 lg:grid-cols-1 gap-8 lg:gap-0 lg:self-stretch lg:flex lg:flex-col lg:justify-between lg:pt-2 space-y-6 pb-6 lg:pb-20">
 					<li class="lg:self-end lg:mr-0">
 						<div class="lg:text-right border-l-4 lg:border-l-0 lg:border-r-4 border-gold pl-4 lg:pl-0 lg:pr-4 max-w-xs lg:ml-auto">
-							<h3 class="font-semibold text-lg text-[#302F5A]">A Diverse Industrial Economy</h3>
-							<p class="mt-2 text-xs leading-5 text-[#676767]">Coimbatore has a long-established presence in manufacturing, textiles, engineering, pumps, and related industries. This diverse economic base supports employment and contributes to the city's residential demand.</p>
+							<h3 class="font-semibold text-lg text-navy">A Diverse Industrial Economy</h3>
+							<p class="mt-2 text-xs leading-5 text-muted">Coimbatore has a long-established presence in manufacturing, textiles, engineering, pumps, and related industries. This diverse economic base supports employment and contributes to the city's residential demand.</p>
 						</div>
 					</li>
 					<li class="lg:self-end lg:mr-9">
 						<div class="lg:text-right border-l-4 lg:border-l-0 lg:border-r-4 border-gold pl-4 lg:pl-0 lg:pr-4 max-w-xs lg:ml-auto">
-							<h3 class="font-semibold text-lg text-[#302F5A]">Established Healthcare Facilities</h3>
-							<p class="mt-2 text-xs leading-5 text-[#676767]">Coimbatore serves as a healthcare destination for residents of the city and surrounding regions. Access to hospitals and medical services can be an important consideration for families and future retirees.</p>
+							<h3 class="font-semibold text-lg text-navy">Established Healthcare Facilities</h3>
+							<p class="mt-2 text-xs leading-5 text-muted">Coimbatore serves as a healthcare destination for residents of the city and surrounding regions. Access to hospitals and medical services can be an important consideration for families and future retirees.</p>
 						</div>
 					</li>
 					<li class="lg:self-end lg:mr-12">
 						<div class="lg:text-right border-l-4 lg:border-l-0 lg:border-r-4 border-gold pl-4 lg:pl-0 lg:pr-4 max-w-xs lg:ml-auto">
-							<h3 class="font-semibold text-lg text-[#302F5A]">Connectivity to Major Destinations</h3>
-							<p class="mt-2 text-xs leading-5 text-[#676767]">Coimbatore has an international airport, railway connectivity, and road links to other parts of Tamil Nadu and neighbouring states. Evaluate actual travel times from each project rather than relying on the city name alone.</p>
+							<h3 class="font-semibold text-lg text-navy">Connectivity to Major Destinations</h3>
+							<p class="mt-2 text-xs leading-5 text-muted">Coimbatore has an international airport, railway connectivity, and road links to other parts of Tamil Nadu and neighbouring states. Evaluate actual travel times from each project rather than relying on the city name alone.</p>
 						</div>
 					</li>
 				</ul>
@@ -320,20 +320,20 @@ Estate Partners helps NRIs explore property opportunities in Coimbatore with per
 				<ul class="lg:col-start-3 lg:row-start-1 grid sm:grid-cols-2 lg:grid-cols-1 gap-8 lg:gap-0 lg:self-stretch lg:flex lg:flex-col lg:justify-between lg:pt-2 space-y-6 pb-16 sm:pb-20">
 					<li class="lg:self-start lg:ml-0">
 						<div class="border-l-4 border-gold pl-4 max-w-xs">
-							<h3 class="font-semibold text-lg text-[#302F5A]">A Growing Business and IT Ecosystem</h3>
-							<p class="mt-2 text-xs leading-5 text-[#676767]">The city's business districts and technology-related employment centres create opportunities for residential development in suitable locations. Evaluate individual neighbourhoods based on accessibility, infrastructure, and your investment objectives.</p>
+							<h3 class="font-semibold text-lg text-navy">A Growing Business and IT Ecosystem</h3>
+							<p class="mt-2 text-xs leading-5 text-muted">The city's business districts and technology-related employment centres create opportunities for residential development in suitable locations. Evaluate individual neighbourhoods based on accessibility, infrastructure, and your investment objectives.</p>
 						</div>
 					</li>
 					<li class="lg:self-start lg:ml-6">
 						<div class="border-l-4 border-gold pl-4 max-w-xs">
-							<h3 class="font-semibold text-lg text-[#302F5A]">Education and Family Living</h3>
-							<p class="mt-2 text-xs leading-5 text-[#676767]">Close to Coimbatore Smart City Lakes, premium restaurants, and shopping hubsThe city has schools, colleges, and higher-education institutions serving students from across the region. For NRIs planning a future return, educational access may be an important factor in choosing a residential location.</p>
+							<h3 class="font-semibold text-lg text-navy">Education and Family Living</h3>
+							<p class="mt-2 text-xs leading-5 text-muted">Close to Coimbatore Smart City Lakes, premium restaurants, and shopping hubsThe city has schools, colleges, and higher-education institutions serving students from across the region. For NRIs planning a future return, educational access may be an important factor in choosing a residential location.</p>
 						</div>
 					</li>
 					<li class="lg:self-start lg:ml-8">
 						<div class="border-l-4 border-gold pl-4 max-w-xs">
-							<h3 class="font-semibold text-lg text-[#302F5A]">A Choice of Residential Environments</h3>
-							<p class="mt-2 text-xs leading-5 text-[#676767]">From established residential neighbourhoods to developing growth corridors, Coimbatore offers different living environments and property options. Compare local infrastructure, daily conveniences, and the specific development before making a decision.</p>
+							<h3 class="font-semibold text-lg text-navy">A Choice of Residential Environments</h3>
+							<p class="mt-2 text-xs leading-5 text-muted">From established residential neighbourhoods to developing growth corridors, Coimbatore offers different living environments and property options. Compare local infrastructure, daily conveniences, and the specific development before making a decision.</p>
 						</div>
 					</li>
 				</ul>
@@ -346,72 +346,72 @@ Estate Partners helps NRIs explore property opportunities in Coimbatore with per
 		<div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
 			<div class="text-center">
 				<p class="<?php echo esc_attr($eyebrow); ?>">Smart Choice</p>
-				<h2 class="font-prata text-3xl sm:text-4xl text-[#302F5A]">A City Where Your Investment Grows</h2>
-				<p class="mt-4 text-sm sm:text-base leading-relaxed text-[#676767]">Coimbatore is a promising destination for NRI investment, backed by strong connectivity and growth-led development.</p>
+				<h2 class="section-title">A City Where Your Investment Grows</h2>
+				<p class="mt-4 text-sm sm:text-base leading-relaxed text-muted">Coimbatore is a promising destination for NRI investment, backed by strong connectivity and growth-led development.</p>
 			</div>
 			<ul class="mt-8 grid gap-4 sm:grid-cols-2">
-				<li class="flex items-center gap-4 rounded-lg border border-[#f0e6da]/60 bg-[#faf6f1] px-4 py-4 sm:px-5">
+				<li class="flex items-center gap-4 rounded-lg border border-[#f0e6da]/60 bg-cream px-4 py-4 sm:px-5">
 					<span class="w-11 h-11 shrink-0 rounded-full bg-white text-gold inline-flex items-center justify-center"><i class="fa-solid fa-plane" aria-hidden="true"></i></span>
 					<span class="self-stretch w-px bg-[#e8dccd]"></span>
 					<span>
-						<span class="block text-[11px] font-semibold uppercase tracking-wide text-gold">International Airport</span>
-						<span class="block text-sm text-[#444444] mt-0.5">Easy access from overseas</span>
+						<span class="block text-xs font-semibold uppercase tracking-wide text-gold">International Airport</span>
+						<span class="block text-sm text-body mt-0.5">Easy access from overseas</span>
 					</span>
 				</li>
-				<li class="flex items-center gap-4 rounded-lg border border-[#f0e6da]/60 bg-[#faf6f1] px-4 py-4 sm:px-5">
+				<li class="flex items-center gap-4 rounded-lg border border-[#f0e6da]/60 bg-cream px-4 py-4 sm:px-5">
 					<span class="w-11 h-11 shrink-0 rounded-full bg-white text-gold inline-flex items-center justify-center"><i class="fa-solid fa-road" aria-hidden="true"></i></span>
 					<span class="self-stretch w-px bg-[#e8dccd]"></span>
 					<span>
-						<span class="block text-[11px] font-semibold uppercase tracking-wide text-gold">5 National Highways</span>
-						<span class="block text-sm text-[#444444] mt-0.5">Strong regional connectivity</span>
+						<span class="block text-xs font-semibold uppercase tracking-wide text-gold">5 National Highways</span>
+						<span class="block text-sm text-body mt-0.5">Strong regional connectivity</span>
 					</span>
 				</li>
-				<li class="flex items-center gap-4 rounded-lg border border-[#f0e6da]/60 bg-[#faf6f1] px-4 py-4 sm:px-5">
+				<li class="flex items-center gap-4 rounded-lg border border-[#f0e6da]/60 bg-cream px-4 py-4 sm:px-5">
 					<span class="w-11 h-11 shrink-0 rounded-full bg-white text-gold inline-flex items-center justify-center"><i class="fa-solid fa-industry" aria-hidden="true"></i></span>
 					<span class="self-stretch w-px bg-[#e8dccd]"></span>
 					<span>
-						<span class="block text-[11px] font-semibold uppercase tracking-wide text-gold">25,000+ Industries</span>
-						<span class="block text-sm text-[#444444] mt-0.5">Established economic ecosystem</span>
+						<span class="block text-xs font-semibold uppercase tracking-wide text-gold">25,000+ Industries</span>
+						<span class="block text-sm text-body mt-0.5">Established economic ecosystem</span>
 					</span>
 				</li>
-				<li class="flex items-center gap-4 rounded-lg border border-[#f0e6da]/60 bg-[#faf6f1] px-4 py-4 sm:px-5">
+				<li class="flex items-center gap-4 rounded-lg border border-[#f0e6da]/60 bg-cream px-4 py-4 sm:px-5">
 					<span class="w-11 h-11 shrink-0 rounded-full bg-white text-gold inline-flex items-center justify-center"><i class="fa-solid fa-gears" aria-hidden="true"></i></span>
 					<span class="self-stretch w-px bg-[#e8dccd]"></span>
 					<span>
-						<span class="block text-[11px] font-semibold uppercase tracking-wide text-gold">40%+ Pump Requirements</span>
-						<span class="block text-sm text-[#444444] mt-0.5">Major engineering & manufacturing hub</span>
+						<span class="block text-xs font-semibold uppercase tracking-wide text-gold">40%+ Pump Requirements</span>
+						<span class="block text-sm text-body mt-0.5">Major engineering & manufacturing hub</span>
 					</span>
 				</li>
-				<li class="flex items-center gap-4 rounded-lg border border-[#f0e6da]/60 bg-[#faf6f1] px-4 py-4 sm:px-5">
+				<li class="flex items-center gap-4 rounded-lg border border-[#f0e6da]/60 bg-cream px-4 py-4 sm:px-5">
 					<span class="w-11 h-11 shrink-0 rounded-full bg-white text-gold inline-flex items-center justify-center"><i class="fa-solid fa-city" aria-hidden="true"></i></span>
 					<span class="self-stretch w-px bg-[#e8dccd]"></span>
 					<span>
-						<span class="block text-[11px] font-semibold uppercase tracking-wide text-gold">2nd Largest City</span>
-						<span class="block text-sm text-[#444444] mt-0.5">Major urban centre in Tamil Nadu</span>
+						<span class="block text-xs font-semibold uppercase tracking-wide text-gold">2nd Largest City</span>
+						<span class="block text-sm text-body mt-0.5">Major urban centre in Tamil Nadu</span>
 					</span>
 				</li>
-				<li class="flex items-center gap-4 rounded-lg border border-[#f0e6da]/60 bg-[#faf6f1] px-4 py-4 sm:px-5">
+				<li class="flex items-center gap-4 rounded-lg border border-[#f0e6da]/60 bg-cream px-4 py-4 sm:px-5">
 					<span class="w-11 h-11 shrink-0 rounded-full bg-white text-gold inline-flex items-center justify-center"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
 					<span class="self-stretch w-px bg-[#e8dccd]"></span>
 					<span>
-						<span class="block text-[11px] font-semibold uppercase tracking-wide text-gold">7+ Universities</span>
-						<span class="block text-sm text-[#444444] mt-0.5">Strong education ecosystem</span>
+						<span class="block text-xs font-semibold uppercase tracking-wide text-gold">7+ Universities</span>
+						<span class="block text-sm text-body mt-0.5">Strong education ecosystem</span>
 					</span>
 				</li>
-				<li class="flex items-center gap-4 rounded-lg border border-[#f0e6da]/60 bg-[#faf6f1] px-4 py-4 sm:px-5">
+				<li class="flex items-center gap-4 rounded-lg border border-[#f0e6da]/60 bg-cream px-4 py-4 sm:px-5">
 					<span class="w-11 h-11 shrink-0 rounded-full bg-white text-gold inline-flex items-center justify-center"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></span>
 					<span class="self-stretch w-px bg-[#e8dccd]"></span>
 					<span>
-						<span class="block text-[11px] font-semibold uppercase tracking-wide text-gold">2nd Largest IT Hub</span>
-						<span class="block text-sm text-[#444444] mt-0.5">Growing technology & services sector</span>
+						<span class="block text-xs font-semibold uppercase tracking-wide text-gold">2nd Largest IT Hub</span>
+						<span class="block text-sm text-body mt-0.5">Growing technology & services sector</span>
 					</span>
 				</li>
-				<li class="flex items-center gap-4 rounded-lg border border-[#f0e6da]/60 bg-[#faf6f1] px-4 py-4 sm:px-5">
+				<li class="flex items-center gap-4 rounded-lg border border-[#f0e6da]/60 bg-cream px-4 py-4 sm:px-5">
 					<span class="w-11 h-11 shrink-0 rounded-full bg-white text-gold inline-flex items-center justify-center"><i class="fa-solid fa-mountain-sun" aria-hidden="true"></i></span>
 					<span class="self-stretch w-px bg-[#e8dccd]"></span>
 					<span>
-						<span class="block text-[11px] font-semibold uppercase tracking-wide text-gold">20 Km to Ooty</span>
-						<span class="block text-sm text-[#444444] mt-0.5">Access to a major leisure destination</span>
+						<span class="block text-xs font-semibold uppercase tracking-wide text-gold">20 Km to Ooty</span>
+						<span class="block text-sm text-body mt-0.5">Access to a major leisure destination</span>
 					</span>
 				</li>
 			</ul>
@@ -423,39 +423,39 @@ Estate Partners helps NRIs explore property opportunities in Coimbatore with per
 		<div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
 			<div class="text-center">
 				<p class="<?php echo esc_attr($eyebrow); ?>">Property Options</p>
-				<h2 class="font-prata text-3xl sm:text-4xl text-[#302F5A]">Find a Property That Fits Your Plans in India</h2>
+				<h2 class="section-title">Find a Property That Fits Your Plans in India</h2>
 			</div>
 			<div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 				<article class="flex flex-col rounded-lg border border-gray-200 bg-white overflow-hidden shadow-sm">
 					<img src="assets/images/property/apartments.jpg" alt="Apartments" class="w-full aspect-[4/3] object-cover" loading="lazy" />
 					<div class="flex flex-1 flex-col items-center text-center px-5 py-6">
-						<h3 class="text-sm font-semibold uppercase tracking-wide text-[#302F5A]">Apartments</h3>
-						<p class="mt-3 text-xs leading-5 text-[#6f6f6f]">Apartments can be suitable for NRIs seeking a manageable residential property: a home for family members or a property to potentially rent out. Consider the project’s location, maintenance charges, rental demand, association rules and shared ownership terms before making your decision.</p>
-						<a href="#" class="mt-auto pt-5 inline-flex items-center gap-2 text-xs font-medium text-gold hover:text-[#8f6535] transition-colors">Explore more <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
+						<h3 class="text-sm font-semibold uppercase tracking-wide text-navy">Apartments</h3>
+						<p class="mt-3 text-xs leading-5 text-muted">Apartments can be suitable for NRIs seeking a manageable residential property: a home for family members or a property to potentially rent out. Consider the project’s location, maintenance charges, rental demand, association rules and shared ownership terms before making your decision.</p>
+						<a href="#" class="mt-auto pt-5 inline-flex items-center gap-2 text-xs font-medium text-gold-dark hover:text-[#8f6535] transition-colors">Explore more <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
 					</div>
 				</article>
 				<article class="flex flex-col rounded-lg border border-gray-200 bg-white overflow-hidden shadow-sm">
 					<img src="assets/images/property/villas.jpg" alt="Villas" class="w-full aspect-[4/3] object-cover" loading="lazy" />
 					<div class="flex flex-1 flex-col items-center text-center px-5 py-6">
-						<h3 class="text-sm font-semibold uppercase tracking-wide text-[#302F5A]">Villas</h3>
-						<p class="mt-3 text-xs leading-5 text-[#6f6f6f]">Villas offer an alternative for NRIs who prioritise independent living, additional space, and a home that can accommodate changing family needs. Consider the location, construction quality, security arrangements, maintenance requirements and costs of managing the property while overseas.</p>
-						<a href="#" class="mt-auto pt-5 inline-flex items-center gap-2 text-xs font-medium text-gold hover:text-[#8f6535] transition-colors">Explore more <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
+						<h3 class="text-sm font-semibold uppercase tracking-wide text-navy">Villas</h3>
+						<p class="mt-3 text-xs leading-5 text-muted">Villas offer an alternative for NRIs who prioritise independent living, additional space, and a home that can accommodate changing family needs. Consider the location, construction quality, security arrangements, maintenance requirements and costs of managing the property while overseas.</p>
+						<a href="#" class="mt-auto pt-5 inline-flex items-center gap-2 text-xs font-medium text-gold-dark hover:text-[#8f6535] transition-colors">Explore more <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
 					</div>
 				</article>
 				<article class="flex flex-col rounded-lg border border-gray-200 bg-white overflow-hidden shadow-sm">
 					<img src="assets/images/property/plots.jpg" alt="Plots" class="w-full aspect-[4/3] object-cover" loading="lazy" />
 					<div class="flex flex-1 flex-col items-center text-center px-5 py-6">
-						<h3 class="text-sm font-semibold uppercase tracking-wide text-[#302F5A]">Plots</h3>
-						<p class="mt-3 text-xs leading-5 text-[#6f6f6f]">Residential plots can suit NRIs who want to acquire land now and consider building a home later. Before purchasing, review the title, applicable approvals, land use permissions, access, infrastructure, development conditions and the practicalities of managing a transaction from abroad.</p>
-						<a href="#" class="mt-auto pt-5 inline-flex items-center gap-2 text-xs font-medium text-gold hover:text-[#8f6535] transition-colors">Explore more <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
+						<h3 class="text-sm font-semibold uppercase tracking-wide text-navy">Plots</h3>
+						<p class="mt-3 text-xs leading-5 text-muted">Residential plots can suit NRIs who want to acquire land now and consider building a home later. Before purchasing, review the title, applicable approvals, land use permissions, access, infrastructure, development conditions and the practicalities of managing a transaction from abroad.</p>
+						<a href="#" class="mt-auto pt-5 inline-flex items-center gap-2 text-xs font-medium text-gold-dark hover:text-[#8f6535] transition-colors">Explore more <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
 					</div>
 				</article>
 				<article class="flex flex-col rounded-lg border border-gray-200 bg-white overflow-hidden shadow-sm">
 					<img src="assets/images/property/retirement.jpg" alt="Retirement Homes" class="w-full aspect-[4/3] object-cover" loading="lazy" />
 					<div class="flex flex-1 flex-col items-center text-center px-5 py-6">
-						<h3 class="text-sm font-semibold uppercase tracking-wide text-[#302F5A]">Retirement Homes</h3>
-						<p class="mt-3 text-xs leading-5 text-[#6f6f6f]">For NRIs planning to return to India later in life, residential options may be assessed according to healthcare access, daily convenience, mobility, community and proximity to family. Choose a property that supports your preferred lifestyle and practical needs.</p>
-						<a href="#" class="mt-auto pt-5 inline-flex items-center gap-2 text-xs font-medium text-gold hover:text-[#8f6535] transition-colors">Explore more <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
+						<h3 class="text-sm font-semibold uppercase tracking-wide text-navy">Retirement Homes</h3>
+						<p class="mt-3 text-xs leading-5 text-muted">For NRIs planning to return to India later in life, residential options may be assessed according to healthcare access, daily convenience, mobility, community and proximity to family. Choose a property that supports your preferred lifestyle and practical needs.</p>
+						<a href="#" class="mt-auto pt-5 inline-flex items-center gap-2 text-xs font-medium text-gold-dark hover:text-[#8f6535] transition-colors">Explore more <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
 					</div>
 				</article>
 			</div>
@@ -470,33 +470,33 @@ Estate Partners helps NRIs explore property opportunities in Coimbatore with per
 				<!-- Left: text + country pills -->
 				<div>
 					<p class="<?php echo esc_attr($eyebrow); ?>">NRI Interest</p>
-					<h2 class="font-prata text-3xl sm:text-4xl text-[#302F5A]">Countries Driving NRI Interest in Coimbatore</h2>
+					<h2 class="section-title">Countries Driving NRI Interest in Coimbatore</h2>
 					<p class="mt-4 text-sm sm:text-base font-semibold uppercase tracking-wide text-[#131313]">Coimbatore's global NRI connect: from around the world to Coimbatore</p>
-					<p class="mt-4 text-sm sm:text-base leading-relaxed text-[#676767]">Interest from NRI buyers comes from across the Gulf, North America, Europe and Asia-Pacific, with many looking for family homes, long-term investments, or a place to return to.</p>
+					<p class="mt-4 text-sm sm:text-base leading-relaxed text-muted">Interest from NRI buyers comes from across the Gulf, North America, Europe and Asia-Pacific, with many looking for family homes, long-term investments, or a place to return to.</p>
 					<hr class="my-6 border-[#e8dccd]" />
 					<ul class="flex flex-wrap gap-3">
-						<li class="inline-flex items-center gap-2 rounded-full bg-white pl-1.5 pr-4 py-1.5 text-xs text-[#444444] shadow-sm">
+						<li class="inline-flex items-center gap-2 rounded-full bg-white pl-1.5 pr-4 py-1.5 text-xs text-body shadow-sm">
 							<img src="https://flagcdn.com/w40/ae.png" alt="" class="w-6 h-6 rounded-full object-cover" loading="lazy" />UAE
 						</li>
-						<li class="inline-flex items-center gap-2 rounded-full bg-white pl-1.5 pr-4 py-1.5 text-xs text-[#444444] shadow-sm">
+						<li class="inline-flex items-center gap-2 rounded-full bg-white pl-1.5 pr-4 py-1.5 text-xs text-body shadow-sm">
 							<img src="https://flagcdn.com/w40/us.png" alt="" class="w-6 h-6 rounded-full object-cover" loading="lazy" />USA
 						</li>
-						<li class="inline-flex items-center gap-2 rounded-full bg-white pl-1.5 pr-4 py-1.5 text-xs text-[#444444] shadow-sm">
+						<li class="inline-flex items-center gap-2 rounded-full bg-white pl-1.5 pr-4 py-1.5 text-xs text-body shadow-sm">
 							<img src="https://flagcdn.com/w40/gb.png" alt="" class="w-6 h-6 rounded-full object-cover" loading="lazy" />UK
 						</li>
-						<li class="inline-flex items-center gap-2 rounded-full bg-white pl-1.5 pr-4 py-1.5 text-xs text-[#444444] shadow-sm">
+						<li class="inline-flex items-center gap-2 rounded-full bg-white pl-1.5 pr-4 py-1.5 text-xs text-body shadow-sm">
 							<img src="https://flagcdn.com/w40/sg.png" alt="" class="w-6 h-6 rounded-full object-cover" loading="lazy" />Singapore
 						</li>
-						<li class="inline-flex items-center gap-2 rounded-full bg-white pl-1.5 pr-4 py-1.5 text-xs text-[#444444] shadow-sm">
+						<li class="inline-flex items-center gap-2 rounded-full bg-white pl-1.5 pr-4 py-1.5 text-xs text-body shadow-sm">
 							<img src="https://flagcdn.com/w40/ca.png" alt="" class="w-6 h-6 rounded-full object-cover" loading="lazy" />Canada
 						</li>
-						<li class="inline-flex items-center gap-2 rounded-full bg-white pl-1.5 pr-4 py-1.5 text-xs text-[#444444] shadow-sm">
+						<li class="inline-flex items-center gap-2 rounded-full bg-white pl-1.5 pr-4 py-1.5 text-xs text-body shadow-sm">
 							<img src="https://flagcdn.com/w40/au.png" alt="" class="w-6 h-6 rounded-full object-cover" loading="lazy" />Australia
 						</li>
-						<li class="inline-flex items-center gap-2 rounded-full bg-white pl-1.5 pr-4 py-1.5 text-xs text-[#444444] shadow-sm">
+						<li class="inline-flex items-center gap-2 rounded-full bg-white pl-1.5 pr-4 py-1.5 text-xs text-body shadow-sm">
 							<img src="https://flagcdn.com/w40/sa.png" alt="" class="w-6 h-6 rounded-full object-cover" loading="lazy" />Saudi Arabia
 						</li>
-						<li class="inline-flex items-center gap-2 rounded-full bg-white pl-1.5 pr-4 py-1.5 text-xs text-[#444444] shadow-sm">
+						<li class="inline-flex items-center gap-2 rounded-full bg-white pl-1.5 pr-4 py-1.5 text-xs text-body shadow-sm">
 							<img src="https://flagcdn.com/w40/eu.png" alt="" class="w-6 h-6 rounded-full object-cover" loading="lazy" />Europe
 						</li>
 					</ul>
@@ -504,50 +504,50 @@ Estate Partners helps NRIs explore property opportunities in Coimbatore with per
 
 				<!-- Right: bar chart card -->
 				<div class="rounded-2xl bg-white p-6 sm:p-8 shadow-sm">
-					<h3 class="font-prata text-lg sm:text-xl text-[#302F5A]">Top NRI interest in Indian Real Estate</h3>
-					<p class="mt-1 text-[10px] text-[#6f6f6f]">Share of overseas enquiries by country (%)</p>
+					<h3 class="font-prata text-lg sm:text-xl text-navy">Top NRI interest in Indian Real Estate</h3>
+					<p class="mt-1 text-xs text-muted">Share of overseas enquiries by country (%)</p>
 					<ul class="mt-6 space-y-4">
 						<li class="grid grid-cols-[1.5rem_5rem_1fr_2.5rem] sm:grid-cols-[1.5rem_6rem_1fr_3rem] items-center gap-3 text-sm">
-							<span class="text-[10px] font-medium text-[#6f6f6f]">US</span>
-							<span class="text-[#302F5A]">USA</span>
+							<span class="text-xs font-medium text-muted">US</span>
+							<span class="text-navy">USA</span>
 							<span class="h-1 rounded-full bg-gray-200" role="img" aria-label="USA 35 percent"><span class="block h-full rounded-full bg-[#a8651b]" style="width:35%"></span></span>
-							<span class="text-right text-xs text-[#444444]">35%</span>
+							<span class="text-right text-xs text-body">35%</span>
 						</li>
 						<li class="grid grid-cols-[1.5rem_5rem_1fr_2.5rem] sm:grid-cols-[1.5rem_6rem_1fr_3rem] items-center gap-3 text-sm">
-							<span class="text-[10px] font-medium text-[#6f6f6f]">AE</span>
-							<span class="text-[#302F5A]">UAE</span>
+							<span class="text-xs font-medium text-muted">AE</span>
+							<span class="text-navy">UAE</span>
 							<span class="h-1 rounded-full bg-gray-200" role="img" aria-label="UAE 34 percent"><span class="block h-full rounded-full bg-[#a8651b]" style="width:34%"></span></span>
-							<span class="text-right text-xs text-[#444444]">34%</span>
+							<span class="text-right text-xs text-body">34%</span>
 						</li>
 						<li class="grid grid-cols-[1.5rem_5rem_1fr_2.5rem] sm:grid-cols-[1.5rem_6rem_1fr_3rem] items-center gap-3 text-sm">
-							<span class="text-[10px] font-medium text-[#6f6f6f]">EU</span>
-							<span class="text-[#302F5A]">Europe</span>
+							<span class="text-xs font-medium text-muted">EU</span>
+							<span class="text-navy">Europe</span>
 							<span class="h-1 rounded-full bg-gray-200" role="img" aria-label="Europe 13 percent"><span class="block h-full rounded-full bg-[#a8651b]" style="width:13%"></span></span>
-							<span class="text-right text-xs text-[#444444]">13%</span>
+							<span class="text-right text-xs text-body">13%</span>
 						</li>
 						<li class="grid grid-cols-[1.5rem_5rem_1fr_2.5rem] sm:grid-cols-[1.5rem_6rem_1fr_3rem] items-center gap-3 text-sm">
-							<span class="text-[10px] font-medium text-[#6f6f6f]">GB</span>
-							<span class="text-[#302F5A]">UK</span>
+							<span class="text-xs font-medium text-muted">GB</span>
+							<span class="text-navy">UK</span>
 							<span class="h-1 rounded-full bg-gray-200" role="img" aria-label="UK 12 percent"><span class="block h-full rounded-full bg-[#a8651b]" style="width:12%"></span></span>
-							<span class="text-right text-xs text-[#444444]">12%</span>
+							<span class="text-right text-xs text-body">12%</span>
 						</li>
 						<li class="grid grid-cols-[1.5rem_5rem_1fr_2.5rem] sm:grid-cols-[1.5rem_6rem_1fr_3rem] items-center gap-3 text-sm">
-							<span class="text-[10px] font-medium text-[#6f6f6f]">SG</span>
-							<span class="text-[#302F5A]">Singapore</span>
+							<span class="text-xs font-medium text-muted">SG</span>
+							<span class="text-navy">Singapore</span>
 							<span class="h-1 rounded-full bg-gray-200" role="img" aria-label="Singapore 8 percent"><span class="block h-full rounded-full bg-[#a8651b]" style="width:8%"></span></span>
-							<span class="text-right text-xs text-[#444444]">8%</span>
+							<span class="text-right text-xs text-body">8%</span>
 						</li>
 						<li class="grid grid-cols-[1.5rem_5rem_1fr_2.5rem] sm:grid-cols-[1.5rem_6rem_1fr_3rem] items-center gap-3 text-sm">
-							<span class="text-[10px] font-medium text-[#6f6f6f]">CA</span>
-							<span class="text-[#302F5A]">Canada</span>
+							<span class="text-xs font-medium text-muted">CA</span>
+							<span class="text-navy">Canada</span>
 							<span class="h-1 rounded-full bg-gray-200" role="img" aria-label="Canada 6 percent"><span class="block h-full rounded-full bg-[#a8651b]" style="width:6%"></span></span>
-							<span class="text-right text-xs text-[#444444]">6%</span>
+							<span class="text-right text-xs text-body">6%</span>
 						</li>
 						<li class="grid grid-cols-[1.5rem_5rem_1fr_2.5rem] sm:grid-cols-[1.5rem_6rem_1fr_3rem] items-center gap-3 text-sm">
-							<span class="text-[10px] font-medium text-[#6f6f6f]">AU</span>
-							<span class="text-[#302F5A]">Australia</span>
+							<span class="text-xs font-medium text-muted">AU</span>
+							<span class="text-navy">Australia</span>
 							<span class="h-1 rounded-full bg-gray-200" role="img" aria-label="Australia 5 percent"><span class="block h-full rounded-full bg-[#a8651b]" style="width:5%"></span></span>
-							<span class="text-right text-xs text-[#444444]">5%</span>
+							<span class="text-right text-xs text-body">5%</span>
 						</li>
 					</ul>
 				</div>
@@ -559,9 +559,9 @@ Estate Partners helps NRIs explore property opportunities in Coimbatore with per
 	<!-- ======================= Need Guidence ======================= -->
 	<section id="about" class="py-16 sm:py-20 lg:py-24 scroll-mt-24">
 		<div class="container mx-auto text-center mb-6">
-			<p class="text-gold font-bold uppercase tracking-[0.18em] text-sm mb-3">Beyond Investment</p>
-			<h2 class="font-prata text-3xl text-[#302F5A] sm:text-4xl leading-tight">More Than an Investment. A Connection to Home</h2>
-			<p class="mt-4 text-[#444444] leading-relaxed">For many NRIs, owning property in India is about more than purchasing a real-estate asset. It can mean having a place for family, a home to return to, or a connection to the city where they envision their future. Coimbatore offers a combination of established communities, educational and healthcare facilities, economic activity, and access
+			<p class="section-eyebrow mb-3">Beyond Investment</p>
+			<h2 class="section-title">More Than an Investment. A Connection to Home</h2>
+			<p class="mt-4 text-body leading-relaxed">For many NRIs, owning property in India is about more than purchasing a real-estate asset. It can mean having a place for family, a home to return to, or a connection to the city where they envision their future. Coimbatore offers a combination of established communities, educational and healthcare facilities, economic activity, and access
 				to everyday conveniences. Whether you're planning to return in the coming years, purchase a home for your parents, or build a long-term property portfolio,
 				the right property starts with understanding your personal goals.</p>
 		</div>
@@ -571,7 +571,7 @@ Estate Partners helps NRIs explore property opportunities in Coimbatore with per
 					<img src="https://estatepartners.in/wp-content/uploads/2026/10/need-guidence-2.svg" alt="Looking for a Home?" class="w-16">
 
 					<div class="space-y-2">
-						<h3 class="font-semibold text-gold text-lg">A Home for Your Family</h3>
+						<h3 class="font-semibold text-gold-dark text-lg">A Home for Your Family</h3>
 						<p class="text-[#4D5461]">Choose a property that supports your family's needs
 							today while allowing room for future changes.</p>
 					</div>
@@ -581,7 +581,7 @@ Estate Partners helps NRIs explore property opportunities in Coimbatore with per
 					<img src="https://estatepartners.in/wp-content/uploads/2026/10/need-guidence-1.svg" alt="Looking to Invest?" class="w-16">
 
 					<div class="space-y-2">
-						<h3 class="font-semibold text-gold text-lg">A Place to Return To</h3>
+						<h3 class="font-semibold text-gold-dark text-lg">A Place to Return To</h3>
 						<p class="text-[#4D5461]">Plan ahead for a future move to India with a home
 							that matches your preferred lifestyle, location, and timeline.</p>
 					</div>
@@ -591,14 +591,14 @@ Estate Partners helps NRIs explore property opportunities in Coimbatore with per
 					<img src="https://estatepartners.in/wp-content/uploads/2026/10/need-guidence-4.svg" alt="Planning for the Future?" class="w-16">
 
 					<div class="space-y-2">
-						<h3 class="font-semibold text-gold text-lg">An Asset for the Long Term</h3>
+						<h3 class="font-semibold text-gold-dark text-lg">An Asset for the Long Term</h3>
 						<p class="text-[#4D5461]">Evaluate property ownership as part of your wider
 							financial plans, considering costs, liquidity,
 							rental prospects, and market risks.</p>
 					</div>
 				</div>
 
-				<a href="tel:7092958830" class="font-semibold text-white bg-gold rounded-lg flex gap-4 items-center justify-center p-4 text-lg mt-8"><i class="fa-solid fa-phone mr-2"></i>Talk to our Experts For Guidance<i class="fa-solid fa-arrow-right"></i></a>
+				<a href="tel:7092958830" class="font-semibold text-white bg-gold-dark rounded-lg flex gap-4 items-center justify-center p-4 text-lg mt-8"><i class="fa-solid fa-phone mr-2"></i>Talk to our Experts For Guidance<i class="fa-solid fa-arrow-right"></i></a>
 			</div>
 
 			<!-- <div class="reveal relative"> -->
@@ -608,7 +608,7 @@ Estate Partners helps NRIs explore property opportunities in Coimbatore with per
 	</section>
 
 	<!-- ======================= HOW WE VERIFY ======================= -->
-	<section class="bg-[#302F5A] <?php echo esc_attr($section); ?>">
+	<section class="bg-navy <?php echo esc_attr($section); ?>">
 		<div class="<?php echo esc_attr($container); ?>">
 			<div class="reveal text-center text-white">
 				<p class="text-gold-light font-bold uppercase tracking-[0.18em] text-sm mb-3"><?php esc_html_e('Investment Guide', $td); ?></p>
@@ -617,9 +617,9 @@ Estate Partners helps NRIs explore property opportunities in Coimbatore with per
 			</div>
 			<div class="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 				<?php foreach ($verify as $item) : ?>
-					<div class="reveal bg-white rounded-xl p-7 shadow-lg text-[#444444]">
+					<div class="reveal bg-white rounded-xl p-7 shadow-lg text-body">
 						<span class="inline-flex items-center justify-center text-lg"><img src="<?php echo esc_url($item['icon']); ?>" alt="<?php echo esc_attr($item['title']); ?>" class="w-14 h-14" loading="lazy" /></span>
-						<h3 class="mt-4 text-lg font-semibold text-[#302F5A]"><?php echo esc_html($item['title']); ?></h3>
+						<h3 class="mt-4 text-lg font-semibold text-navy"><?php echo esc_html($item['title']); ?></h3>
 						<p class="mt-2 text-sm sm:text-base leading-relaxed"><?php echo esc_html($item['text']); ?></p>
 					</div>
 				<?php endforeach; ?>
@@ -631,14 +631,14 @@ Estate Partners helps NRIs explore property opportunities in Coimbatore with per
 	<section class="<?php echo esc_attr($section); ?>">
 		<div class="<?php echo esc_attr($container); ?>">
 			<div class="reveal text-center text-white">
-				<p class="text-gold font-bold uppercase tracking-[0.18em] text-sm mb-3"><?php esc_html_e('BUYING CHECKLIST', $td); ?></p>
-				<h2 class="font-prata text-3xl text-[#302F5A] sm:text-4xl leading-tight">What Should You Prepare Before Buying Property in India?</h2>
-				<p class="mt-4 text-[#444444] leading-relaxed">Being prepared can make your property search more efficient. Before proceeding with a purchase, understand the documentation,
+				<p class="section-eyebrow mb-3"><?php esc_html_e('BUYING CHECKLIST', $td); ?></p>
+				<h2 class="section-title">What Should You Prepare Before Buying Property in India?</h2>
+				<p class="mt-4 text-body leading-relaxed">Being prepared can make your property search more efficient. Before proceeding with a purchase, understand the documentation,
 financial arrangements, and legal checks relevant to your circumstances.</p>
 			</div>
 			<div class="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-2 gap-6">
 				<?php foreach ($checklist as $item) : ?>
-					<div class="reveal bg-[#FCF7F3] border border-[#E4CEBA] rounded-xl p-7 shadow-lg text-[#6B6B6B]">
+					<div class="reveal bg-cream border border-[#E4CEBA] rounded-xl p-7 shadow-lg text-muted">
 						<div class="flex gap-4 items-center">
 							<span class="inline-flex items-center justify-center text-lg"><img src="<?php echo esc_url($item['icon']); ?>" alt="<?php echo esc_attr($item['title']); ?>" class="w-14 h-14" loading="lazy" /></span>
 							<h3 class="text-lg font-semibold text-[#B3814E]"><?php echo esc_html($item['title']); ?></h3>
@@ -664,7 +664,7 @@ financial arrangements, and legal checks relevant to your circumstances.</p>
 				</div>
 			</div>
 
-			<div class="grid lg:grid-cols-3 bg-[#FCF7F3] p-6 sm:p-12 rounded-3xl border border-[#B3814E80] gap-6">
+			<div class="grid lg:grid-cols-3 bg-cream p-6 sm:p-12 rounded-3xl border border-[#B3814E80] gap-6">
 				<h2 class="text-gold font-prata text-xl lg:text-2xl font-semibold text-center col-span-2 md:col-span-3">Explore Coimbatore from
 					wherever you are
 				</h2>
@@ -674,15 +674,15 @@ financial arrangements, and legal checks relevant to your circumstances.</p>
 				</div>
 				<div class="col-span-3 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-2 2xl:grid-cols-3 gap-4 text-base">
 					<a href="#site-visit" class="p-2 xl:py-3 xl:px-4 border border-[#B3814E] rounded-md flex items-center gap-3">
-						<i class="fa-solid fa-phone text-xl xl:text-2xl text-[#302F5A] border p-3 rounded-full"></i>
+						<i class="fa-solid fa-phone text-xl xl:text-2xl text-navy border p-3 rounded-full"></i>
 						Get Free Consultation
 					</a>
 					<a href="http://estatepartners.in/wp-content/uploads/2026/11/Infinium-Central-16-EP.pdf" class="p-2 xl:py-3 xl:px-4 border border-[#B3814E] rounded-md flex items-center gap-3">
-						<i class="fa-brands fa-whatsapp text-xl xl:text-2xl text-[#302F5A] border p-3 rounded-full"></i>
+						<i class="fa-brands fa-whatsapp text-xl xl:text-2xl text-navy border p-3 rounded-full"></i>
 						WhatsApp
 					</a>
 					<a href="https://wa.me/917092958830" class="p-2 xl:py-3 xl:px-4 border border-[#B3814E] rounded-md flex items-center gap-3">
-						<i class="fa-regular fa-calendar-check text-xl xl:text-2xl text-[#302F5A] border p-3 rounded-full"></i>
+						<i class="fa-regular fa-calendar-check text-xl xl:text-2xl text-navy border p-3 rounded-full"></i>
 						Book Site Visit
 					</a>
 				</div>
@@ -697,19 +697,19 @@ financial arrangements, and legal checks relevant to your circumstances.</p>
 	<!-- ======================= FAQ ======================= -->
 	<section class="bg-brand-cream py-16 sm:py-20">
 		<div class="<?php echo esc_attr($container); ?>">
-			<h2 class="reveal font-prata text-[#302F5A] text-3xl sm:text-4xl leading-tight text-center"><?php esc_html_e('FAQs', $td); ?></h2>
+			<h2 class="reveal section-title text-center"><?php esc_html_e('FAQs', $td); ?></h2>
 
 			<div class="reveal mt-10 max-w-3xl mx-auto">
 				<?php foreach ($faqs as $i => $faq) : ?>
 					<details name="emi-faq" class="border-b border-[#d9cdbd]" <?php echo 0 === $i ? 'open' : ''; ?>>
-						<summary class="flex items-center justify-between gap-6 cursor-pointer list-none py-5 text-[#302F5A] font-medium [&::-webkit-details-marker]:hidden">
+						<summary class="flex items-center justify-between gap-6 cursor-pointer list-none py-5 text-navy font-medium [&::-webkit-details-marker]:hidden">
 							<span><?php echo esc_html(($i + 1) . '. ' . $faq['q']); ?></span>
 							<span class="shrink-0 text-gold">
 								<span class="faq-plus"><i class="fa-solid fa-plus" aria-hidden="true"></i></span>
 								<span class="faq-minus"><i class="fa-solid fa-minus" aria-hidden="true"></i></span>
 							</span>
 						</summary>
-						<p class="pb-5 pr-10 pl-5 text-sm leading-relaxed text-[#444444]"><?php echo esc_html($faq['a']); ?></p>
+						<p class="pb-5 pr-10 pl-5 text-sm leading-relaxed text-body"><?php echo esc_html($faq['a']); ?></p>
 					</details>
 				<?php endforeach; ?>
 			</div>

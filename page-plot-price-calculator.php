@@ -27,10 +27,10 @@ $plot = array(
 );
 
 $container = 'container mx-auto px-4 sm:px-6 lg:px-8';
-$h2        = 'text-xl sm:text-2xl font-semibold text-[#302F5A]';
-$h3        = 'font-semibold text-[#302F5A]';
-$p         = 'text-sm sm:text-base leading-relaxed text-[#444444]';
-$ul        = 'list-disc pl-6 space-y-1 text-sm sm:text-base leading-relaxed text-[#444444]';
+$h2        = 'text-xl sm:text-2xl font-semibold text-navy';
+$h3        = 'font-semibold text-navy';
+$p         = 'text-sm sm:text-base leading-relaxed text-body';
+$ul        = 'list-disc pl-6 space-y-1 text-sm sm:text-base leading-relaxed text-body';
 $th        = 'px-6 py-5 font-semibold border-r border-white/20 last:border-r-0';
 $td_cell   = 'px-6 py-5 border-r border-ink-line last:border-r-0';
 
@@ -103,7 +103,7 @@ $schema = array(
     ),
 );
 
-$field = 'w-full h-12 rounded-md bg-white text-[#444444] text-sm outline-none focus:ring-2 focus:ring-gold-light';
+$field = 'w-full h-12 rounded-md bg-white text-body text-sm outline-none focus:ring-2 focus:ring-gold-light';
 ?>
 
 <style>
@@ -137,7 +137,7 @@ $field = 'w-full h-12 rounded-md bg-white text-[#444444] text-sm outline-none fo
     <!-- ======================= PAGE TITLE ======================= -->
     <section class="pt-10 sm:pt-12">
         <div class="<?php echo esc_attr($container); ?>">
-            <h1 class="font-prata text-[#302F5A] text-3xl sm:text-4xl leading-tight"><?php echo esc_html(get_the_title() ? get_the_title() : __('Plot Price Calculator', $td)); ?></h1>
+            <h1 class="section-title"><?php echo esc_html(get_the_title() ? get_the_title() : __('Plot Price Calculator', $td)); ?></h1>
             <span class="mt-3 block h-[0.1875rem] w-14 rounded bg-gold"></span>
         </div>
     </section>
@@ -152,7 +152,7 @@ $field = 'w-full h-12 rounded-md bg-white text-[#444444] text-sm outline-none fo
                 data-def-price="<?php echo esc_attr($plot['def_price_per_cent']); ?>">
 
                 <!-- Inputs -->
-                <div class="bg-[#302F5A] text-white p-6 sm:p-10 lg:p-12 space-y-8">
+                <div class="bg-navy text-white p-6 sm:p-10 lg:p-12 space-y-8">
 
                     <div>
                         <div class="grid grid-cols-2 gap-1 rounded-md bg-white p-1 border border-white" role="group" aria-label="<?php esc_attr_e('Choose unit', $td); ?>">
@@ -170,38 +170,38 @@ $field = 'w-full h-12 rounded-md bg-white text-[#444444] text-sm outline-none fo
                     <div>
                         <label id="pp-price-label" for="pp-price" class="block text-lg font-semibold mb-3"><?php esc_html_e('Enter Price per cent (₹)', $td); ?></label>
                         <div class="relative">
-                            <span class="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-sm text-[#444444]" aria-hidden="true">₹</span>
+                            <span class="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-sm text-body" aria-hidden="true">₹</span>
                             <input id="pp-price" type="text" inputmode="decimal" maxlength="14" autocomplete="off" placeholder="1500000" class="<?php echo esc_attr($field); ?> pl-10 pr-5" />
                         </div>
                     </div>
                 </div>
 
                 <!-- Results -->
-                <div class="bg-[#fbf6f0] text-[#302F5A] p-6 sm:p-10 lg:p-12 flex flex-col justify-center" aria-live="polite">
-                    <p class="text-sm text-[#6f6f6f]"><?php esc_html_e('Total Value', $td); ?></p>
+                <div class="bg-cream text-navy p-6 sm:p-10 lg:p-12 flex flex-col justify-center" aria-live="polite">
+                    <p class="text-sm text-muted"><?php esc_html_e('Total Value', $td); ?></p>
                     <p id="pp-total" class="mt-2 text-3xl sm:text-4xl font-semibold">₹ 0</p>
-                    <p id="pp-short" class="mt-2 text-sm text-[#6f6f6f] min-h-[1.25rem]"></p>
+                    <p id="pp-short" class="mt-2 text-sm text-muted min-h-[1.25rem]"></p>
 
                     <dl class="mt-8 text-sm sm:text-base">
                         <div class="flex items-center justify-between gap-4 border-b border-ink-line py-3">
-                            <dt class="text-[#6f6f6f]"><?php esc_html_e('Area in cents', $td); ?></dt>
+                            <dt class="text-muted"><?php esc_html_e('Area in cents', $td); ?></dt>
                             <dd id="pp-out-cents" class="font-semibold">0</dd>
                         </div>
                         <div class="flex items-center justify-between gap-4 border-b border-ink-line py-3">
-                            <dt class="text-[#6f6f6f]"><?php esc_html_e('Area in Sq.ft', $td); ?></dt>
+                            <dt class="text-muted"><?php esc_html_e('Area in Sq.ft', $td); ?></dt>
                             <dd id="pp-out-sqft" class="font-semibold">0</dd>
                         </div>
                         <div class="flex items-center justify-between gap-4 border-b border-ink-line py-3">
-                            <dt class="text-[#6f6f6f]"><?php esc_html_e('Price per cent', $td); ?></dt>
+                            <dt class="text-muted"><?php esc_html_e('Price per cent', $td); ?></dt>
                             <dd id="pp-out-ppc" class="font-semibold">₹ 0.00</dd>
                         </div>
                         <div class="flex items-center justify-between gap-4 border-b border-ink-line py-3">
-                            <dt class="text-[#6f6f6f]"><?php esc_html_e('Price per sq.ft', $td); ?></dt>
+                            <dt class="text-muted"><?php esc_html_e('Price per sq.ft', $td); ?></dt>
                             <dd id="pp-out-ppsf" class="font-semibold">₹ 0.00</dd>
                         </div>
                     </dl>
 
-                    <p class="mt-5 text-xs text-[#6f6f6f]">
+                    <p class="mt-5 text-xs text-muted">
                         <?php
                         printf(
                             /* translators: %s: sq.ft per cent */
@@ -225,19 +225,19 @@ $field = 'w-full h-12 rounded-md bg-white text-[#444444] text-sm outline-none fo
                 <span class="mt-3 block h-[0.1875rem] w-14 rounded bg-gold"></span>
 
                 <h3 class="mt-6 <?php echo esc_attr($h3); ?>"><?php esc_html_e('Understand Your Plot Size', $td); ?></h3>
-                <p class="mt-2 <?php echo esc_attr($p); ?>"><?php echo wp_kses(__('Plot measurements are commonly expressed in <strong class="text-[#302F5A]">sq. ft., cents, sq. yards, sq. metres and acres.</strong> Use the calculator above to convert between units and understand the total area of your plot.', $td), array('strong' => array('class' => array()))); ?></p>
+                <p class="mt-2 <?php echo esc_attr($p); ?>"><?php echo wp_kses(__('Plot measurements are commonly expressed in <strong class="text-navy">sq. ft., cents, sq. yards, sq. metres and acres.</strong> Use the calculator above to convert between units and understand the total area of your plot.', $td), array('strong' => array('class' => array()))); ?></p>
 
                 <h3 class="mt-5 <?php echo esc_attr($h3); ?>"><?php esc_html_e('Common conversions:', $td); ?></h3>
 
                 <div class="mt-4 max-w-xl overflow-hidden rounded-lg border border-ink-line">
                     <table class="w-full text-sm text-center">
-                        <thead class="bg-[#302F5A] text-white">
+                        <thead class="bg-navy text-white">
                             <tr>
                                 <th scope="col" class="<?php echo esc_attr($th); ?>"><?php esc_html_e('Unit', $td); ?></th>
                                 <th scope="col" class="<?php echo esc_attr($th); ?>"><?php esc_html_e('Equivalent', $td); ?></th>
                             </tr>
                         </thead>
-                        <tbody class="text-[#444444]">
+                        <tbody class="text-body">
                             <?php foreach ($conversions as $row) : ?>
                                 <tr class="border-b border-ink-line last:border-b-0">
                                     <td class="<?php echo esc_attr($td_cell); ?>"><?php echo esc_html($row[0]); ?></td>
@@ -248,8 +248,8 @@ $field = 'w-full h-12 rounded-md bg-white text-[#444444] text-sm outline-none fo
                     </table>
                 </div>
 
-                <p class="mt-6 <?php echo esc_attr($p); ?>"><?php echo wp_kses(__('You can also calculate the plot area using its <strong class="text-[#302F5A]">length × width.</strong>', $td), array('strong' => array('class' => array()))); ?></p>
-                <p class="mt-2 <?php echo esc_attr($p); ?>"><strong class="text-[#302F5A]"><?php esc_html_e('Example:', $td); ?></strong> <?php esc_html_e('A 30 ft × 40 ft plot has an area of 1,200 sq. ft.', $td); ?></p>
+                <p class="mt-6 <?php echo esc_attr($p); ?>"><?php echo wp_kses(__('You can also calculate the plot area using its <strong class="text-navy">length × width.</strong>', $td), array('strong' => array('class' => array()))); ?></p>
+                <p class="mt-2 <?php echo esc_attr($p); ?>"><strong class="text-navy"><?php esc_html_e('Example:', $td); ?></strong> <?php esc_html_e('A 30 ft × 40 ft plot has an area of 1,200 sq. ft.', $td); ?></p>
             </div>
 
             <!-- How to calculate plot price -->
@@ -258,19 +258,19 @@ $field = 'w-full h-12 rounded-md bg-white text-[#444444] text-sm outline-none fo
                 <span class="mt-3 block h-[0.1875rem] w-14 rounded bg-gold"></span>
 
                 <h3 class="mt-6 <?php echo esc_attr($h3); ?>"><?php esc_html_e('Calculate the Total Cost of Your Plot', $td); ?></h3>
-                <p class="mt-2 <?php echo esc_attr($p); ?>"><?php echo wp_kses(__('The total plot price depends on the <strong class="text-[#302F5A]">plot area and price per unit.</strong>', $td), array('strong' => array('class' => array()))); ?></p>
+                <p class="mt-2 <?php echo esc_attr($p); ?>"><?php echo wp_kses(__('The total plot price depends on the <strong class="text-navy">plot area and price per unit.</strong>', $td), array('strong' => array('class' => array()))); ?></p>
 
                 <h3 class="mt-5 <?php echo esc_attr($h3); ?>"><?php esc_html_e('Formula:', $td); ?></h3>
                 <p class="mt-2 <?php echo esc_attr($p); ?>"><?php esc_html_e('Plot Price = Plot Area × Price per Sq. Ft.', $td); ?></p>
 
                 <p class="mt-4 <?php echo esc_attr($p); ?>"><?php esc_html_e('For example:', $td); ?></p>
                 <ul class="mt-2 space-y-1 <?php echo esc_attr($p); ?>">
-                    <li><strong class="text-[#302F5A]"><?php esc_html_e('Plot Area:', $td); ?></strong> 1,200 sq. ft.</li>
-                    <li><strong class="text-[#302F5A]"><?php esc_html_e('Price:', $td); ?></strong> ₹2,500 per sq. ft.</li>
-                    <li><strong class="text-[#302F5A]"><?php esc_html_e('Estimated Plot Price:', $td); ?></strong> ₹30,00,000</li>
+                    <li><strong class="text-navy"><?php esc_html_e('Plot Area:', $td); ?></strong> 1,200 sq. ft.</li>
+                    <li><strong class="text-navy"><?php esc_html_e('Price:', $td); ?></strong> ₹2,500 per sq. ft.</li>
+                    <li><strong class="text-navy"><?php esc_html_e('Estimated Plot Price:', $td); ?></strong> ₹30,00,000</li>
                 </ul>
 
-                <p class="mt-4 <?php echo esc_attr($p); ?>"><?php echo wp_kses(__('If a project quotes its price <strong class="text-[#302F5A]">per cent</strong>, use:', $td), array('strong' => array('class' => array()))); ?></p>
+                <p class="mt-4 <?php echo esc_attr($p); ?>"><?php echo wp_kses(__('If a project quotes its price <strong class="text-navy">per cent</strong>, use:', $td), array('strong' => array('class' => array()))); ?></p>
                 <p class="mt-2 <?php echo esc_attr($p); ?>"><?php esc_html_e('Plot Price = Number of Cents × Price per Cent', $td); ?></p>
             </div>
 
@@ -284,14 +284,14 @@ $field = 'w-full h-12 rounded-md bg-white text-[#444444] text-sm outline-none fo
                 <div class="mt-4 max-w-3xl overflow-hidden rounded-lg border border-ink-line">
                     <div class="overflow-x-auto">
                         <table class="w-full min-w-[30rem] text-sm text-center">
-                            <thead class="bg-[#302F5A] text-white">
+                            <thead class="bg-navy text-white">
                                 <tr>
                                     <th scope="col" class="<?php echo esc_attr($th); ?>"><?php esc_html_e('Plot Size', $td); ?></th>
                                     <th scope="col" class="<?php echo esc_attr($th); ?>"><?php esc_html_e('Approx. Area', $td); ?></th>
                                     <th scope="col" class="<?php echo esc_attr($th); ?>"><?php esc_html_e('Suitable For', $td); ?></th>
                                 </tr>
                             </thead>
-                            <tbody class="text-[#444444]">
+                            <tbody class="text-body">
                                 <?php foreach ($plot_sizes as $size) : ?>
                                     <tr class="border-b border-ink-line last:border-b-0">
                                         <td class="<?php echo esc_attr($td_cell); ?>"><?php echo esc_html($size[0] . ($size[1] ? '+' : '') . ' Cents'); ?></td>
@@ -319,7 +319,7 @@ $field = 'w-full h-12 rounded-md bg-white text-[#444444] text-sm outline-none fo
                         <li><?php echo esc_html($item); ?></li>
                     <?php endforeach; ?>
                 </ul>
-                <a href="<?php echo esc_url(home_url('/stamp-duty-calculator/')); ?>" class="mt-4 inline-flex items-center gap-2 font-semibold text-[#302F5A] hover:text-gold transition-colors"><?php esc_html_e('Estimate your stamp duty & registration charges', $td); ?> <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
+                <a href="<?php echo esc_url(home_url('/stamp-duty-calculator/')); ?>" class="mt-4 inline-flex items-center gap-2 font-semibold text-navy hover:text-gold transition-colors"><?php esc_html_e('Estimate your stamp duty & registration charges', $td); ?> <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
             </div>
 
             <!-- Explore projects box -->
@@ -327,12 +327,12 @@ $field = 'w-full h-12 rounded-md bg-white text-[#444444] text-sm outline-none fo
                 <div class="flex items-center gap-5">
                     <span class="hidden sm:inline-flex w-14 h-14 shrink-0 rounded-full bg-white shadow items-center justify-center text-gold text-xl"><i class="fa-solid fa-house-circle-check" aria-hidden="true"></i></span>
                     <div>
-                        <p class="text-xs uppercase tracking-wide text-[#444444]"><?php esc_html_e('Explore Projects', $td); ?></p>
-                        <p class="mt-1 text-lg font-semibold text-[#302F5A]"><?php esc_html_e('Planning to Buy a Property in Coimbatore?', $td); ?></p>
-                        <p class="mt-1 text-sm text-[#444444]"><?php esc_html_e('Explore properties by location, price, plot size and approval status.', $td); ?></p>
+                        <p class="text-xs uppercase tracking-wide text-body"><?php esc_html_e('Explore Projects', $td); ?></p>
+                        <p class="mt-1 text-lg font-semibold text-navy"><?php esc_html_e('Planning to Buy a Property in Coimbatore?', $td); ?></p>
+                        <p class="mt-1 text-sm text-body"><?php esc_html_e('Explore properties by location, price, plot size and approval status.', $td); ?></p>
                     </div>
                 </div>
-                <a href="<?php echo esc_url($home . '#projects'); ?>" class="inline-flex items-center justify-center gap-2 shrink-0 bg-[#302F5A] hover:bg-ink text-white font-semibold text-sm px-8 py-4 rounded-lg transition-colors"><?php esc_html_e('Explore Projects', $td); ?> <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
+                <a href="<?php echo esc_url($home . '#projects'); ?>" class="inline-flex items-center justify-center gap-2 shrink-0 bg-navy hover:bg-ink text-white font-semibold text-sm px-8 py-4 rounded-lg transition-colors"><?php esc_html_e('Explore Projects', $td); ?> <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
             </div>
 
         </div>
@@ -341,19 +341,19 @@ $field = 'w-full h-12 rounded-md bg-white text-[#444444] text-sm outline-none fo
     <!-- ======================= FAQ ======================= -->
     <section class="bg-brand-cream py-16 sm:py-20">
         <div class="<?php echo esc_attr($container); ?>">
-            <h2 class="reveal font-prata text-[#302F5A] text-3xl sm:text-4xl leading-tight text-center"><?php esc_html_e('FAQs', $td); ?></h2>
+            <h2 class="reveal section-title text-center"><?php esc_html_e('FAQs', $td); ?></h2>
 
             <div class="reveal mt-10 max-w-3xl mx-auto">
                 <?php foreach ($faqs as $i => $faq) : ?>
                     <details name="pp-faq" class="border-b border-[#d9cdbd]" <?php echo 0 === $i ? 'open' : ''; ?>>
-                        <summary class="flex items-center justify-between gap-6 cursor-pointer list-none py-5 text-[#302F5A] font-medium [&::-webkit-details-marker]:hidden">
+                        <summary class="flex items-center justify-between gap-6 cursor-pointer list-none py-5 text-navy font-medium [&::-webkit-details-marker]:hidden">
                             <span><?php echo esc_html(($i + 1) . '. ' . $faq['q']); ?></span>
                             <span class="shrink-0 text-gold">
                                 <span class="faq-plus"><i class="fa-solid fa-plus" aria-hidden="true"></i></span>
                                 <span class="faq-minus"><i class="fa-solid fa-minus" aria-hidden="true"></i></span>
                             </span>
                         </summary>
-                        <p class="pb-5 pr-10 pl-5 text-sm leading-relaxed text-[#444444]"><?php echo esc_html($faq['a']); ?></p>
+                        <p class="pb-5 pr-10 pl-5 text-sm leading-relaxed text-body"><?php echo esc_html($faq['a']); ?></p>
                     </details>
                 <?php endforeach; ?>
             </div>

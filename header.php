@@ -20,7 +20,7 @@ $phone_show = '+91 70929 58830';
 $phone_tel  = 'tel:+917092958830';
 
 $is_blog_section     = is_home() || is_page('blog') || is_singular('post') || is_category() || is_tag() || is_date() || is_author();
-$is_projects_section = is_post_type_archive('project') || is_tax('property_type') || is_singular('project') || is_page(array('apartments', 'plots', 'villas'));
+$is_projects_section = is_post_type_archive('project') || is_tax('property_type') || is_singular('project') || is_page(array('apartments', 'plots', 'villas', 'all-projects'));
 
 /*
  * Project links, built ONCE and used by both the desktop dropdown and the mobile menu
@@ -56,11 +56,129 @@ foreach ($project_types as $slug => $label) {
 // Blog URL: uses the "Posts page" from Settings → Reading if set, otherwise /blog/.
 $blog_page_id = (int) get_option('page_for_posts');
 $blog_url     = $blog_page_id ? get_permalink($blog_page_id) : $home . 'blog/';
+
+// "All projects" link (shown first in both project menus).
+$all_projects_url    = home_url('/all-projects/');
+$is_all_projects     = is_page('all-projects');
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 
 <head>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "RealEstateAgent",
+      "@id": "https://estatepartners.in/#organization",
+      "name": "Estate Partners",
+      "url": "https://estatepartners.in/",
+      "description": "Estate Partners is a Coimbatore real estate platform that helps buyers discover, compare and choose verified apartments, villas and residential plots, with zero brokerage and end-to-end buying support.",
+      "slogan": "100% Service, 0% Brokerage",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://estatepartners.in/#logo",
+        "url": "https://estatepartners.in/wp-content/uploads/2026/11/cropped-1080_x_1080_Clr-270x270.png",
+        "contentUrl": "https://estatepartners.in/wp-content/uploads/2026/11/cropped-1080_x_1080_Clr-270x270.png",
+        "width": 270,
+        "height": 270,
+        "caption": "Estate Partners logo"
+      },
+      "image": "https://estatepartners.in/wp-content/uploads/2026/11/cropped-1080_x_1080_Clr-270x270.png",
+      "telephone": "+91-70929-58830",
+      "email": "info@estatepartners.in",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Villankurichi Rd, B.R. Puram Industrial Estate",
+        "addressLocality": "Coimbatore",
+        "addressRegion": "Tamil Nadu",
+        "postalCode": "641014",
+        "addressCountry": "IN"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Coimbatore"
+        }
+      ],
+      "knowsAbout": [
+        "Apartments in Coimbatore",
+        "Villas in Coimbatore",
+        "Residential plots in Coimbatore",
+        "DTCP approved plots",
+        "RERA registered projects",
+        "NRI property investment",
+        "Home loan and stamp duty guidance"
+      ],
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "TN RERA Agent Registration No.",
+        "value": "TN/Agent/0384/2026"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+91-70929-58830",
+          "email": "info@estatepartners.in",
+          "areaServed": "IN"
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "telephone": "+91-70929-58830",
+          "email": "info@estatepartners.in",
+          "areaServed": "IN"
+        }
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Residential properties in Coimbatore",
+        "itemListElement": [
+          {
+            "@type": "OfferCatalog",
+            "name": "Apartments",
+            "url": "https://estatepartners.in/apartments/"
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Villas",
+            "url": "https://estatepartners.in/villas/"
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Residential Plots",
+            "url": "https://estatepartners.in/plots/"
+          }
+        ]
+      },
+      "sameAs": [
+        "https://www.facebook.com/people/Estate-partners/61595836153932/",
+        "https://www.instagram.com/estatepartners_/",
+        "https://x.com/EstatePartners_",
+        "https://www.linkedin.com/in/estate-partners-9950a1448/",
+        "https://www.youtube.com/@Estate_partners",
+        "https://in.pinterest.com/estate_partners/",
+        "https://www.threads.com/@estatepartners_"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://estatepartners.in/#website",
+      "url": "https://estatepartners.in/",
+      "name": "Estate Partners",
+      "description": "Find your dream home in Coimbatore with Estate Partners. Explore verified apartments, luxury villas and residential plots. Compare projects and enquire today!",
+      "publisher": {
+        "@id": "https://estatepartners.in/#organization"
+      },
+      "inLanguage": "en-IN"
+    }
+  ]
+}
+</script>
+
+
     <meta charset="<?php bloginfo('charset'); ?>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
@@ -94,8 +212,46 @@ $blog_url     = $blog_page_id ? get_permalink($blog_page_id) : $home . 'blog/';
             --color-ink-muted: #6f6f6f;
             --color-ink-line: #e7e2d8;
             --color-brand-red: #ed1c24;
-            --color-brand-purple: #302e5a;
-            --color-brand-cream: #faf7f1;
+            --color-brand-purple: #302f5a;
+            --color-brand-cream: #fcf7f3;
+
+            /* One name per colour. Use these instead of hex values in templates. */
+            --color-navy: #302f5a;
+            --color-navy-dark: #1b1b32;
+            --color-cream: #fcf7f3;
+            --color-body: #444444;
+            --color-muted: #6b6b6b;
+        }
+
+        /* Reusable pieces shared by every template. Utilities still override them. */
+        @layer components {
+            .section-eyebrow {
+                @apply text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-gold-dark;
+            }
+
+            .section-title {
+                @apply font-prata text-navy text-3xl sm:text-4xl leading-tight text-balance;
+            }
+
+            .section-intro {
+                @apply text-body text-sm sm:text-base leading-relaxed;
+            }
+
+            .btn {
+                @apply inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm sm:text-base font-semibold leading-tight text-center transition-colors cursor-pointer;
+            }
+
+            .btn-primary {
+                @apply bg-gold-dark text-white hover:bg-gold;
+            }
+
+            .btn-navy {
+                @apply bg-navy text-white hover:bg-navy-dark;
+            }
+
+            .btn-outline {
+                @apply border border-navy text-navy hover:bg-navy hover:text-white;
+            }
         }
     </style>
     <?php wp_head(); ?>
@@ -269,7 +425,8 @@ $blog_url     = $blog_page_id ? get_permalink($blog_page_id) : $home . 'blog/';
     <?php wp_body_open(); ?>
 
     <!-- Floating buttons -->
-    <div class="fixed top-1/5 right-0 flex flex-col gap-4 z-50 text-lg">
+    <!-- Phones: sits above the WhatsApp button instead of over the page text. -->
+    <div class="fixed right-0 bottom-24 md:bottom-auto md:top-1/5 flex flex-col gap-2 md:gap-4 z-40 text-lg">
         <!-- Share Button -->
         <button onclick="sharePage()" class="p-3 rounded-l-lg bg-white shadow-lg hover:bg-gold hover:text-white transition-all cursor-pointer" aria-label="Share this page">
             <img src="https://estatepartners.in/wp-content/uploads/2026/11/share.svg" alt="" class="w-4 h-4">
@@ -341,7 +498,7 @@ $blog_url     = $blog_page_id ? get_permalink($blog_page_id) : $home . 'blog/';
         function showToast(message) {
             // Create toast element
             const toast = document.createElement('div');
-            toast.className = 'fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-[#302F5A] text-white px-6 py-3 rounded-lg shadow-xl z-[999] flex items-center gap-2';
+            toast.className = 'fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-navy text-white px-6 py-3 rounded-lg shadow-xl z-[999] flex items-center gap-2';
             toast.innerHTML = '<i class="fa-solid fa-check-circle"></i> ' + message;
 
             document.body.appendChild(toast);
@@ -363,7 +520,7 @@ $blog_url     = $blog_page_id ? get_permalink($blog_page_id) : $home . 'blog/';
     <div id="mobile-menu" class="lg:hidden" role="dialog" aria-label="Menu">
         <div class="flex flex-col h-full">
             <div class="flex items-center justify-between p-4 border-b border-ink-line">
-                <span class="text-lg font-semibold text-[#302F5A]">Menu</span>
+                <span class="text-lg font-semibold text-navy">Menu</span>
                 <button id="mobile-close-btn" type="button"
                     class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-gray-100"
                     aria-label="Close menu">
@@ -392,7 +549,7 @@ $blog_url     = $blog_page_id ? get_permalink($blog_page_id) : $home . 'blog/';
 
                         <div id="mobile-projects-submenu" class="mobile-submenu pl-4">
                             <div>
-                                <a href="https://estatepartners.in/all-projects/" class="block py-3 text-sm hover:text-gold transition-colors <?php echo $item['active'] ? 'text-gold font-semibold' : 'text-ink-soft'; ?>">All projects</a>
+                                <a href="<?php echo esc_url($all_projects_url); ?>" class="block py-3 text-sm hover:text-gold transition-colors <?php echo $is_all_projects ? 'text-gold font-semibold' : 'text-ink-soft'; ?>">All projects</a>
                                 <?php foreach ($project_links as $item) : ?>
                                     <a href="<?php echo esc_url($item['url']); ?>"
                                         class="block py-3 text-sm hover:text-gold transition-colors <?php echo $item['active'] ? 'text-gold font-semibold' : 'text-ink-soft'; ?>">
@@ -426,7 +583,7 @@ $blog_url     = $blog_page_id ? get_permalink($blog_page_id) : $home . 'blog/';
 
                 <div class="mt-8 space-y-3">
                     <a href="<?php echo esc_attr($phone_tel); ?>"
-                        class="flex items-center justify-center gap-2 w-full py-3 px-4 border border-[#B3814E] text-[#302F5A] rounded-lg font-medium">
+                        class="flex items-center justify-center gap-2 w-full py-3 px-4 border border-[#B3814E] text-navy rounded-lg font-medium">
                         <i class="fa-solid fa-phone" aria-hidden="true"></i>
                         <?php echo esc_html($phone_show); ?>
                     </a>
@@ -443,7 +600,7 @@ $blog_url     = $blog_page_id ? get_permalink($blog_page_id) : $home . 'blog/';
 
     <!-- ======================= HEADER ======================= -->
     <header id="site-header" class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-ink-line">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="sm:max-w-[90%] 2xl:container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20 gap-4">
 
                 <!-- Logo -->
@@ -455,7 +612,7 @@ $blog_url     = $blog_page_id ? get_permalink($blog_page_id) : $home . 'blog/';
                 </a>
 
                 <!-- Desktop nav -->
-                <nav class="hidden lg:flex items-center gap-6 xl:gap-8 text-[0.9375rem] font-medium" aria-label="Primary">
+                <nav class="hidden lg:flex items-center gap-5 xl:gap-7 text-sm xl:text-[0.9375rem] font-medium whitespace-nowrap" aria-label="Primary">
                     <a href="<?php echo esc_url($home); ?>"
                         class="nav-link <?php echo is_front_page() ? 'active' : ''; ?> hover:text-gold transition-colors"
                         <?php echo is_front_page() ? 'aria-current="page"' : ''; ?>>Home</a>
@@ -470,7 +627,7 @@ $blog_url     = $blog_page_id ? get_permalink($blog_page_id) : $home . 'blog/';
                             class="nav-link inline-flex items-center gap-2 hover:text-gold transition-colors <?php echo $is_projects_section ? 'active' : ''; ?>"
                             aria-haspopup="true" aria-expanded="false" aria-controls="projects-dropdown">
                             Ongoing Projects
-                            <i class="fa-solid fa-chevron-down text-[0.625rem] transition-transform group-data-[open=true]:rotate-180" aria-hidden="true"></i>
+                            <i class="fa-solid fa-chevron-down text-xs transition-transform group-data-[open=true]:rotate-180" aria-hidden="true"></i>
                         </button>
 
                         <div id="projects-dropdown" data-dropdown-panel
@@ -478,7 +635,7 @@ $blog_url     = $blog_page_id ? get_permalink($blog_page_id) : $home . 'blog/';
                             <!-- pt-1 is a hover bridge so the menu doesn't close while the mouse crosses the gap -->
                             <div class="pt-1">
                                 <div class="bg-white rounded-lg shadow-xl border border-ink-line py-2">
-                                    <a href="https://estatepartners.in/all-projects/" class="block px-5 py-3 text-sm hover:bg-gold-pale hover:text-gold transition-colors <?php echo $item['active'] ? 'text-gold font-semibold' : 'text-ink'; ?>">All projects</a>
+                                    <a href="<?php echo esc_url($all_projects_url); ?>" class="block px-5 py-3 text-sm hover:bg-gold-pale hover:text-gold transition-colors <?php echo $is_all_projects ? 'text-gold font-semibold' : 'text-ink'; ?>">All projects</a>
                                     <?php foreach ($project_links as $item) : ?>
                                         <a href="<?php echo esc_url($item['url']); ?>"
                                             class="block px-5 py-3 text-sm hover:bg-gold-pale hover:text-gold transition-colors <?php echo $item['active'] ? 'text-gold font-semibold' : 'text-ink'; ?>"
@@ -511,18 +668,18 @@ $blog_url     = $blog_page_id ? get_permalink($blog_page_id) : $home . 'blog/';
                 <!-- Actions -->
                 <div class="flex items-center gap-3 sm:gap-4">
                     <!-- Phone number: only from xl, where there is room next to the nav -->
-                    <a href="<?php echo esc_attr($phone_tel); ?>" class="hidden xl:inline-flex items-center text-[#302F5A] font-semibold whitespace-nowrap">
+                    <a href="<?php echo esc_attr($phone_tel); ?>" class="hidden xl:inline-flex items-center text-navy font-semibold whitespace-nowrap">
                         <i class="fa-solid fa-phone mr-2" aria-hidden="true"></i><?php echo esc_html($phone_show); ?>
                     </a>
 
                     <!-- Phone icon: phones only (the number is inside the menu too) -->
                     <a href="<?php echo esc_attr($phone_tel); ?>" aria-label="Call us"
-                        class="md:hidden w-11 h-11 flex items-center justify-center rounded-lg border border-ink-line text-[#302F5A]">
+                        class="md:hidden w-11 h-11 flex items-center justify-center rounded-lg border border-ink-line text-navy">
                         <i class="fa-solid fa-phone" aria-hidden="true"></i>
                     </a>
 
                     <button type="button"
-                        class="js-open-enquiry-modal hidden md:inline-flex items-center gap-2 bg-[#B3814E] text-white font-medium text-sm px-6 py-3 rounded-lg hover:bg-gold-dark transition-colors whitespace-nowrap">
+                        class="js-open-enquiry-modal btn btn-primary hidden md:inline-flex text-sm sm:text-sm whitespace-nowrap">
                         <i class="fa-regular fa-paper-plane text-sm" aria-hidden="true"></i>
                         <span>Enquire Now</span>
                     </button>
@@ -564,7 +721,7 @@ $blog_url     = $blog_page_id ? get_permalink($blog_page_id) : $home . 'blog/';
 
                     <div class="p-6 sm:p-8 md:p-10 flex flex-col justify-center bg-white">
                         <h2 id="enquiry-modal-title"
-                            class="text-2xl md:text-3xl font-bold text-[#302F5A] mb-6 tracking-tight">Enquire Now</h2>
+                            class="text-2xl md:text-3xl font-bold text-navy mb-6 tracking-tight">Enquire Now</h2>
                         <?php echo do_shortcode('[wpforms id="41"]'); ?>
                     </div>
                 </div>

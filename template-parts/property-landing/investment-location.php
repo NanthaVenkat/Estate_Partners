@@ -5,6 +5,11 @@ $text      = get_field('invest_text');
 $image     = get_field('invest_image');
 $left      = get_field('invest_left_points') ?: array();
 $right     = get_field('invest_right_points') ?: array();
+
+// Nothing to show until the ACF fields are filled in: render no empty section.
+if (!$heading && !$text && !$left && !$right) {
+    return;
+}
 ?>
     <section id="invest" class="bg-brand-cream pt-16 sm:pt-20 overflow-hidden">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -12,10 +17,10 @@ $right     = get_field('invest_right_points') ?: array();
             <!-- Heading -->
             <div class="text-center max-w-3xl mx-auto">
                 <?php if ($heading) : ?>
-                    <h2 class="font-prata text-3xl sm:text-4xl text-[#302F5A]"><?php echo esc_html($heading); ?></h2>
+                    <h2 class="section-title"><?php echo esc_html($heading); ?></h2>
                 <?php endif; ?>
                 <?php if ($text) : ?>
-                    <p class="mt-4 text-sm sm:text-base leading-relaxed text-[#676767]"><?php echo esc_html($text); ?></p>
+                    <p class="mt-4 text-sm sm:text-base leading-relaxed text-muted"><?php echo esc_html($text); ?></p>
                 <?php endif; ?>
             </div>
 
@@ -37,10 +42,10 @@ $right     = get_field('invest_right_points') ?: array();
                         <li class="lg:self-end lg:mr-<?php echo $i === 0 ? '0' : ($i === 1 ? '9' : '12'); ?>">
                             <div class="lg:text-right border-l-4 lg:border-l-0 lg:border-r-4 border-gold pl-4 lg:pl-0 lg:pr-4 max-w-xs lg:ml-auto">
                                 <?php if (!empty($point['left_title'])) : ?>
-                                    <h3 class="font-semibold text-lg text-[#302F5A]"><?php echo esc_html($point['left_title']); ?></h3>
+                                    <h3 class="font-semibold text-lg text-navy"><?php echo esc_html($point['left_title']); ?></h3>
                                 <?php endif; ?>
                                 <?php if (!empty($point['left_text'])) : ?>
-                                    <p class="mt-2 text-xs leading-5 text-[#676767]"><?php echo esc_html($point['left_text']); ?></p>
+                                    <p class="mt-2 text-xs leading-5 text-muted"><?php echo esc_html($point['left_text']); ?></p>
                                 <?php endif; ?>
                             </div>
                         </li>
@@ -53,10 +58,10 @@ $right     = get_field('invest_right_points') ?: array();
                         <li class="lg:self-start lg:ml-<?php echo $i === 0 ? '0' : ($i === 1 ? '6' : '8'); ?>">
                             <div class="border-l-4 border-gold pl-4 max-w-xs">
                                 <?php if (!empty($point['right_title'])) : ?>
-                                    <h3 class="font-semibold text-lg text-[#302F5A]"><?php echo esc_html($point['right_title']); ?></h3>
+                                    <h3 class="font-semibold text-lg text-navy"><?php echo esc_html($point['right_title']); ?></h3>
                                 <?php endif; ?>
                                 <?php if (!empty($point['right_text'])) : ?>
-                                    <p class="mt-2 text-xs leading-5 text-[#676767]"><?php echo esc_html($point['right_text']); ?></p>
+                                    <p class="mt-2 text-xs leading-5 text-muted"><?php echo esc_html($point['right_text']); ?></p>
                                 <?php endif; ?>
                             </div>
                         </li>

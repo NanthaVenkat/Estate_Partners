@@ -33,7 +33,7 @@ $socials = array(
     array('label' => 'Pinterest', 'icon' => 'fa-pinterest-p',  'url' => 'https://in.pinterest.com/estate_partners/'),
 );
 
-$field = 'w-full bg-transparent border-0 border-b border-[#cfcfcf] focus:border-gold outline-none focus:outline-none focus:ring-0 py-4 text-base text-[#444444] placeholder:text-[#8a8a8a] transition-colors';
+$field = 'w-full bg-transparent border-0 border-b border-[#cfcfcf] focus:border-gold outline-none focus:outline-none focus:ring-0 py-4 text-base text-body placeholder:text-[#8a8a8a] transition-colors';
 ?>
 
 <main id="primary" class="site-main">
@@ -56,7 +56,7 @@ $field = 'w-full bg-transparent border-0 border-b border-[#cfcfcf] focus:border-
             <div class="reveal bg-white border border-ink-line rounded-2xl shadow-xl p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-8 lg:gap-14">
 
                 <!-- Contact information panel -->
-                <div class="bg-[#302F5A] text-white rounded-xl p-7 sm:p-10 flex flex-col">
+                <div class="bg-navy text-white rounded-xl p-7 sm:p-10 flex flex-col">
                     <h2 class="font-prata text-3xl sm:text-4xl leading-tight"><?php esc_html_e('Contact Information', 'vnktheme-textdomain'); ?></h2>
                     <p class="mt-3 leading-relaxed text-white/90"><?php esc_html_e('Contact us if you have any queries. Thank you!', 'vnktheme-textdomain'); ?></p>
 
@@ -99,7 +99,7 @@ $field = 'w-full bg-transparent border-0 border-b border-[#cfcfcf] focus:border-
                 </div>
 
                 <!-- Enquiry form -->
-                <div class="px-1 sm:px-4 lg:px-0 lg:pr-10 py-4 lg:py-8 sm:text-lg text-[#444444]">
+                <div class="px-1 sm:px-4 lg:px-0 lg:pr-10 py-4 lg:py-8 sm:text-lg text-body">
 
                     <?php if ('success' === $status) : ?>
                         <div class="mb-6 rounded-lg border border-green-200 bg-green-50 text-green-800 px-5 py-4 text-base" role="status">

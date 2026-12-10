@@ -3,14 +3,19 @@
 $heading = get_field('locationbenefits_heading');
 $text   = get_field('locationbenefits_text');
 $mapUrl = get_field('locationbenefits_map_url');
+
+// Nothing to show until the ACF fields are filled in: render no empty section.
+if (!$heading && !$mapUrl) {
+    return;
+}
 ?>
     <section class="text-center">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
             <?php if ($heading) : ?>
-                <h2 class="reveal font-prata text-[#302F5A] text-3xl sm:text-4xl leading-tight text-center"><?php echo esc_html($heading); ?></h2>
+                <h2 class="reveal section-title text-center"><?php echo esc_html($heading); ?></h2>
             <?php endif; ?>
             <?php if ($text) : ?>
-                <p class="reveal mt-3 text-center text-sm text-[#444444]"><?php echo esc_html($text); ?></p>
+                <p class="reveal mt-3 text-center text-sm text-body"><?php echo esc_html($text); ?></p>
             <?php endif; ?>
         </div>
 

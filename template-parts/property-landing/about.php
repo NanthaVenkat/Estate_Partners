@@ -5,6 +5,11 @@ $small     = get_field('about_small_heading');
 $heading   = get_field('about_heading');
 $text      = get_field('about_text');
 $button    = get_field('about_button_text');
+
+// Nothing to show until the ACF fields are filled in: render no empty section.
+if (!$heading && !$text) {
+    return;
+}
 ?>
     <!-- ======================= About ======================= -->
     <section id="about" class="py-16 sm:py-20 lg:py-24 scroll-mt-24">
@@ -19,12 +24,12 @@ $button    = get_field('about_button_text');
                 </div>
             </div>
 
-            <div class="reveal order-1 lg:order-2 sm:text-lg text-[#444444]">
+            <div class="reveal order-1 lg:order-2 sm:text-lg text-body">
                 <?php if ($small) : ?>
-                    <p class="text-gold font-bold uppercase tracking-[0.18em] text-sm mb-3"><?php echo esc_html($small); ?></p>
+                    <p class="section-eyebrow mb-3"><?php echo esc_html($small); ?></p>
                 <?php endif; ?>
                 <?php if ($heading) : ?>
-                    <h2 class="font-prata text-[#302F5A] text-3xl sm:text-4xl leading-tight"><?php echo esc_html($heading); ?></h2>
+                    <h2 class="section-title"><?php echo esc_html($heading); ?></h2>
                 <?php endif; ?>
                 <?php if ($text) : ?>
                     <?php echo wp_kses_post($text); ?>

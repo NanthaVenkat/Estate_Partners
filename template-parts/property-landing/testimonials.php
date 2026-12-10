@@ -7,8 +7,8 @@
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
 
             <div class="text-center">
-                <p class="text-gold font-semibold uppercase tracking-wide text-xs">Testimonial Videos</p>
-                <h2 class="font-prata text-2xl sm:text-3xl lg:text-4xl text-[#302F5A] mt-2">Trusted By Families Across Coimbatore</h2>
+                <p class="section-eyebrow">Testimonial Videos</p>
+                <h2 class="section-title mt-2">Trusted By Families Across Coimbatore</h2>
             </div>
 
             <div class="swiper testimonials-video-swiper mt-8 sm:mt-10">

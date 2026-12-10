@@ -98,7 +98,7 @@ $articles = new WP_Query($article_args);
     <!-- <section class="py-8 sm:py-12">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
             <header class="mb-4 border-b border-ink-line pb-3">
-                <h1 class="font-prata text-xl sm:text-2xl text-[#302F5A]">
+                <h1 class="font-prata text-xl sm:text-2xl text-navy">
                     <1?php esc_html_e('Hot Topics', 'estatepartners'); ?>
                 </h1>
             </header>
@@ -107,7 +107,7 @@ $articles = new WP_Query($article_args);
                 <div class="-mx-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:px-0" aria-label="<1?php esc_attr_e('Hot topics', 'estatepartners'); ?>">
                     <div class="flex min-w-max gap-3">
                         <1?php while ($hot_topics->have_posts()) : $hot_topics->the_post(); ?>
-                            <a href="<1?php the_permalink(); ?>" class="group relative block h-28 w-36 shrink-0 overflow-hidden rounded-xl bg-[#302F5A] shadow-sm sm:h-32 sm:w-40">
+                            <a href="<1?php the_permalink(); ?>" class="group relative block h-28 w-36 shrink-0 overflow-hidden rounded-xl bg-navy shadow-sm sm:h-32 sm:w-40">
                                 <1?php if (has_post_thumbnail()) : ?>
                                     <1?php the_post_thumbnail('medium', array('class' => 'h-full w-full object-cover transition-transform duration-300 group-hover:scale-105')); ?>
                                 <1?php endif; ?>
@@ -121,7 +121,7 @@ $articles = new WP_Query($article_args);
                 </div>
                 <1?php wp_reset_postdata(); ?>
             <1?php else : ?>
-                <p class="py-8 text-sm text-[#6B6B6B]"><1?php esc_html_e('New articles will appear here soon.', 'estatepartners'); ?></p>
+                <p class="py-8 text-sm text-muted"><1?php esc_html_e('New articles will appear here soon.', 'estatepartners'); ?></p>
             <1?php endif; ?>
         </div>
     </section> -->
@@ -144,22 +144,22 @@ $articles = new WP_Query($article_args);
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
             <?php if ($articles->have_posts()) : ?>
                 <div class="mb-6 border-b border-ink-line">
-                    <h2 class="inline-block border-b-2 border-gold px-2 pb-3 font-semibold text-xl text-[#302F5A]">Hot Topics</h2>
+                    <h2 class="inline-block border-b-2 border-gold px-2 pb-3 font-semibold text-xl text-navy">Hot Topics</h2>
                 </div>
                 <nav class="swiper categoryNav mb-8 flex flex-wrap gap-3" aria-label="<?php esc_attr_e('Filter blog posts by category', 'estatepartners'); ?>">
                     <div class="swiper-wrapper">
                         <a href="<?php echo esc_url(home_url('/blog/')); ?>"
-                            class="swiper-slide inline-flex !h-32 !w-max items-end rounded-xl border bg-[#302F5A] bg-cover bg-center px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:border-gold hover:shadow-md <?php echo ! $category_id ? 'border-gold ring-2 ring-gold/40' : 'border-ink-line'; ?>"
-                            <?php if ($all_posts_background) : ?>style="background-image: linear-gradient(#00000000, #000000), url('<?php echo esc_url($category_backgrounds['all']); ?>');" <?php endif; ?>
+                            class="swiper-slide !inline-flex !h-32 !w-max items-end rounded-xl border bg-navy bg-cover bg-center px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:border-gold hover:shadow-md <?php echo ! $category_id ? 'border-gold ring-2 ring-gold/40' : 'border-ink-line'; ?>"
+                            <?php if ($all_posts_background) : ?>style="background-image: linear-gradient(#00000000 50%, #000000 100%), url('<?php echo esc_url($category_backgrounds['all']); ?>');" <?php endif; ?>
                             <?php echo ! $category_id ? 'aria-current="page"' : ''; ?>>
                             <?php esc_html_e('All Posts', 'estatepartners'); ?>
                         </a>
                         <?php foreach ($categories as $category) : ?>
                             <a href="<?php echo esc_url(get_category_link($category->term_id)); ?>"
-                                class="swiper-slide inline-flex !h-32 !w-max items-end rounded-xl border bg-[#302F5A] bg-cover bg-center px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:border-gold hover:shadow-md <?php echo $category_id === (int) $category->term_id ? 'border-gold ring-2 ring-gold/40' : 'border-ink-line'; ?>"
+                                class="swiper-slide !inline-flex !h-32 !w-max items-end rounded-xl border bg-navy bg-cover bg-center px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:border-gold hover:shadow-md <?php echo $category_id === (int) $category->term_id ? 'border-gold ring-2 ring-gold/40' : 'border-ink-line'; ?>"
 
                                 <?php if (!empty($category_backgrounds[$category->slug])) : ?>
-                                style="background-image: linear-gradient(#00000000, #000000), url('<?php echo esc_url($category_backgrounds[$category->slug]); ?>');"
+                                style="background-image: linear-gradient(#00000000 50%, #000000 100%), url('<?php echo esc_url($category_backgrounds[$category->slug]); ?>');"
                                 <?php endif; ?>
 
                                 <?php echo $category_id === (int) $category->term_id ? 'aria-current="page"' : ''; ?>>
@@ -175,7 +175,7 @@ $articles = new WP_Query($article_args);
 
             <?php if ($articles->have_posts()) : ?>
                 <div class="mb-6 border-b border-ink-line">
-                    <h2 class="inline-block border-b-2 border-gold px-2 pb-3 font-semibold text-xl text-[#302F5A]">
+                    <h2 class="inline-block border-b-2 border-gold px-2 pb-3 font-semibold text-xl text-navy">
                         <?php
                         if (is_category()) {
                             single_cat_title();
@@ -186,15 +186,15 @@ $articles = new WP_Query($article_args);
                     </h2>
                 </div>
 
-                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
                     <?php while ($articles->have_posts()) : $articles->the_post(); ?>
                         <?php
                         $categories    = get_the_category();
                         $category      = $categories ? $categories[0] : null;
                         $category_name = $category ? $category->name : __('City Guide', 'estatepartners');
                         ?>
-                        <article <?php post_class('overflow-hidden rounded-xl border border-[#B3814E40] bg-[#FCF7F3] shadow-sm transition-shadow hover:shadow-md'); ?>>
-                            <a href="<?php the_permalink(); ?>" class="group block overflow-hidden bg-[#302F5A]">
+                        <article <?php post_class('overflow-hidden rounded-xl border border-[#B3814E40] bg-cream shadow-sm transition-shadow hover:shadow-md'); ?>>
+                            <a href="<?php the_permalink(); ?>" class="group block overflow-hidden bg-navy">
                                 <?php if (has_post_thumbnail()) : ?>
                                     <?php the_post_thumbnail('large', array('class' => 'w-full object-cover transition-transform duration-300 group-hover:scale-105')); ?>
                                 <?php else : ?>
@@ -204,21 +204,21 @@ $articles = new WP_Query($article_args);
                                 <?php endif; ?>
                             </a>
                             <div class="p-4">
-                                <div class="mb-3 flex items-center gap-2 text-[0.625rem] font-medium uppercase tracking-wide text-[#6B6B6B]">
+                                <div class="mb-3 flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-muted">
                                     <i class="fa-regular fa-user text-gold" aria-hidden="true"></i>
                                     <span><?php the_author(); ?></span>
                                     <span aria-hidden="true">·</span>
                                     <time datetime="<?php echo esc_attr(get_the_date(DATE_W3C)); ?>"><?php echo esc_html(get_the_date()); ?></time>
                                 </div>
-                                <p class="mb-2 text-[0.625rem] font-semibold uppercase tracking-wide text-gold"><?php echo esc_html($category_name); ?></p>
+                                <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-gold-dark"><?php echo esc_html($category_name); ?></p>
                                 <h3 class="font-prata text-sm leading-snug text-[#B3814E]">
-                                    <a href="<?php the_permalink(); ?>" class="hover:text-[#302F5A]">
+                                    <a href="<?php the_permalink(); ?>" class="hover:text-navy">
                                         <?php the_title(); ?>
                                     </a>
                                 </h3>
-                                <div class="mt-4 flex items-center justify-between gap-3 border-t border-[#B3814E30] pt-3 text-[0.625rem] font-semibold uppercase tracking-wide text-gold">
+                                <div class="mt-4 flex items-center justify-between gap-3 border-t border-[#B3814E30] pt-3 text-xs font-semibold uppercase tracking-wide text-gold">
                                     <time datetime="<?php echo esc_attr(get_the_date(DATE_W3C)); ?>"><?php echo esc_html(get_the_date('M j, Y')); ?></time>
-                                    <a href="<?php the_permalink(); ?>" class="hover:text-[#302F5A]"><?php esc_html_e('Read more', 'estatepartners'); ?></a>
+                                    <a href="<?php the_permalink(); ?>" class="hover:text-navy"><?php esc_html_e('Read more', 'estatepartners'); ?></a>
                                 </div>
                             </div>
                         </article>
@@ -237,13 +237,13 @@ $articles = new WP_Query($article_args);
                 );
                 if ($pagination) :
                 ?>
-                    <nav class="mt-10 flex justify-center text-sm text-[#302F5A]" aria-label="<?php esc_attr_e('Blog pagination', 'estatepartners'); ?>">
+                    <nav class="mt-10 flex justify-center text-sm text-navy" aria-label="<?php esc_attr_e('Blog pagination', 'estatepartners'); ?>">
                         <?php echo wp_kses_post($pagination); ?>
                     </nav>
                 <?php endif; ?>
                 <?php wp_reset_postdata(); ?>
             <?php else : ?>
-                <p class="rounded-xl border border-ink-line bg-[#FCF7F3] px-5 py-8 text-center text-sm text-[#6B6B6B]">
+                <p class="rounded-xl border border-ink-line bg-cream px-5 py-8 text-center text-sm text-muted">
                     <?php esc_html_e('No articles have been published here yet.', 'estatepartners'); ?>
                 </p>
             <?php endif; ?>

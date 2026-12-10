@@ -46,7 +46,7 @@ if ($dev_terms && !is_wp_error($dev_terms)) {
         <?php endif; ?>
 
         <?php if ($verified) : ?>
-            <span class="absolute top-4 left-4 bg-green-600 text-white font-medium p-1.5 rounded-full text-[0.7rem]">
+            <span class="absolute top-4 left-4 bg-green-600 text-white font-medium p-1.5 rounded-full text-xs">
                 <i class="fa-solid fa-check text-green-600 bg-white rounded-full p-1"></i> Verified
             </span>
         <?php endif; ?>
@@ -56,18 +56,18 @@ if ($dev_terms && !is_wp_error($dev_terms)) {
         <div class="flex items-start justify-between gap-4">
             <div>
                 <?php if ($dev_name) : ?>
-                    <span class="inline-block text-[0.7rem] font-semibold uppercase tracking-wider text-[#302F5A]/70 mb-1">
+                    <span class="inline-block text-xs font-semibold uppercase tracking-wider text-navy/70 mb-1">
                         By <?php echo esc_html($dev_name); ?>
                     </span>
                 <?php endif; ?>
-                <h3 class="text-2xl font-semibold text-gold"><?php echo esc_html($name); ?></h3>
-                <p class="text-[#302F5A] mt-1">
+                <h3 class="text-2xl font-semibold text-gold-dark"><?php echo esc_html($name); ?></h3>
+                <p class="text-navy mt-1">
                     <i class="fa-solid fa-location-dot mr-1.5"></i><?php echo esc_html($location); ?>
                 </p>
             </div>
         </div>
 
-        <ul class="mt-4 grid grid-cols-2 gap-4 text-xs font-medium text-[#302F5A]">
+        <ul class="mt-4 grid grid-cols-2 gap-4 text-xs font-medium text-navy">
             <?php if ($total_size) : ?>
                 <li class="flex items-center gap-2">
                     <img src="https://estatepartners.in/wp-content/uploads/2026/10/areas-1.svg" alt="">
@@ -110,7 +110,7 @@ if ($dev_terms && !is_wp_error($dev_terms)) {
 
             <?php if ($price) : ?>
                 <li class="col-span-2">
-                    <p class="w-full inline-block text-base px-4 py-2 rounded-lg gap-3 font-medium text-center text-white bg-[#302F5A]">
+                    <p class="w-full inline-block text-base px-4 py-2 rounded-lg gap-3 font-medium text-center text-white bg-navy">
                         <span class="font-bold"><?php echo esc_html($price); ?></span>
                     </p>
                 </li>

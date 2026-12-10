@@ -3,17 +3,22 @@
 $heading = get_field('supportedby_heading');
 $small   = get_field('supportedby_small_heading');
 $images  = get_field('supportedby_images') ?: array();
+
+// Nothing to show until the ACF fields are filled in: render no empty section.
+if (!$images) {
+    return;
+}
 ?>
     <!-- Supported By -->
-    <section id="about" class="pb-16 sm:pb-20 lg:pb-24 scroll-mt-24">
+    <section id="supported-by" class="pb-16 sm:pb-20 lg:pb-24 scroll-mt-24">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8 ">
 
-            <div class="reveal text-center mb-6 sm:text-lg text-[#444444]">
+            <div class="reveal text-center mb-6 sm:text-lg text-body">
                 <?php if ($small) : ?>
-                    <p class="text-gold font-bold uppercase tracking-[0.18em] text-sm mb-3"><?php echo esc_html($small); ?></p>
+                    <p class="section-eyebrow mb-3"><?php echo esc_html($small); ?></p>
                 <?php endif; ?>
                 <?php if ($heading) : ?>
-                    <h2 class="font-prata text-[#302F5A] text-3xl sm:text-4xl leading-tight"><?php echo esc_html($heading); ?></h2>
+                    <h2 class="section-title"><?php echo esc_html($heading); ?></h2>
                 <?php endif; ?>
             </div>
 

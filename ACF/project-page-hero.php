@@ -58,7 +58,7 @@ $features  = get_field('feature_strip') ?: array();
         <!-- Hero form -->
         <div id="enquire" class="bg-[#F0F6FB] rounded-xl shadow-xl p-6 sm:p-8 scroll-mt-28 max-w-lg mx-auto">
             <?php if ($f_title) : ?>
-                <h2 class="font-prata text-2xl text-[#302F5A] text-center"><?php echo esc_html($f_title); ?></h2>
+                <h2 class="font-prata text-2xl text-navy text-center"><?php echo esc_html($f_title); ?></h2>
             <?php endif; ?>
             <?php if ($f_text) : ?>
                 <p class="text-sm text-center mt-1 mb-5"><?php echo esc_html($f_text); ?></p>
@@ -67,7 +67,7 @@ $features  = get_field('feature_strip') ?: array();
             <?php if ($f_code) echo do_shortcode($f_code); ?>
 
             <?php if ($f_note) : ?>
-                <p class="mt-4 text-xs text-center text-[#444444]"><?php echo esc_html($f_note); ?></p>
+                <p class="mt-4 text-xs text-center text-body"><?php echo esc_html($f_note); ?></p>
             <?php endif; ?>
 
             <?php if ($actions) : ?>
@@ -78,7 +78,7 @@ $features  = get_field('feature_strip') ?: array();
                         <a href="<?php echo esc_url($link['url']); ?>" target="<?php echo esc_attr($link['target'] ?: '_self'); ?>"
                             class="rounded-md py-2 px-2 bg-white shadow-2xl flex items-center gap-3">
                             <?php if (!empty($a['action_icon'])) : ?>
-                                <i class="<?php echo esc_attr($a['action_icon']); ?> bg-[#302F5A] rounded-full p-2 text-white"></i>
+                                <i class="<?php echo esc_attr($a['action_icon']); ?> bg-navy rounded-full p-2 text-white"></i>
                             <?php endif; ?>
                             <?php echo esc_html($link['title']); ?>
                         </a>

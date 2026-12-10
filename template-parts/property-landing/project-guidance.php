@@ -7,18 +7,23 @@ $image      = get_field('guidance_image');
 
 // Page-specific spacing (plots uses gap-6, others gap-5) to preserve existing design.
 $gap_class = is_page_template('page-plots.php') ? 'gap-6' : 'gap-5';
+
+// Nothing to show until the ACF fields are filled in: render no empty section.
+if (!$heading && !$cards) {
+    return;
+}
 ?>
     <!-- ======================= Need Guidence ======================= -->
-    <section id="about" class="py-16 sm:py-20 lg:py-24 scroll-mt-24">
+    <section id="guidance" class="py-16 sm:py-20 lg:py-24 scroll-mt-24">
 
         <div class="container mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div class="flex <?php echo esc_attr($gap_class); ?> flex-col">
                 <div class="container mx-auto mb-6">
                     <?php if ($small) : ?>
-                        <p class="text-gold font-bold uppercase tracking-[0.18em] text-sm mb-3"><?php echo esc_html($small); ?></p>
+                        <p class="section-eyebrow mb-3"><?php echo esc_html($small); ?></p>
                     <?php endif; ?>
                     <?php if ($heading) : ?>
-                        <h2 class="font-prata text-3xl text-[#302F5A] sm:text-4xl leading-tight"><?php echo esc_html($heading); ?></h2>
+                        <h2 class="section-title"><?php echo esc_html($heading); ?></h2>
                     <?php endif; ?>
                 </div>
                 <?php foreach ($cards as $card) : ?>
@@ -28,7 +33,7 @@ $gap_class = is_page_template('page-plots.php') ? 'gap-6' : 'gap-5';
                         <?php endif; ?>
                         <div class="space-y-2">
                             <?php if (!empty($card['card_title'])) : ?>
-                                <h3 class="font-semibold text-gold text-lg"><?php echo esc_html($card['card_title']); ?></h3>
+                                <h3 class="font-semibold text-gold-dark text-lg"><?php echo esc_html($card['card_title']); ?></h3>
                             <?php endif; ?>
                             <?php if (!empty($card['card_text'])) : ?>
                                 <p class="text-[#4D5461]"><?php echo esc_html($card['card_text']); ?></p>

@@ -688,6 +688,13 @@ function ep_render_projects($paged = 1, $type = '')
 
     $properties = new WP_Query($args);
 
+    // A page past the end (stale link, filter change) falls back to the last real page.
+    if (!$properties->have_posts() && $args['paged'] > 1 && $properties->max_num_pages > 0) {
+        $args['paged'] = (int) $properties->max_num_pages;
+        $properties    = new WP_Query($args);
+    }
+    $paged = $args['paged'];
+
     echo '<div class="project-pannel-wrr grid sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6">';
     if ($properties->have_posts()) {
         while ($properties->have_posts()) {
@@ -696,15 +703,17 @@ function ep_render_projects($paged = 1, $type = '')
         }
         wp_reset_postdata();
     } else {
-        echo '<p class="col-span-full text-center text-[#444444]">No projects found.</p>';
+        echo '<p class="col-span-full text-center text-body">No projects found.</p>';
     }
     echo '</div>';
 
     if ($properties->max_num_pages > 1) {
-        echo '<nav class="pagination mt-12 flex justify-center" aria-label="Projects pagination">';
+        echo '<nav class="pagination mt-12 flex justify-center" aria-label="Projects pagination" data-current="' . (int) $paged . '">';
         echo paginate_links(array(
-            'base'      => '%_%', // no get_pagenum_link(), so it works inside admin-ajax too
-            'format'    => '?page=%#%',
+            // Every link, page 1 included, carries ?page=N so the JS can always read it
+            // (with base '%_%' page 1 rendered href=""). No get_pagenum_link(), so it works inside admin-ajax too.
+            'base'      => '?page=%#%',
+            'format'    => '',
             'current'   => max(1, (int) $paged),
             'total'     => $properties->max_num_pages,
             'prev_text' => '<i class="fa-solid fa-chevron-left"></i> Previous',
@@ -718,7 +727,8 @@ function ep_render_projects($paged = 1, $type = '')
 // AJAX endpoint (logged-in and guests)
 function ep_ajax_load_projects()
 {
-    check_ajax_referer('ep_projects_nonce', 'nonce');
+    // Read-only public listing: no nonce check. Cached pages and log-in/out changes
+    // made the nonce go stale, which returned -1 (403) and broke the pagination.
 
     $paged = isset($_POST['paged']) ? absint($_POST['paged']) : 1;
     $type  = isset($_POST['type']) ? sanitize_text_field(wp_unslash($_POST['type'])) : '';

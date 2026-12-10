@@ -19,7 +19,7 @@ get_header();
 $td   = 'vnktheme-textdomain';
 $container = 'container mx-auto px-4 sm:px-6 lg:px-8';
 $section   = 'py-16 sm:py-20 lg:py-24';
-$h2        = 'font-prata text-[#302F5A] text-3xl sm:text-4xl leading-tight';
+$h2        = 'font-prata text-navy text-3xl sm:text-4xl leading-tight';
 $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Nadu 641014';
 
 ?>
@@ -94,8 +94,8 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
 
             <div class="text-center">
-                <p class="text-gold font-semibold uppercase tracking-wide text-xs">Testimonial Videos</p>
-                <h2 class="font-prata text-2xl sm:text-3xl lg:text-4xl text-[#302F5A] mt-2">Trusted By Families Across Coimbatore</h2>
+                <p class="section-eyebrow">Testimonial Videos</p>
+                <h2 class="section-title mt-2">Trusted By Families Across Coimbatore</h2>
             </div>
 
             <div class="swiper testimonials-video-swiper mt-8 sm:mt-10">
@@ -123,29 +123,29 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
     <?php get_template_part('template-parts/property-landing/master-plan'); ?>
 
     <!-- ======================= Floor Plan ======================= -->
-    <section id="about" class="py-16 sm:py-20  bg-[#FCF7F3] lg:py-24 scroll-mt-24">
+    <section id="about" class="py-16 sm:py-20  bg-cream lg:py-24 scroll-mt-24">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-            <h2 class="font-prata text-2xl sm:text-3xl text-[#302F5A] text-center uppercase">Floor Layout Plans</h2>
+            <h2 class="font-prata text-2xl sm:text-3xl text-navy text-center uppercase">Floor Layout Plans</h2>
 
             <!-- LEVEL 1: villa pills -->
             <div role="tablist" data-tabs aria-label="Villa" class="mt-8 flex overflow-auto gap-3 sm:gap-5 overflow-x-auto py-2 [scrollbar-width:none]">
-                <button type="button" role="tab" id="tab-villa-1" aria-controls="villa-1" aria-selected="true" class="shrink-0 rounded-full border border-gray-200 bg-white shadow-sm px-8 sm:px-10 py-2.5 text-sm font-medium text-[#302F5A] transition-colors aria-selected:bg-[#302F5A] aria-selected:text-white aria-selected:border-[#302F5A]">Villa 1</button>
-                <button type="button" role="tab" id="tab-villa-2" aria-controls="villa-2" aria-selected="false" class="shrink-0 rounded-full border border-gray-200 bg-white shadow-sm px-8 sm:px-10 py-2.5 text-sm font-medium text-[#302F5A] transition-colors aria-selected:bg-[#302F5A] aria-selected:text-white aria-selected:border-[#302F5A]">Villa 2</button>
-                <button type="button" role="tab" id="tab-villa-3" aria-controls="villa-3" aria-selected="false" class="shrink-0 rounded-full border border-gray-200 bg-white shadow-sm px-8 sm:px-10 py-2.5 text-sm font-medium text-[#302F5A] transition-colors aria-selected:bg-[#302F5A] aria-selected:text-white aria-selected:border-[#302F5A]">Villa 3</button>
-                <button type="button" role="tab" id="tab-villa-4" aria-controls="villa-4" aria-selected="false" class="shrink-0 rounded-full border border-gray-200 bg-white shadow-sm px-8 sm:px-10 py-2.5 text-sm font-medium text-[#302F5A] transition-colors aria-selected:bg-[#302F5A] aria-selected:text-white aria-selected:border-[#302F5A]">Villa 4</button>
-                <button type="button" role="tab" id="tab-villa-5" aria-controls="villa-5" aria-selected="false" class="shrink-0 rounded-full border border-gray-200 bg-white shadow-sm px-8 sm:px-10 py-2.5 text-sm font-medium text-[#302F5A] transition-colors aria-selected:bg-[#302F5A] aria-selected:text-white aria-selected:border-[#302F5A]">Villa 5</button>
-                <button type="button" role="tab" id="tab-villa-6" aria-controls="villa-6" aria-selected="false" class="shrink-0 rounded-full border border-gray-200 bg-white shadow-sm px-8 sm:px-10 py-2.5 text-sm font-medium text-[#302F5A] transition-colors aria-selected:bg-[#302F5A] aria-selected:text-white aria-selected:border-[#302F5A]">Villa 6</button>
-                <button type="button" role="tab" id="tab-villa-7" aria-controls="villa-7" aria-selected="false" class="shrink-0 rounded-full border border-gray-200 bg-white shadow-sm px-8 sm:px-10 py-2.5 text-sm font-medium text-[#302F5A] transition-colors aria-selected:bg-[#302F5A] aria-selected:text-white aria-selected:border-[#302F5A]">Villa 7</button>
-                <button type="button" role="tab" id="tab-villa-9" aria-controls="villa-9" aria-selected="false" class="shrink-0 rounded-full border border-gray-200 bg-white shadow-sm px-8 sm:px-10 py-2.5 text-sm font-medium text-[#302F5A] transition-colors aria-selected:bg-[#302F5A] aria-selected:text-white aria-selected:border-[#302F5A]">Villa 9-19</button>
+                <button type="button" role="tab" id="tab-villa-1" aria-controls="villa-1" aria-selected="true" class="shrink-0 rounded-full border border-gray-200 bg-white shadow-sm px-8 sm:px-10 py-2.5 text-sm font-medium text-navy transition-colors aria-selected:bg-navy aria-selected:text-white aria-selected:border-navy">Villa 1</button>
+                <button type="button" role="tab" id="tab-villa-2" aria-controls="villa-2" aria-selected="false" class="shrink-0 rounded-full border border-gray-200 bg-white shadow-sm px-8 sm:px-10 py-2.5 text-sm font-medium text-navy transition-colors aria-selected:bg-navy aria-selected:text-white aria-selected:border-navy">Villa 2</button>
+                <button type="button" role="tab" id="tab-villa-3" aria-controls="villa-3" aria-selected="false" class="shrink-0 rounded-full border border-gray-200 bg-white shadow-sm px-8 sm:px-10 py-2.5 text-sm font-medium text-navy transition-colors aria-selected:bg-navy aria-selected:text-white aria-selected:border-navy">Villa 3</button>
+                <button type="button" role="tab" id="tab-villa-4" aria-controls="villa-4" aria-selected="false" class="shrink-0 rounded-full border border-gray-200 bg-white shadow-sm px-8 sm:px-10 py-2.5 text-sm font-medium text-navy transition-colors aria-selected:bg-navy aria-selected:text-white aria-selected:border-navy">Villa 4</button>
+                <button type="button" role="tab" id="tab-villa-5" aria-controls="villa-5" aria-selected="false" class="shrink-0 rounded-full border border-gray-200 bg-white shadow-sm px-8 sm:px-10 py-2.5 text-sm font-medium text-navy transition-colors aria-selected:bg-navy aria-selected:text-white aria-selected:border-navy">Villa 5</button>
+                <button type="button" role="tab" id="tab-villa-6" aria-controls="villa-6" aria-selected="false" class="shrink-0 rounded-full border border-gray-200 bg-white shadow-sm px-8 sm:px-10 py-2.5 text-sm font-medium text-navy transition-colors aria-selected:bg-navy aria-selected:text-white aria-selected:border-navy">Villa 6</button>
+                <button type="button" role="tab" id="tab-villa-7" aria-controls="villa-7" aria-selected="false" class="shrink-0 rounded-full border border-gray-200 bg-white shadow-sm px-8 sm:px-10 py-2.5 text-sm font-medium text-navy transition-colors aria-selected:bg-navy aria-selected:text-white aria-selected:border-navy">Villa 7</button>
+                <button type="button" role="tab" id="tab-villa-9" aria-controls="villa-9" aria-selected="false" class="shrink-0 rounded-full border border-gray-200 bg-white shadow-sm px-8 sm:px-10 py-2.5 text-sm font-medium text-navy transition-colors aria-selected:bg-navy aria-selected:text-white aria-selected:border-navy">Villa 9-19</button>
             </div>
 
             <div role="tabpanel" id="villa-1" aria-labelledby="tab-villa-1" hidden>
                 <!-- LEVEL 2: sizes for Villa 1 -->
                 <div role="tablist" data-tabs aria-label="Villa 1 sizes" class="mt-6 flex overflow-x-auto border-b border-gray-300 [scrollbar-width:none]">
-                    <button type="button" role="tab" id="tab-villa-1-1" aria-controls="villa-1-1" aria-selected="true" class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-[#444444] border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-[#302F5A] aria-selected:font-semibold">Villa 1</button>
+                    <button type="button" role="tab" id="tab-villa-1-1" aria-controls="villa-1-1" aria-selected="true" class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-body border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-navy aria-selected:font-semibold">Villa 1</button>
                 </div>
 
-                <div role="tabpanel" id="villa-1-1" aria-labelledby="tab-villa-1-1" class="relative mt-5 bg-[#faf6f1] p-3 sm:p-6 rounded-sm">
+                <div role="tabpanel" id="villa-1-1" aria-labelledby="tab-villa-1-1" class="relative mt-5 bg-cream p-3 sm:p-6 rounded-sm">
                     <img src="http://estatepartners.in/wp-content/uploads/2026/11/infinium-central-16-9.jpeg" alt="Villa 1 floor plan, 2537 sq.ft" class="mx-auto w-full max-w-4xl h-auto" loading="lazy" />
                 </div>
             </div>
@@ -153,10 +153,10 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
             <div role="tabpanel" id="villa-2" aria-labelledby="tab-villa-2" hidden>
                 <!-- LEVEL 2: sizes for Villa 2 -->
                 <div role="tablist" data-tabs aria-label="Villa 2 sizes" class="mt-6 flex overflow-x-auto border-b border-gray-300 [scrollbar-width:none]">
-                    <button type="button" role="tab" id="tab-villa-2-1" aria-controls="villa-2-1" aria-selected="true" class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-[#444444] border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-[#302F5A] aria-selected:font-semibold">Villa 2</button>
+                    <button type="button" role="tab" id="tab-villa-2-1" aria-controls="villa-2-1" aria-selected="true" class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-body border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-navy aria-selected:font-semibold">Villa 2</button>
                 </div>
 
-                <div role="tabpanel" id="villa-2-1" aria-labelledby="tab-villa-2-1" class="relative mt-5 bg-[#faf6f1] p-3 sm:p-6 rounded-sm">
+                <div role="tabpanel" id="villa-2-1" aria-labelledby="tab-villa-2-1" class="relative mt-5 bg-cream p-3 sm:p-6 rounded-sm">
                     <img src="http://estatepartners.in/wp-content/uploads/2026/11/infinium-central-16-8.jpeg" alt="Villa 2 floor plan, 2964 sq.ft" class="mx-auto w-full max-w-4xl h-auto" loading="lazy" />
                 </div>
             </div>
@@ -164,10 +164,10 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
             <div role="tabpanel" id="villa-3" aria-labelledby="tab-villa-3">
                 <!-- LEVEL 2: sizes for Villa 3 -->
                 <div role="tablist" data-tabs aria-label="Villa 3 sizes" class="mt-6 flex overflow-x-auto border-b border-gray-300 [scrollbar-width:none]">
-                    <button type="button" role="tab" id="tab-villa-3-1" aria-controls="villa-3-1" aria-selected="true" class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-[#444444] border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-[#302F5A] aria-selected:font-semibold">Villa 3</button>
+                    <button type="button" role="tab" id="tab-villa-3-1" aria-controls="villa-3-1" aria-selected="true" class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-body border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-navy aria-selected:font-semibold">Villa 3</button>
                 </div>
 
-                <div role="tabpanel" id="villa-3-1" aria-labelledby="tab-villa-3-1" class="relative mt-5 bg-[#faf6f1] p-3 sm:p-6 rounded-sm">
+                <div role="tabpanel" id="villa-3-1" aria-labelledby="tab-villa-3-1" class="relative mt-5 bg-cream p-3 sm:p-6 rounded-sm">
                     <img src="http://estatepartners.in/wp-content/uploads/2026/11/infinium-central-16-7.jpeg" alt="Villa 3 floor plan, 2537 sq.ft" class="mx-auto w-full max-w-4xl h-auto" loading="lazy" />
                 </div>
             </div>
@@ -175,10 +175,10 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
             <div role="tabpanel" id="villa-4" aria-labelledby="tab-villa-4" hidden>
                 <!-- LEVEL 2: sizes for Villa 4 -->
                 <div role="tablist" data-tabs aria-label="Villa 4 sizes" class="mt-6 flex overflow-x-auto border-b border-gray-300 [scrollbar-width:none]">
-                    <button type="button" role="tab" id="tab-villa-4-1" aria-controls="villa-4-1" aria-selected="true" class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-[#444444] border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-[#302F5A] aria-selected:font-semibold">Villa 4</button>
+                    <button type="button" role="tab" id="tab-villa-4-1" aria-controls="villa-4-1" aria-selected="true" class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-body border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-navy aria-selected:font-semibold">Villa 4</button>
                 </div>
 
-                <div role="tabpanel" id="villa-4-1" aria-labelledby="tab-villa-4-1" class="relative mt-5 bg-[#faf6f1] p-3 sm:p-6 rounded-sm">
+                <div role="tabpanel" id="villa-4-1" aria-labelledby="tab-villa-4-1" class="relative mt-5 bg-cream p-3 sm:p-6 rounded-sm">
                     <img src="http://estatepartners.in/wp-content/uploads/2026/11/infinium-central-16-6.jpeg" alt="Villa 4 floor plan, 3850 sq.ft" class="mx-auto w-full max-w-4xl h-auto" loading="lazy" />
                 </div>
             </div>
@@ -186,10 +186,10 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
             <div role="tabpanel" id="villa-5" aria-labelledby="tab-villa-5" hidden>
                 <!-- LEVEL 2: sizes for Villa 5 -->
                 <div role="tablist" data-tabs aria-label="Villa 5 sizes" class="mt-6 flex overflow-x-auto border-b border-gray-300 [scrollbar-width:none]">
-                    <button type="button" role="tab" id="tab-villa-5-1" aria-controls="villa-5-1" aria-selected="true" class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-[#444444] border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-[#302F5A] aria-selected:font-semibold">Villa 5</button>
+                    <button type="button" role="tab" id="tab-villa-5-1" aria-controls="villa-5-1" aria-selected="true" class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-body border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-navy aria-selected:font-semibold">Villa 5</button>
                 </div>
 
-                <div role="tabpanel" id="villa-5-1" aria-labelledby="tab-villa-5-1" class="relative mt-5 bg-[#faf6f1] p-3 sm:p-6 rounded-sm">
+                <div role="tabpanel" id="villa-5-1" aria-labelledby="tab-villa-5-1" class="relative mt-5 bg-cream p-3 sm:p-6 rounded-sm">
                     <img src="http://estatepartners.in/wp-content/uploads/2026/11/infinium-central-16-5.jpeg" alt="Villa 5 floor plan, 3961 sq.ft" class="mx-auto w-full max-w-4xl h-auto" loading="lazy" />
                 </div>
             </div>
@@ -197,10 +197,10 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
             <div role="tabpanel" id="villa-6" aria-labelledby="tab-villa-6" hidden>
                 <!-- LEVEL 2: sizes for Villa 5 -->
                 <div role="tablist" data-tabs aria-label="Villa 5 sizes" class="mt-6 flex overflow-x-auto border-b border-gray-300 [scrollbar-width:none]">
-                    <button type="button" role="tab" id="tab-villa-6-1" aria-controls="villa-6-1" aria-selected="true" class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-[#444444] border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-[#302F5A] aria-selected:font-semibold">Villa 5</button>
+                    <button type="button" role="tab" id="tab-villa-6-1" aria-controls="villa-6-1" aria-selected="true" class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-body border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-navy aria-selected:font-semibold">Villa 5</button>
                 </div>
 
-                <div role="tabpanel" id="villa-6-1" aria-labelledby="tab-villa-6-1" class="relative mt-5 bg-[#faf6f1] p-3 sm:p-6 rounded-sm">
+                <div role="tabpanel" id="villa-6-1" aria-labelledby="tab-villa-6-1" class="relative mt-5 bg-cream p-3 sm:p-6 rounded-sm">
                     <img src="hhttp://estatepartners.in/wp-content/uploads/2026/11/infinium-central-16-4.jpeg" alt="Villa 5 floor plan, 3961 sq.ft" class="mx-auto w-full max-w-4xl h-auto" loading="lazy" />
                 </div>
             </div>
@@ -208,10 +208,10 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
             <div role="tabpanel" id="villa-7" aria-labelledby="tab-villa-7" hidden>
                 <!-- LEVEL 2: sizes for Villa 5 -->
                 <div role="tablist" data-tabs aria-label="Villa 5 sizes" class="mt-6 flex overflow-x-auto border-b border-gray-300 [scrollbar-width:none]">
-                    <button type="button" role="tab" id="tab-villa-7-1" aria-controls="villa-7-1" aria-selected="true" class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-[#444444] border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-[#302F5A] aria-selected:font-semibold">Villa 5</button>
+                    <button type="button" role="tab" id="tab-villa-7-1" aria-controls="villa-7-1" aria-selected="true" class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-body border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-navy aria-selected:font-semibold">Villa 5</button>
                 </div>
 
-                <div role="tabpanel" id="villa-7-1" aria-labelledby="tab-villa-7-1" class="relative mt-5 bg-[#faf6f1] p-3 sm:p-6 rounded-sm">
+                <div role="tabpanel" id="villa-7-1" aria-labelledby="tab-villa-7-1" class="relative mt-5 bg-cream p-3 sm:p-6 rounded-sm">
                     <img src="http://estatepartners.in/wp-content/uploads/2026/11/infinium-central-16-3.jpeg" alt="Villa 5 floor plan, 3961 sq.ft" class="mx-auto w-full max-w-4xl h-auto" loading="lazy" />
                 </div>
             </div>
@@ -219,10 +219,10 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
             <div role="tabpanel" id="villa-9" aria-labelledby="tab-villa-9" hidden>
                 <!-- LEVEL 2: sizes for Villa 5 -->
                 <div role="tablist" data-tabs aria-label="Villa 5 sizes" class="mt-6 flex overflow-x-auto border-b border-gray-300 [scrollbar-width:none]">
-                    <button type="button" role="tab" id="tab-villa-9-1" aria-controls="villa-9-1" aria-selected="true" class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-[#444444] border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-[#302F5A] aria-selected:font-semibold">Villa 5</button>
+                    <button type="button" role="tab" id="tab-villa-9-1" aria-controls="villa-9-1" aria-selected="true" class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-body border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-navy aria-selected:font-semibold">Villa 5</button>
                 </div>
 
-                <div role="tabpanel" id="villa-9-1" aria-labelledby="tab-villa-9-1" class="relative mt-5 bg-[#faf6f1] p-3 sm:p-6 rounded-sm">
+                <div role="tabpanel" id="villa-9-1" aria-labelledby="tab-villa-9-1" class="relative mt-5 bg-cream p-3 sm:p-6 rounded-sm">
                     <img src="http://estatepartners.in/wp-content/uploads/2026/11/infinium-central-16-2.jpeg" alt="Villa 5 floor plan, 3961 sq.ft" class="mx-auto w-full max-w-4xl h-auto" loading="lazy" />
                 </div>
             </div>
@@ -234,8 +234,8 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
     <section class="py-16 sm:py-20">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
             <div class="text-center">
-                <p class="text-gold font-bold uppercase tracking-[0.18em] text-sm mb-3">Propertyss</p>
-                <h2 class="font-prata text-3xl sm:text-4xl text-[#302F5A] mt-2 mb-6">Villa Specifications</h2>
+                <p class="section-eyebrow mb-3">Propertyss</p>
+                <h2 class="section-title mt-2 mb-6">Villa Specifications</h2>
 
                 <!-- Main Outer Container -->
                 <div class="w-full max-w-5xl mx-auto bg-white rounded-lg shadow-sm overflow-hidden border border-[#B3814E80]">
@@ -259,14 +259,14 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
                         <div class="border border-[#B3814E80] rounded-md overflow-hidden text-sm sm:text-base">
 
                             <!-- ================= SECTION 1: STRUCTURE ================= -->
-                            <div class="bg-[#FCF7F3] py-2.5 px-4 text-center font-bold text-[#302F5A] tracking-wider text-xs sm:text-sm border-b border-[#B3814E80] uppercase">
+                            <div class="bg-cream py-2.5 px-4 text-center font-bold text-navy tracking-wider text-xs sm:text-sm border-b border-[#B3814E80] uppercase">
                                 STRUCTURE
                             </div>
 
                             <div class="divide-y divide-tableBorder border-b border-[#B3814E80]">
                                 <!-- Row 1 -->
                                 <div class="grid grid-cols-1 md:grid-cols-12 border-[#B3814E80]">
-                                    <div class="md:col-span-4 p-2.5 sm:p-3 text-right font-bold text-[#302F5A] md:border-r border-[#B3814E80] flex items-center justify-end bg-white">
+                                    <div class="md:col-span-4 p-2.5 sm:p-3 text-right font-bold text-navy md:border-r border-[#B3814E80] flex items-center justify-end bg-white">
                                         Floors
                                     </div>
                                     <div class="md:col-span-8 p-2.5 sm:p-3 text-gray-700 bg-white flex items-center">
@@ -276,7 +276,7 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
 
                                 <!-- Row 2 -->
                                 <div class="grid grid-cols-1 md:grid-cols-12 border-[#B3814E80]">
-                                    <div class="md:col-span-4 p-2.5 sm:p-3 text-right font-bold text-[#302F5A] md:border-r border-[#B3814E80] flex items-center justify-end bg-white">
+                                    <div class="md:col-span-4 p-2.5 sm:p-3 text-right font-bold text-navy md:border-r border-[#B3814E80] flex items-center justify-end bg-white">
                                         Structure system
                                     </div>
                                     <div class="md:col-span-8 p-2.5 sm:p-3 text-gray-700 bg-white flex items-center">
@@ -286,7 +286,7 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
 
                                 <!-- Row 3 -->
                                 <div class="grid grid-cols-1 md:grid-cols-12 border-[#B3814E80]">
-                                    <div class="md:col-span-4 p-2.5 sm:p-3 text-right font-bold text-[#302F5A] md:border-r border-[#B3814E80] flex items-center justify-end bg-white">
+                                    <div class="md:col-span-4 p-2.5 sm:p-3 text-right font-bold text-navy md:border-r border-[#B3814E80] flex items-center justify-end bg-white">
                                         Masonry
                                     </div>
                                     <div class="md:col-span-8 p-2.5 sm:p-3 text-gray-700 bg-white flex items-center">
@@ -296,7 +296,7 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
 
                                 <!-- Row 4 -->
                                 <div class="grid grid-cols-1 md:grid-cols-12 border-[#B3814E80]">
-                                    <div class="md:col-span-4 p-2.5 sm:p-3 text-right font-bold text-[#302F5A] md:border-r border-[#B3814E80] flex items-center justify-end bg-white">
+                                    <div class="md:col-span-4 p-2.5 sm:p-3 text-right font-bold text-navy md:border-r border-[#B3814E80] flex items-center justify-end bg-white">
                                         Floor to Floor Height
                                     </div>
                                     <div class="md:col-span-8 p-2.5 sm:p-3 text-gray-700 bg-white flex items-center">
@@ -306,7 +306,7 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
 
                                 <!-- Row 5 -->
                                 <div class="grid grid-cols-1 md:grid-cols-12 border-[#B3814E80]">
-                                    <div class="md:col-span-4 p-2.5 sm:p-3 text-right font-bold text-[#302F5A] md:border-r border-[#B3814E80] flex items-center justify-end bg-white">
+                                    <div class="md:col-span-4 p-2.5 sm:p-3 text-right font-bold text-navy md:border-r border-[#B3814E80] flex items-center justify-end bg-white">
                                         ATT
                                     </div>
                                     <div class="md:col-span-8 p-2.5 sm:p-3 text-gray-700 bg-white flex items-center">
@@ -316,14 +316,14 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
                             </div>
 
                             <!-- ================= SECTION 2: FLOOR FINISHES ================= -->
-                            <div class="bg-[#FCF7F3] py-2.5 px-4 text-center font-bold text-[#302F5A] tracking-wider text-xs sm:text-sm border-b border-[#B3814E80] uppercase">
+                            <div class="bg-cream py-2.5 px-4 text-center font-bold text-navy tracking-wider text-xs sm:text-sm border-b border-[#B3814E80] uppercase">
                                 FLOOR FINISHES
                             </div>
 
                             <div class="divide-y divide-tableBorder border-b border-[#B3814E80]">
                                 <!-- Row 1 -->
                                 <div class="grid grid-cols-1 md:grid-cols-12 border-[#B3814E80]">
-                                    <div class="md:col-span-4 p-2.5 sm:p-3 text-right font-bold text-[#302F5A] md:border-r border-[#B3814E80] flex items-center justify-end bg-white">
+                                    <div class="md:col-span-4 p-2.5 sm:p-3 text-right font-bold text-navy md:border-r border-[#B3814E80] flex items-center justify-end bg-white">
                                         Living / Dining
                                     </div>
                                     <div class="md:col-span-8 p-2.5 sm:p-3 text-gray-700 bg-white flex items-center">
@@ -333,7 +333,7 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
 
                                 <!-- Row 2 -->
                                 <div class="grid grid-cols-1 md:grid-cols-12 border-[#B3814E80]">
-                                    <div class="md:col-span-4 p-2.5 sm:p-3 text-right font-bold text-[#302F5A] md:border-r border-[#B3814E80] flex items-center justify-end bg-white">
+                                    <div class="md:col-span-4 p-2.5 sm:p-3 text-right font-bold text-navy md:border-r border-[#B3814E80] flex items-center justify-end bg-white">
                                         Bedrooms & Kitchen
                                     </div>
                                     <div class="md:col-span-8 p-2.5 sm:p-3 text-gray-700 bg-white flex items-center">
@@ -343,7 +343,7 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
 
                                 <!-- Row 3 -->
                                 <div class="grid grid-cols-1 md:grid-cols-12 border-[#B3814E80]">
-                                    <div class="md:col-span-4 p-2.5 sm:p-3 text-right font-bold text-[#302F5A] md:border-r border-[#B3814E80] flex items-center justify-end bg-white">
+                                    <div class="md:col-span-4 p-2.5 sm:p-3 text-right font-bold text-navy md:border-r border-[#B3814E80] flex items-center justify-end bg-white">
                                         Outdoor Deck Area
                                     </div>
                                     <div class="md:col-span-8 p-2.5 sm:p-3 text-gray-700 bg-white flex items-center">
@@ -353,7 +353,7 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
 
                                 <!-- Row 4 -->
                                 <div class="grid grid-cols-1 md:grid-cols-12 border-[#B3814E80]">
-                                    <div class="md:col-span-4 p-2.5 sm:p-3 text-right font-bold text-[#302F5A] md:border-r border-[#B3814E80] flex items-center justify-end bg-white">
+                                    <div class="md:col-span-4 p-2.5 sm:p-3 text-right font-bold text-navy md:border-r border-[#B3814E80] flex items-center justify-end bg-white">
                                         Balconies, Toilets & Utility
                                     </div>
                                     <div class="md:col-span-8 p-2.5 sm:p-3 text-gray-700 bg-white flex items-center">
@@ -363,7 +363,7 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
 
                                 <!-- Row 5 -->
                                 <div class="grid grid-cols-1 md:grid-cols-12 border-[#B3814E80]">
-                                    <div class="md:col-span-4 p-2.5 sm:p-3 text-right font-bold text-[#302F5A] md:border-r border-[#B3814E80] flex items-center justify-end bg-white">
+                                    <div class="md:col-span-4 p-2.5 sm:p-3 text-right font-bold text-navy md:border-r border-[#B3814E80] flex items-center justify-end bg-white">
                                         Car Park
                                     </div>
                                     <div class="md:col-span-8 p-2.5 sm:p-3 text-gray-700 bg-white flex items-center">
@@ -373,7 +373,7 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
 
                                 <!-- Row 6 -->
                                 <div class="grid grid-cols-1 md:grid-cols-12 border-[#B3814E80]">
-                                    <div class="md:col-span-4 p-2.5 sm:p-3 text-right font-bold text-[#302F5A] md:border-r border-[#B3814E80] flex items-center justify-end bg-white">
+                                    <div class="md:col-span-4 p-2.5 sm:p-3 text-right font-bold text-navy md:border-r border-[#B3814E80] flex items-center justify-end bg-white">
                                         Open Terrace
                                     </div>
                                     <div class="md:col-span-8 p-2.5 sm:p-3 text-gray-700 bg-white flex items-center">
@@ -383,14 +383,14 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
                             </div>
 
                             <!-- ================= SECTION 3: WALL & CEILING FINISHES ================= -->
-                            <div class="bg-[#FCF7F3] py-2.5 px-4 text-center font-bold text-[#302F5A] tracking-wider text-xs sm:text-sm border-b border-[#B3814E80] uppercase">
+                            <div class="bg-cream py-2.5 px-4 text-center font-bold text-navy tracking-wider text-xs sm:text-sm border-b border-[#B3814E80] uppercase">
                                 WALL & CEILING FINISHES
                             </div>
 
                             <div class="divide-y divide-tableBorder">
                                 <!-- Row 1 -->
                                 <div class="grid grid-cols-1 md:grid-cols-12 border-[#B3814E80]">
-                                    <div class="md:col-span-4 p-2.5 sm:p-3 text-right font-bold text-[#302F5A] md:border-r border-[#B3814E80] flex items-center justify-end bg-white">
+                                    <div class="md:col-span-4 p-2.5 sm:p-3 text-right font-bold text-navy md:border-r border-[#B3814E80] flex items-center justify-end bg-white">
                                         Internal Walls & Ceilings
                                     </div>
                                     <div class="md:col-span-8 p-2.5 sm:p-3 text-gray-700 bg-white flex items-center">
@@ -400,7 +400,7 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
 
                                 <!-- Row 2 -->
                                 <div class="grid grid-cols-1 md:grid-cols-12 border-[#B3814E80]">
-                                    <div class="md:col-span-4 p-2.5 sm:p-3 text-right font-bold text-[#302F5A] md:border-r border-[#B3814E80] flex items-center justify-end bg-white">
+                                    <div class="md:col-span-4 p-2.5 sm:p-3 text-right font-bold text-navy md:border-r border-[#B3814E80] flex items-center justify-end bg-white">
                                         Exterior & Elevation
                                     </div>
                                     <div class="md:col-span-8 p-2.5 sm:p-3 text-gray-700 bg-white flex items-center">
@@ -410,7 +410,7 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
 
                                 <!-- Row 3 -->
                                 <div class="grid grid-cols-1 md:grid-cols-12 border-[#B3814E80]">
-                                    <div class="md:col-span-4 p-2.5 sm:p-3 text-right font-bold text-[#302F5A] md:border-r border-[#B3814E80] flex items-center justify-end bg-white">
+                                    <div class="md:col-span-4 p-2.5 sm:p-3 text-right font-bold text-navy md:border-r border-[#B3814E80] flex items-center justify-end bg-white">
                                         Bathrooms
                                     </div>
                                     <div class="md:col-span-8 p-2.5 sm:p-3 text-gray-700 bg-white flex items-center">
@@ -425,10 +425,10 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
             </div>
 
             <div class="text-center">
-                <h2 class="font-prata text-3xl sm:text-4xl text-[#302F5A] mt-2 mb-6">Configuration</h2>
+                <h2 class="section-title mt-2 mb-6">Configuration</h2>
                 <div class="overflow-x-auto">
                     <table class="w-full text-sm border border-ink-line rounded-xl overflow-hidden">
-                        <thead class="bg-[#302F5A] text-white">
+                        <thead class="bg-navy text-white">
                             <tr>
                                 <th class="px-4 py-3">BHK</th>
                                 <th class="px-4 py-3">UNIT TYPE</th>
@@ -485,10 +485,10 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
                 </div>
 
                 <div id="enquire" class="bg-white rounded-xl shadow-xl p-6 sm:p-8 scroll-mt-28 max-w-lg lg:ml-auto">
-                    <p id="site-visit" class="font-bold text-gold uppercase tracking-[0.18em] text-sm mb-3 text-center">SCHEDULE A</p>
-                    <h2 class="font-prata text-2xl text-[#302F5A] text-center">Free Site Visit to Infinium Altitude</h2>
+                    <p id="site-visit" class="font-bold text-gold-dark uppercase tracking-[0.18em] text-sm mb-3 text-center">SCHEDULE A</p>
+                    <h2 class="font-prata text-2xl text-navy text-center">Free Site Visit to Infinium Altitude</h2>
                     <?php echo do_shortcode('[wpforms id="300"]'); ?>
-                    <p class="flex items-center gap-6 p-4 rounded-xl border border-[#B3814E80] bg-[#FCF7F3] text-[#404042]"><i class="fa-solid fa-taxi text-gold text-3xl"></i> Free cab assistance available — subject to availability.</p>
+                    <p class="flex items-center gap-6 p-4 rounded-xl border border-[#B3814E80] bg-cream text-[#404042]"><i class="fa-solid fa-taxi text-gold text-3xl"></i> Free cab assistance available — subject to availability.</p>
                 </div>
             </div>
 
@@ -499,9 +499,9 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
     <section id="about" class="py-16 sm:py-20 lg:py-24 scroll-mt-24">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
-            <div class="reveal sm:text-lg text-[#444444]">
-                <p class="text-gold font-bold uppercase tracking-[0.18em] text-sm mb-3">assistance</p>
-                <h2 class="font-prata text-[#302F5A] text-3xl sm:text-4xl leading-tight">NRI Assistance</h2>
+            <div class="reveal sm:text-lg text-body">
+                <p class="section-eyebrow mb-3">assistance</p>
+                <h2 class="section-title">NRI Assistance</h2>
                 <p class="mt-5 leading-relaxed">For NRIs looking to invest back home, Adissia offers a seamless and structured land buying experience. From remote assistance to verified legal documentation and guided processes, every detail is handled with care.</p>
                 <p class="mt-4 leading-relaxed">This ensures your investment in Coimbatore is secure, transparent,
                     and easy to manage, no matter where you are.</p>
@@ -538,24 +538,24 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
                 </div>
             </div>
 
-            <div class="grid lg:grid-cols-3 bg-[#FCF7F3] p-6 sm:p-12 rounded-3xl border border-[#B3814E80] gap-6">
+            <div class="grid lg:grid-cols-3 bg-cream p-6 sm:p-12 rounded-3xl border border-[#B3814E80] gap-6">
                 <h2 class="text-gold font-prata text-xl lg:text-2xl font-semibold text-center col-span-2 md:col-span-3">Ready to Find Your Villa?</h2>
-                <p class="max-w-4xl mx-auto text-[#444444] leading-relaxed col-span-3">Get the Latest Price, Availability & Project Details</p>
+                <p class="max-w-4xl mx-auto text-body leading-relaxed col-span-3">Get the Latest Price, Availability & Project Details</p>
 
                 <div class="col-span-3">
                     <?php echo do_shortcode('[wpforms id="41"]'); ?>
                 </div>
                 <div class="col-span-3 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-2 2xl:grid-cols-3 gap-4 text-base">
                     <a href="#site-visit" class="p-2 xl:py-3 xl:px-4 border border-[#B3814E] rounded-md flex items-center gap-3">
-                        <i class="fa-solid fa-phone text-xl xl:text-2xl text-[#302F5A] border p-3 rounded-full"></i>
+                        <i class="fa-solid fa-phone text-xl xl:text-2xl text-navy border p-3 rounded-full"></i>
                         Get Free Consultation
                     </a>
                     <a href="http://estatepartners.in/wp-content/uploads/2026/11/Infinium-Central-16-EP.pdf" class="p-2 xl:py-3 xl:px-4 border border-[#B3814E] rounded-md flex items-center gap-3">
-                        <i class="fa-brands fa-whatsapp text-xl xl:text-2xl text-[#302F5A] border p-3 rounded-full"></i>
+                        <i class="fa-brands fa-whatsapp text-xl xl:text-2xl text-navy border p-3 rounded-full"></i>
                         WhatsApp
                     </a>
                     <a href="https://wa.me/917092958830" class="p-2 xl:py-3 xl:px-4 border border-[#B3814E] rounded-md flex items-center gap-3">
-                        <i class="fa-regular fa-calendar-check text-xl xl:text-2xl text-[#302F5A] border p-3 rounded-full"></i>
+                        <i class="fa-regular fa-calendar-check text-xl xl:text-2xl text-navy border p-3 rounded-full"></i>
                         Book Site Visit
                     </a>
                 </div>
@@ -573,14 +573,14 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
                     <img src="https://estatepartners.in/wp-content/uploads/2026/11/Aara_Enclave_Logo.png" alt="Aara enclave" class="w-14" loading="lazy" />
                 </span>
                 <div>
-                    <p class="text-gold font-semibold uppercase text-xs tracking-wide mb-3">Developer</p>
-                    <h2 class="font-prata text-3xl text-[#302F5A]">Infinium Realty</h2>
+                    <p class="section-eyebrow mb-3">Developer</p>
+                    <h2 class="font-prata text-3xl text-navy">Infinium Realty</h2>
                 </div>
                 <p class="text-xs leading-relaxed">Infinium Realty focuses on developing premium residential properties in Coimbatore, with projects designed around location, planning, and long-term usability. Infinium Altitude reflects this approach, combining modern architecture with a comprehensive amenity offering across a well-connected Sathy Road location.</p>
             </div>
 
             <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-12 lg:gap-18 mt-12">
-                <h2 class="font-semibold text-center sm:col-span-2 xl:col-span-3 text-3xl text-[#302F5A]">OTHER PROJECTS</h2>
+                <h2 class="font-semibold text-center sm:col-span-2 xl:col-span-3 text-3xl text-navy">OTHER PROJECTS</h2>
                 <?php
                 $properties = new WP_Query(array(
                     'post_type' => 'project',
@@ -606,10 +606,10 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
     </section>
 
     <!-- Similar Projects -->
-    <?php get_template_part('template-parts/section-similar-projects', null, array('type' => 'plots', 'developer' => 'aara-space')); ?>
+    <?php get_template_part('template-parts/section-similar-projects', null, array('type' => 'villas')); ?>
 
     <!-- Nearby Projects -->
-    <section id="nearby-projects" class="bg-[#302F5A] py-12 sm:py-16">
+    <section id="nearby-projects" class="bg-navy py-12 sm:py-16">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
 
             <div class="text-center text-white">
@@ -620,47 +620,47 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
             <div class="mt-8 sm:mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
 
                 <!-- Card: Ganapathy -->
-                <article class="rounded-lg bg-[#fbf6f1] border border-gray-200 overflow-hidden">
+                <article class="rounded-lg bg-cream border border-gray-200 overflow-hidden">
                     <header class="flex items-center gap-4 px-5 py-5 border-b border-gold/20">
                         <span
                             class="w-11 h-11 shrink-0 rounded-full bg-white inline-flex items-center justify-center text-gold"><i
                                 class="fa-solid fa-location-dot"></i></span>
-                        <h3 class="text-lg font-semibold text-gold">Ganapathy, Coimbatore</h3>
+                        <h3 class="text-lg font-semibold text-gold-dark">Ganapathy, Coimbatore</h3>
                     </header>
                     <ul class="m-4 sm:m-5 rounded-lg bg-white border border-gold/30 divide-y divide-gray-200">
                         <li>
                             <a href="#plots"
-                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-[#fbf6f1] transition-colors">
+                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-cream transition-colors">
                                 <span>
                                     <span class="block text-base font-semibold text-gold">15 New Plots</span>
                                     <span class="block text-sm text-[#131313] mt-0.5">in Ganapathy, Coimbatore</span>
                                 </span>
                                 <span
-                                    class="w-6 h-6 shrink-0 rounded-full bg-[#302F5A] text-white text-[0.625rem] inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
+                                    class="w-6 h-6 shrink-0 rounded-full bg-navy text-white text-xs inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
                                         class="fa-solid fa-arrow-right"></i></span>
                             </a>
                         </li>
                         <li>
                             <a href="#apartments"
-                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-[#fbf6f1] transition-colors">
+                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-cream transition-colors">
                                 <span>
                                     <span class="block text-base font-semibold text-gold">2 Apartments for Sale</span>
                                     <span class="block text-sm text-[#131313] mt-0.5">in Ganapathy, Coimbatore</span>
                                 </span>
                                 <span
-                                    class="w-6 h-6 shrink-0 rounded-full bg-[#302F5A] text-white text-[0.625rem] inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
+                                    class="w-6 h-6 shrink-0 rounded-full bg-navy text-white text-xs inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
                                         class="fa-solid fa-arrow-right"></i></span>
                             </a>
                         </li>
                         <li>
                             <a href="#villas"
-                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-[#fbf6f1] transition-colors">
+                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-cream transition-colors">
                                 <span>
                                     <span class="block text-base font-semibold text-gold">2 Villas for Sale</span>
                                     <span class="block text-sm text-[#131313] mt-0.5">in Ganapathy, Coimbatore</span>
                                 </span>
                                 <span
-                                    class="w-6 h-6 shrink-0 rounded-full bg-[#302F5A] text-white text-[0.625rem] inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
+                                    class="w-6 h-6 shrink-0 rounded-full bg-navy text-white text-xs inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
                                         class="fa-solid fa-arrow-right"></i></span>
                             </a>
                         </li>
@@ -668,47 +668,47 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
                 </article>
 
                 <!-- Card: Vadavalli -->
-                <article class="rounded-lg bg-[#fbf6f1] border border-gray-200 overflow-hidden">
+                <article class="rounded-lg bg-cream border border-gray-200 overflow-hidden">
                     <header class="flex items-center gap-4 px-5 py-5 border-b border-gold/20">
                         <span
                             class="w-11 h-11 shrink-0 rounded-full bg-white inline-flex items-center justify-center text-gold"><i
                                 class="fa-solid fa-location-dot"></i></span>
-                        <h3 class="text-lg font-semibold text-gold">Vadavalli, Coimbatore</h3>
+                        <h3 class="text-lg font-semibold text-gold-dark">Vadavalli, Coimbatore</h3>
                     </header>
                     <ul class="m-4 sm:m-5 rounded-lg bg-white border border-gold/30 divide-y divide-gray-200">
                         <li>
                             <a href="#plots"
-                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-[#fbf6f1] transition-colors">
+                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-cream transition-colors">
                                 <span>
                                     <span class="block text-base font-semibold text-gold">15 New Plots</span>
                                     <span class="block text-sm text-[#131313] mt-0.5">in Vadavalli, Coimbatore</span>
                                 </span>
                                 <span
-                                    class="w-6 h-6 shrink-0 rounded-full bg-[#302F5A] text-white text-[0.625rem] inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
+                                    class="w-6 h-6 shrink-0 rounded-full bg-navy text-white text-xs inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
                                         class="fa-solid fa-arrow-right"></i></span>
                             </a>
                         </li>
                         <li>
                             <a href="#apartments"
-                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-[#fbf6f1] transition-colors">
+                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-cream transition-colors">
                                 <span>
                                     <span class="block text-base font-semibold text-gold">2 Apartments for Sale</span>
                                     <span class="block text-sm text-[#131313] mt-0.5">in Vadavalli, Coimbatore</span>
                                 </span>
                                 <span
-                                    class="w-6 h-6 shrink-0 rounded-full bg-[#302F5A] text-white text-[0.625rem] inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
+                                    class="w-6 h-6 shrink-0 rounded-full bg-navy text-white text-xs inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
                                         class="fa-solid fa-arrow-right"></i></span>
                             </a>
                         </li>
                         <li>
                             <a href="#villas"
-                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-[#fbf6f1] transition-colors">
+                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-cream transition-colors">
                                 <span>
                                     <span class="block text-base font-semibold text-gold">2 Villas for Sale</span>
                                     <span class="block text-sm text-[#131313] mt-0.5">in Vadavalli, Coimbatore</span>
                                 </span>
                                 <span
-                                    class="w-6 h-6 shrink-0 rounded-full bg-[#302F5A] text-white text-[0.625rem] inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
+                                    class="w-6 h-6 shrink-0 rounded-full bg-navy text-white text-xs inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
                                         class="fa-solid fa-arrow-right"></i></span>
                             </a>
                         </li>
@@ -716,47 +716,47 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
                 </article>
 
                 <!-- Card: Thudiyalur -->
-                <article class="rounded-lg bg-[#fbf6f1] border border-gray-200 overflow-hidden">
+                <article class="rounded-lg bg-cream border border-gray-200 overflow-hidden">
                     <header class="flex items-center gap-4 px-5 py-5 border-b border-gold/20">
                         <span
                             class="w-11 h-11 shrink-0 rounded-full bg-white inline-flex items-center justify-center text-gold"><i
                                 class="fa-solid fa-location-dot"></i></span>
-                        <h3 class="text-lg font-semibold text-gold">Thudiyalur, Coimbatore</h3>
+                        <h3 class="text-lg font-semibold text-gold-dark">Thudiyalur, Coimbatore</h3>
                     </header>
                     <ul class="m-4 sm:m-5 rounded-lg bg-white border border-gold/30 divide-y divide-gray-200">
                         <li>
                             <a href="#plots"
-                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-[#fbf6f1] transition-colors">
+                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-cream transition-colors">
                                 <span>
                                     <span class="block text-base font-semibold text-gold">15 New Plots</span>
                                     <span class="block text-sm text-[#131313] mt-0.5">in Thudiyalur, Coimbatore</span>
                                 </span>
                                 <span
-                                    class="w-6 h-6 shrink-0 rounded-full bg-[#302F5A] text-white text-[0.625rem] inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
+                                    class="w-6 h-6 shrink-0 rounded-full bg-navy text-white text-xs inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
                                         class="fa-solid fa-arrow-right"></i></span>
                             </a>
                         </li>
                         <li>
                             <a href="#apartments"
-                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-[#fbf6f1] transition-colors">
+                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-cream transition-colors">
                                 <span>
                                     <span class="block text-base font-semibold text-gold">2 Apartments for Sale</span>
                                     <span class="block text-sm text-[#131313] mt-0.5">in Thudiyalur, Coimbatore</span>
                                 </span>
                                 <span
-                                    class="w-6 h-6 shrink-0 rounded-full bg-[#302F5A] text-white text-[0.625rem] inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
+                                    class="w-6 h-6 shrink-0 rounded-full bg-navy text-white text-xs inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
                                         class="fa-solid fa-arrow-right"></i></span>
                             </a>
                         </li>
                         <li>
                             <a href="#villas"
-                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-[#fbf6f1] transition-colors">
+                                class="group flex items-center justify-between gap-4 px-4 py-3 hover:bg-cream transition-colors">
                                 <span>
                                     <span class="block text-base font-semibold text-gold">2 Villas for Sale</span>
                                     <span class="block text-sm text-[#131313] mt-0.5">in Thudiyalur, Coimbatore</span>
                                 </span>
                                 <span
-                                    class="w-6 h-6 shrink-0 rounded-full bg-[#302F5A] text-white text-[0.625rem] inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
+                                    class="w-6 h-6 shrink-0 rounded-full bg-navy text-white text-xs inline-flex items-center justify-center group-hover:bg-gold transition-colors"><i
                                         class="fa-solid fa-arrow-right"></i></span>
                             </a>
                         </li>
@@ -770,7 +770,6 @@ $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Na
 </main>
 
 <!-- Floating WhatsApp -->
-<?php get_template_part('template-parts/property-landing/floating-whatsapp'); ?>
 
 <!-- Page scripts (gallery swiper, tabs, FAQ toggle, accordion, etc.) -->
 <?php get_template_part('template-parts/property-landing/scripts'); ?>

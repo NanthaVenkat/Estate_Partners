@@ -1,6 +1,6 @@
-    <section id="floor-plans" class="bg-[#faf6f1] py-12 sm:py-16">
+    <section id="floor-plans" class="bg-cream py-12 sm:py-16">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-            <h2 class="font-prata text-2xl sm:text-3xl text-[#302F5A] text-center uppercase">Floor Layout Plans</h2>
+            <h2 class="font-prata text-2xl sm:text-3xl text-navy text-center uppercase">Floor Layout Plans</h2>
 
             <!-- LEVEL 1 -->
             <div role="tablist" data-tabs aria-label="Tower and configuration"
@@ -9,17 +9,17 @@
                 <!-- Executive Tower: label + its BHK tabs. data-tab-group gets data-active="true" from the script
            whenever one of ITS tabs is selected, which switches the whole pill to the navy style. -->
                 <div data-tab-group
-                    class="group/g flex items-center gap-3 sm:gap-4 rounded-full border border-gold bg-white p-2 pl-6 sm:pl-8 data-[active=true]:bg-[#302F5A] data-[active=true]:border-[#302F5A] transition-colors">
+                    class="group/g flex items-center gap-3 sm:gap-4 rounded-full border border-gold bg-white p-2 pl-6 sm:pl-8 data-[active=true]:bg-navy data-[active=true]:border-navy transition-colors">
                     <span class="text-sm font-medium text-gold group-data-[active=true]/g:text-white">Executive
                         Tower</span>
                     <div
                         class="flex items-center rounded-full border border-gold group-data-[active=true]/g:border-white bg-white p-1">
                         <button type="button" role="tab" id="tab-bhk-2" aria-controls="bhk-2" aria-selected="true"
-                            class="rounded-full px-6 sm:px-8 py-2.5 text-sm font-medium transition-colors text-gold group-data-[active=true]/g:text-[#302F5A] aria-selected:!bg-[#302F5A] aria-selected:!text-white">2
+                            class="rounded-full px-6 sm:px-8 py-2.5 text-sm font-medium transition-colors text-gold group-data-[active=true]/g:text-navy aria-selected:!bg-navy aria-selected:!text-white">2
                             BHK</button>
                         <span aria-hidden="true" class="w-px h-5 bg-gold/40"></span>
                         <button type="button" role="tab" id="tab-bhk-3" aria-controls="bhk-3" aria-selected="false"
-                            class="rounded-full px-6 sm:px-8 py-2.5 text-sm font-medium transition-colors text-gold group-data-[active=true]/g:text-[#302F5A] aria-selected:!bg-[#302F5A] aria-selected:!text-white">3
+                            class="rounded-full px-6 sm:px-8 py-2.5 text-sm font-medium transition-colors text-gold group-data-[active=true]/g:text-navy aria-selected:!bg-navy aria-selected:!text-white">3
                             BHK</button>
                     </div>
                 </div>
@@ -27,17 +27,17 @@
                 <!-- Signature Tower: label + its BHK tabs. data-tab-group gets data-active="true" from the script
            whenever one of ITS tabs is selected, which switches the whole pill to the navy style. -->
                 <div data-tab-group
-                    class="group/g flex items-center gap-3 sm:gap-4 rounded-full border border-gold bg-white p-2 pl-6 sm:pl-8 data-[active=true]:bg-[#302F5A] data-[active=true]:border-[#302F5A] transition-colors">
+                    class="group/g flex items-center gap-3 sm:gap-4 rounded-full border border-gold bg-white p-2 pl-6 sm:pl-8 data-[active=true]:bg-navy data-[active=true]:border-navy transition-colors">
                     <span class="text-sm font-medium text-gold group-data-[active=true]/g:text-white">Signature
                         Tower</span>
                     <div
                         class="flex items-center rounded-full border border-gold group-data-[active=true]/g:border-white bg-white p-1">
                         <button type="button" role="tab" id="tab-bhk-35" aria-controls="bhk-35" aria-selected="false"
-                            class="rounded-full px-6 sm:px-8 py-2.5 text-sm font-medium transition-colors text-gold group-data-[active=true]/g:text-[#302F5A] aria-selected:!bg-[#302F5A] aria-selected:!text-white">3.5
+                            class="rounded-full px-6 sm:px-8 py-2.5 text-sm font-medium transition-colors text-gold group-data-[active=true]/g:text-navy aria-selected:!bg-navy aria-selected:!text-white">3.5
                             BHK</button>
                         <span aria-hidden="true" class="w-px h-5 bg-gold/40"></span>
                         <button type="button" role="tab" id="tab-bhk-4" aria-controls="bhk-4" aria-selected="false"
-                            class="rounded-full px-6 sm:px-8 py-2.5 text-sm font-medium transition-colors text-gold group-data-[active=true]/g:text-[#302F5A] aria-selected:!bg-[#302F5A] aria-selected:!text-white">4
+                            class="rounded-full px-6 sm:px-8 py-2.5 text-sm font-medium transition-colors text-gold group-data-[active=true]/g:text-navy aria-selected:!bg-navy aria-selected:!text-white">4
                             BHK</button>
                     </div>
                 </div>
@@ -48,11 +48,11 @@
                 <div role="tablist" data-tabs aria-label="2 BHK sizes"
                     class="mt-6 flex overflow-x-auto border-b border-gray-300 [scrollbar-width:none]">
                     <button type="button" role="tab" id="tab-bhk-2-1" aria-controls="bhk-2-1" aria-selected="true"
-                        class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-[#444444] border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-[#302F5A] aria-selected:font-semibold">T2 - EXECUTIVE TOWER 2BHK EAST FACING</button>
+                        class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-body border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-navy aria-selected:font-semibold">T2 - EXECUTIVE TOWER 2BHK EAST FACING</button>
                     <button type="button" role="tab" id="tab-bhk-2-2" aria-controls="bhk-2-2" aria-selected="false"
-                        class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-[#444444] border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-[#302F5A] aria-selected:font-semibold">T2 - EXECUTIVE TOWER 2BHK EAST FACING</button>                    
+                        class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-body border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-navy aria-selected:font-semibold">T2 - EXECUTIVE TOWER 2BHK EAST FACING</button>                    
                     <button type="button" role="tab" id="tab-bhk-2-5" aria-controls="bhk-2-5" aria-selected="false"
-                        class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-[#444444] border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-[#302F5A] aria-selected:font-semibold">T2 - EXECUTIVE TOWER 2BHK EAST FACING</button>
+                        class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-body border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-navy aria-selected:font-semibold">T2 - EXECUTIVE TOWER 2BHK EAST FACING</button>
                 </div>
 
                 <div role="tabpanel" id="bhk-2-1" aria-labelledby="tab-bhk-2-1"
@@ -82,13 +82,13 @@
                 <div role="tablist" data-tabs aria-label="3 BHK sizes"
                     class="mt-6 flex overflow-x-auto border-b border-gray-300 [scrollbar-width:none]">
                     <button type="button" role="tab" id="tab-bhk-3-1" aria-controls="bhk-3-1" aria-selected="true"
-                        class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-[#444444] border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-[#302F5A] aria-selected:font-semibold">T2 - EXECUTIVE TOWER 3BHK EAST FACING</button>
+                        class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-body border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-navy aria-selected:font-semibold">T2 - EXECUTIVE TOWER 3BHK EAST FACING</button>
                     <button type="button" role="tab" id="tab-bhk-3-2" aria-controls="bhk-3-2" aria-selected="false"
-                        class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-[#444444] border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-[#302F5A] aria-selected:font-semibold">T2 - EXECUTIVE TOWER 3BHK EAST FACING</button>
+                        class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-body border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-navy aria-selected:font-semibold">T2 - EXECUTIVE TOWER 3BHK EAST FACING</button>
                         <button type="button" role="tab" id="tab-bhk-2-3" aria-controls="bhk-2-3" aria-selected="false"
-                        class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-[#444444] border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-[#302F5A] aria-selected:font-semibold">T2 - EXECUTIVE TOWER 3BHK EAST FACING</button>
+                        class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-body border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-navy aria-selected:font-semibold">T2 - EXECUTIVE TOWER 3BHK EAST FACING</button>
                     <button type="button" role="tab" id="tab-bhk-2-4" aria-controls="bhk-2-4" aria-selected="false"
-                        class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-[#444444] border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-[#302F5A] aria-selected:font-semibold">T2 - EXECUTIVE TOWER 3BHK NORTH FACING</button>
+                        class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-body border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-navy aria-selected:font-semibold">T2 - EXECUTIVE TOWER 3BHK NORTH FACING</button>
                 </div>
 
                 <div role="tabpanel" id="bhk-3-1" aria-labelledby="tab-bhk-3-1"
@@ -125,13 +125,13 @@
                 <div role="tablist" data-tabs aria-label="3.5 BHK sizes"
                     class="mt-6 flex overflow-x-auto border-b border-gray-300 [scrollbar-width:none]">
                     <button type="button" role="tab" id="tab-bhk-35-1" aria-controls="bhk-35-1" aria-selected="true"
-                        class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-[#444444] border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-[#302F5A] aria-selected:font-semibold">T1 - SIGNATURE TOWER 3.5BHK EAST FACING</button>
+                        class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-body border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-navy aria-selected:font-semibold">T1 - SIGNATURE TOWER 3.5BHK EAST FACING</button>
                     <button type="button" role="tab" id="tab-bhk-35-2" aria-controls="bhk-35-2" aria-selected="false"
-                        class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-[#444444] border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-[#302F5A] aria-selected:font-semibold">T1 - SIGNATURE TOWER 3.5BHK NORTH FACING</button>
+                        class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-body border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-navy aria-selected:font-semibold">T1 - SIGNATURE TOWER 3.5BHK NORTH FACING</button>
                         <button type="button" role="tab" id="tab-bhk-35-3" aria-controls="bhk-35-3" aria-selected="true"
-                        class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-[#444444] border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-[#302F5A] aria-selected:font-semibold">T1 - SIGNATURE TOWER 3.5BHK NORTH FACING</button>
+                        class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-body border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-navy aria-selected:font-semibold">T1 - SIGNATURE TOWER 3.5BHK NORTH FACING</button>
                     <button type="button" role="tab" id="tab-bhk-35-4" aria-controls="bhk-35-4" aria-selected="false"
-                        class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-[#444444] border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-[#302F5A] aria-selected:font-semibold">T1 - SIGNATURE TOWER 3.5BHK EAST FACING</button>
+                        class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-body border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-navy aria-selected:font-semibold">T1 - SIGNATURE TOWER 3.5BHK EAST FACING</button>
                 </div>
 
                 <div role="tabpanel" id="bhk-35-1" aria-labelledby="tab-bhk-35-1"
@@ -168,9 +168,9 @@
                 <div role="tablist" data-tabs aria-label="4 BHK sizes"
                     class="mt-6 flex overflow-x-auto border-b border-gray-300 [scrollbar-width:none]">
                     <button type="button" role="tab" id="tab-bhk-4-1" aria-controls="bhk-4-1" aria-selected="true"
-                        class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-[#444444] border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-[#302F5A] aria-selected:font-semibold">T1 - SIGNATURE TOWER 4BHK NORTH FACING</button>
+                        class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-body border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-navy aria-selected:font-semibold">T1 - SIGNATURE TOWER 4BHK NORTH FACING</button>
                         <button type="button" role="tab" id="tab-bhk-4-2" aria-controls="bhk-4-1" aria-selected="true"
-                        class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-[#444444] border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-[#302F5A] aria-selected:font-semibold">T1 - SIGNATURE TOWER 4BHK EAST FACING</button>
+                        class="flex-1 min-w-[10.625rem] px-3 py-3 text-xs text-body border-b-2 border-transparent -mb-px transition-colors aria-selected:border-gold aria-selected:text-navy aria-selected:font-semibold">T1 - SIGNATURE TOWER 4BHK EAST FACING</button>
                 </div>
 
                 <div role="tabpanel" id="bhk-4-1" aria-labelledby="tab-bhk-4-1"

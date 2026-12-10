@@ -14,7 +14,7 @@
                 item.classList.toggle('bg-gold', active);
                 item.classList.toggle('text-white', active);
                 item.classList.toggle('bg-white', !active);
-                item.classList.toggle('text-[#302F5A]', !active);
+                item.classList.toggle('text-navy', !active);
             });
             fpPanels.forEach(function(panel) {
                 panel.classList.toggle('hidden', panel.getAttribute('data-fp-panel') !== id);
@@ -32,7 +32,7 @@
                 item.classList.toggle('bg-gold', active);
                 item.classList.toggle('text-white', active);
                 item.classList.toggle('bg-white', !active);
-                item.classList.toggle('text-[#302F5A]', !active);
+                item.classList.toggle('text-navy', !active);
             });
 
             var image = panel.querySelector('.fp-image');
