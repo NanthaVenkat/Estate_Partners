@@ -32,10 +32,18 @@ get_template_part('template-parts/property-landing/floating-whatsapp');
 <!-- ======================= CTA STRIP ======================= -->
 <section class="bg-gold">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-        <h2 class="font-prata text-white text-2xl sm:text-3xl xl:text-4xl leading-tight text-balance">Let’s help you find a space that truly feels home</h2>
-        <a href="tel:+917092958830" class="inline-flex items-center gap-3 bg-navy hover:bg-ink text-white font-semibold text-xl px-7 py-4 rounded-lg transition-colors shrink-0">
-            <i class="fa-solid fa-phone text-lg" aria-hidden="true"></i> +91 70929 58830
-        </a>
+        <h2 class="text-white text-2xl sm:text-3xl xl:text-4xl leading-tight">Let’s help you find a space that truly feels home</h2>
+
+
+        <div class="flex gap-4">
+            <a href="tel:+917092958830" class="inline-flex items-center gap-3 bg-[#302F5A] hover:bg-ink text-white font-semibold text-sm sm:text-lg px-7 py-4 rounded-lg transition-colors shrink-0">
+                <i class="fa-solid fa-phone text-base" aria-hidden="true"></i> +91 70929 58830
+            </a>
+
+            <a href="tel:+917094958398" class="inline-flex items-center gap-3 bg-[#302F5A] hover:bg-ink text-white font-semibold text-sm sm:text-lg px-7 py-4 rounded-lg transition-colors shrink-0">
+                <i class="fa-solid fa-phone text-base" aria-hidden="true"></i> +91 70949 58398
+            </a>
+        </div>
     </div>
 </section>
 
@@ -61,8 +69,8 @@ get_template_part('template-parts/property-landing/floating-whatsapp');
                 <li><a href="<?php echo esc_url(home_url('/blog/')); ?>" class="footer-link">Blog</a></li>
                 <li><a href="<?php echo esc_url(get_post_type_archive_link('nriguidence') ?: $home . '#enquire'); ?>" class="footer-link">NRI Guide</a></li>
                 <li><a href="<?php echo esc_url(get_post_type_archive_link('buyersguide') ?: $home . '#enquire'); ?>" class="footer-link">New Buyers guide</a></li>
-                <li><a href="<?php echo esc_url(home_url('/privacy-policy/')); ?>" class="footer-link">Privacy Policy</a></li>
-                <li><a href="<?php echo esc_url(home_url('/terms-and-conditions/')); ?>" class="footer-link">Terms &amp; Conditions</a></li>
+                <li><a href="<?php echo esc_url(home_url('/privacy-policy/')); ?>" class="footer-link" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
+                <li><a href="<?php echo esc_url(home_url('/terms-and-conditions/')); ?>" class="footer-link" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a></li>
             </ul>
         </nav>
 
@@ -82,7 +90,7 @@ get_template_part('template-parts/property-landing/floating-whatsapp');
             <p class="text-sm font-semibold tracking-wide"><?php esc_html_e('Follow us on', 'vnktheme-textdomain'); ?></p>
             <div class="mt-3 flex flex-wrap items-center gap-3">
                 <?php foreach ($socials as $social) : ?>
-                    <a href="<?php echo esc_url($social['url']); ?>" aria-label="<?php echo esc_attr($social['label']); ?>" class="w-9 h-9 rounded-full border border-white/70 inline-flex items-center justify-center text-sm hover:bg-gold hover:border-gold transition-colors">
+                    <a href="<?php echo esc_url($social['url']); ?>" aria-label="<?php echo esc_attr($social['label']); ?>" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full border border-white/70 inline-flex items-center justify-center text-sm hover:bg-gold hover:border-gold transition-colors">
                         <i class="fa-brands <?php echo esc_attr($social['icon']); ?>"></i>
                     </a>
                 <?php endforeach; ?>

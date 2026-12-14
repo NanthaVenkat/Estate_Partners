@@ -1,0 +1,57 @@
+[
+    {
+        "key": "group_ep_developer_term",
+        "title": "Developer Page",
+        "fields": [
+            {
+                "key": "field_ep_developer_logo",
+                "label": "Developer Logo",
+                "name": "developer_logo",
+                "type": "image",
+                "instructions": "Shown in the white circle at the top of the developer page.",
+                "required": 0,
+                "return_format": "array",
+                "library": "all",
+                "preview_size": "medium"
+            },
+            {
+                "key": "field_ep_developer_projects_subtitle",
+                "label": "Projects Subtitle",
+                "name": "developer_projects_subtitle",
+                "type": "text",
+                "instructions": "Line under \"Our Projects\". Leave empty to build it from the project types (e.g. Premium Residential Plots for Your Dream Home).",
+                "required": 0
+            },
+            {
+                "key": "field_ep_developer_stats",
+                "label": "Stats Strip",
+                "name": "developer_stats",
+                "type": "group",
+                "instructions": "Up to four figures for the navy strip, e.g. \"8 yrs+\" / \"In Coimbatore real estate\". Empty pairs are skipped.",
+                "layout": "table",
+                "sub_fields": [
+                    { "key": "field_ep_dev_stat_1_value", "label": "Stat 1 Value", "name": "stat_1_value", "type": "text" },
+                    { "key": "field_ep_dev_stat_1_label", "label": "Stat 1 Label", "name": "stat_1_label", "type": "text" },
+                    { "key": "field_ep_dev_stat_2_value", "label": "Stat 2 Value", "name": "stat_2_value", "type": "text" },
+                    { "key": "field_ep_dev_stat_2_label", "label": "Stat 2 Label", "name": "stat_2_label", "type": "text" },
+                    { "key": "field_ep_dev_stat_3_value", "label": "Stat 3 Value", "name": "stat_3_value", "type": "text" },
+                    { "key": "field_ep_dev_stat_3_label", "label": "Stat 3 Label", "name": "stat_3_label", "type": "text" },
+                    { "key": "field_ep_dev_stat_4_value", "label": "Stat 4 Value", "name": "stat_4_value", "type": "text" },
+                    { "key": "field_ep_dev_stat_4_label", "label": "Stat 4 Label", "name": "stat_4_label", "type": "text" }
+                ]
+            }
+        ],
+        "location": [
+            [
+                { "param": "taxonomy", "operator": "==", "value": "developer" }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "active": true,
+        "show_in_rest": 0
+    }
+]

@@ -17,6 +17,7 @@ $hero_img = has_post_thumbnail() ? get_the_post_thumbnail_url(null, 'full') : $i
 
 $address = 'Villankurichi Rd, B.R. Puram Industrial Estate, Coimbatore, Tamil Nadu 641014';
 $phone   = '+91 70929 58830';
+$phone2 = '+91 70949 58398';
 $email   = 'info@estatepartners.in';
 $cta_tel = '+91 70929 58830';
 
@@ -75,6 +76,8 @@ $field = 'w-full bg-transparent border-0 border-b border-[#cfcfcf] focus:border-
                             <div>
                                 <p class="font-semibold text-lg"><?php esc_html_e('Phone', 'vnktheme-textdomain'); ?></p>
                                 <a href="tel:<?php echo esc_attr(preg_replace('/\s+/', '', $phone)); ?>" class="mt-1 inline-block text-white/90 hover:text-gold-light transition-colors"><?php echo esc_html($phone); ?></a>
+                                <br>
+                                <a href="tel:<?php echo esc_attr(preg_replace('/\s+/', '', $phone2)); ?>" class="mt-1 inline-block text-white/90 hover:text-gold-light transition-colors"><?php echo esc_html($phone2); ?></a>
                             </div>
                         </li>
                         <li class="flex items-start gap-4">
