@@ -1,0 +1,104 @@
+[
+  {
+    "key": "group_project_page_specifications",
+    "title": "Project Page - Specifications",
+    "fields": [
+      {
+        "key": "field_spec_tab_content",
+        "label": "Specifications Content",
+        "name": "",
+        "type": "tab",
+        "placement": "top",
+        "endpoint": 0
+      },
+      {
+        "key": "field_spec_small_heading",
+        "label": "Small Heading",
+        "name": "specs_small_heading",
+        "type": "text",
+        "default_value": "Property"
+      },
+      {
+        "key": "field_spec_heading",
+        "label": "Heading (H2)",
+        "name": "specs_heading",
+        "type": "text",
+        "default_value": "Specifications"
+      },
+      {
+        "key": "field_spec_accordion_title",
+        "label": "Accordion Bar Title",
+        "name": "specs_accordion_title",
+        "type": "text",
+        "default_value": "Specifications"
+      },
+      {
+        "key": "field_spec_sections",
+        "label": "Specification Groups",
+        "name": "specs_sections",
+        "type": "repeater",
+        "instructions": "e.g. Structure, Floor Finishes, Wall & Ceiling Finishes. The section is hidden when no row is filled in.",
+        "layout": "block",
+        "min": 0,
+        "max": 20,
+        "button_label": "Add Group",
+        "collapsed": "field_spec_section_title",
+        "sub_fields": [
+          {
+            "key": "field_spec_section_title",
+            "label": "Group Title",
+            "name": "section_title",
+            "type": "text",
+            "parent": "field_spec_sections"
+          },
+          {
+            "key": "field_spec_section_rows",
+            "label": "Rows",
+            "name": "section_rows",
+            "type": "repeater",
+            "layout": "table",
+            "min": 0,
+            "max": 30,
+            "button_label": "Add Row",
+            "collapsed": "field_spec_row_label",
+            "parent": "field_spec_sections",
+            "sub_fields": [
+              {
+                "key": "field_spec_row_label",
+                "label": "Label",
+                "name": "row_label",
+                "type": "text",
+                "instructions": "e.g. Floors",
+                "parent": "field_spec_section_rows"
+              },
+              {
+                "key": "field_spec_row_value",
+                "label": "Value",
+                "name": "row_value",
+                "type": "text",
+                "instructions": "e.g. Ground + 1st Floor",
+                "parent": "field_spec_section_rows"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "location": [
+      [
+        { "param": "page_template", "operator": "==", "value": "page-apartments-acf.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-villas-acf.php" }
+      ]
+    ],
+    "menu_order": 17,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": ""
+  }
+]

@@ -277,8 +277,130 @@ function estatepartners_prepare_project_search($query)
         $query->set('tax_query', $tax_query);
         $query->set('property_type', '');
     }
+
+    estatepartners_apply_project_filters($query, $type);
 }
 add_action('pre_get_posts', 'estatepartners_prepare_project_search', 9);
+
+/**
+ * Extra filters sent by the homepage "Find a Property" form.
+ */
+function estatepartners_project_filter_query_vars($vars)
+{
+    $vars[] = 'location';
+    $vars[] = 'bhk';
+    $vars[] = 'project_status';
+
+    return $vars;
+}
+add_filter('query_vars', 'estatepartners_project_filter_query_vars');
+
+/**
+ * Apply location, configuration (BHK) and status filters to a project search.
+ *
+ * @param WP_Query $query The main query.
+ * @param string   $type  Selected property type slug ('' = any).
+ */
+function estatepartners_apply_project_filters($query, $type)
+{
+    $meta_query = (array) $query->get('meta_query');
+
+    // Location: matches the card's "Property Location" text, e.g. "Sulur, Coimbatore".
+    $location = sanitize_text_field((string) $query->get('location'));
+    if ('' !== $location) {
+        $meta_query[] = array(
+            'key'     => 'property_location',
+            'value'   => $location,
+            'compare' => 'LIKE',
+        );
+    }
+
+    // Status: only once projects actually carry a "project_status" value,
+    // so the filter never empties the results before that data exists.
+    $status = sanitize_key((string) $query->get('project_status'));
+    if ($status && estatepartners_projects_have_status()) {
+        $meta_query[] = array(
+            'key'     => 'project_status',
+            'value'   => $status,
+            'compare' => '=',
+        );
+    }
+
+    if ($meta_query) {
+        $query->set('meta_query', $meta_query);
+    }
+
+    // Configuration: "plots" means the plots type; BHK values are matched against
+    // the BHK numbers parsed from "Property Price" (same parser the cards use).
+    $bhk = strtolower(sanitize_text_field((string) $query->get('bhk')));
+    if ('plots' === $bhk) {
+        $query->set('tax_query', array(array(
+            'taxonomy' => 'property_type',
+            'field'    => 'slug',
+            'terms'    => estatepartners_project_type_slugs('plots'),
+        )));
+    } elseif ('' !== $bhk && ! in_array($type, array('plot', 'plots'), true)) {
+        $wanted = array_filter(array_map('trim', explode(',', $bhk)), 'is_numeric');
+        if ($wanted) {
+            $query->set('post__in', estatepartners_project_ids_with_bhk($wanted));
+        }
+    }
+}
+
+/**
+ * IDs of published projects offering any of the given BHK sizes.
+ *
+ * @param string[] $wanted BHK numbers, e.g. array('3', '4').
+ * @return int[] Never empty (array(0) means "no match").
+ */
+function estatepartners_project_ids_with_bhk($wanted)
+{
+    global $wpdb;
+
+    $rows = $wpdb->get_results(
+        "SELECT pm.post_id, pm.meta_value FROM {$wpdb->postmeta} pm
+         INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id
+         WHERE pm.meta_key = 'property_price' AND p.post_type = 'project' AND p.post_status = 'publish'"
+    );
+
+    $wanted = array_map('floatval', $wanted);
+    $ids    = array();
+    foreach ($rows as $row) {
+        $parsed = ep_parse_price_text($row->meta_value);
+        foreach ($parsed['bhk'] as $n) {
+            if (in_array((float) $n, $wanted, true)) {
+                $ids[] = (int) $row->post_id;
+                break;
+            }
+        }
+    }
+
+    return $ids ? $ids : array(0);
+}
+
+/**
+ * Whether any project has a "project_status" value saved.
+ *
+ * @return bool
+ */
+function estatepartners_projects_have_status()
+{
+    global $wpdb;
+
+    return (bool) $wpdb->get_var(
+        "SELECT 1 FROM {$wpdb->postmeta} WHERE meta_key = 'project_status' AND meta_value <> '' LIMIT 1"
+    );
+}
+
+/**
+ * True on a project search (homepage "Find a Property" form or project suggestions).
+ *
+ * @return bool
+ */
+function estatepartners_is_project_search()
+{
+    return is_search() && 'project' === get_query_var('post_type');
+}
 
 /**
  * Convert a search into useful tokens, omitting generic property/search words.

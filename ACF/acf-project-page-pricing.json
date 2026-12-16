@@ -1,0 +1,101 @@
+[
+  {
+    "key": "group_project_page_pricing",
+    "title": "Project Page - Pricing / Configuration",
+    "fields": [
+      {
+        "key": "field_price_tab_content",
+        "label": "Pricing Content",
+        "name": "",
+        "type": "tab",
+        "placement": "top",
+        "endpoint": 0
+      },
+      {
+        "key": "field_price_small_heading",
+        "label": "Small Heading",
+        "name": "pricing_small_heading",
+        "type": "text"
+      },
+      {
+        "key": "field_price_heading",
+        "label": "Heading (H2)",
+        "name": "pricing_heading",
+        "type": "text",
+        "instructions": "Optional. Each table also has its own heading."
+      },
+      {
+        "key": "field_price_tables",
+        "label": "Price Tables",
+        "name": "pricing_tables",
+        "type": "repeater",
+        "instructions": "One table per tower / phase, or one \"Configuration\" table. Up to 5 columns: a column shows only when its header is filled in.",
+        "layout": "block",
+        "min": 0,
+        "max": 6,
+        "button_label": "Add Table",
+        "collapsed": "field_price_table_heading",
+        "sub_fields": [
+          {
+            "key": "field_price_table_heading",
+            "label": "Table Heading",
+            "name": "table_heading",
+            "type": "text",
+            "instructions": "e.g. Executive, Signature, Configuration.",
+            "parent": "field_price_tables"
+          },
+          {
+            "key": "field_price_table_headers",
+            "label": "Column Headers",
+            "name": "table_headers",
+            "type": "group",
+            "layout": "table",
+            "parent": "field_price_tables",
+            "sub_fields": [
+              { "key": "field_price_head_1", "label": "Column 1", "name": "col_1", "type": "text", "default_value": "BHK" },
+              { "key": "field_price_head_2", "label": "Column 2", "name": "col_2", "type": "text", "default_value": "Unit Type" },
+              { "key": "field_price_head_3", "label": "Column 3", "name": "col_3", "type": "text", "default_value": "Super Built-up Area" },
+              { "key": "field_price_head_4", "label": "Column 4", "name": "col_4", "type": "text", "default_value": "Price" },
+              { "key": "field_price_head_5", "label": "Column 5", "name": "col_5", "type": "text" }
+            ]
+          },
+          {
+            "key": "field_price_table_rows",
+            "label": "Rows",
+            "name": "table_rows",
+            "type": "repeater",
+            "layout": "table",
+            "min": 0,
+            "max": 20,
+            "button_label": "Add Row",
+            "collapsed": "field_price_cell_1",
+            "parent": "field_price_tables",
+            "sub_fields": [
+              { "key": "field_price_cell_1", "label": "Column 1", "name": "col_1", "type": "text", "parent": "field_price_table_rows" },
+              { "key": "field_price_cell_2", "label": "Column 2", "name": "col_2", "type": "text", "parent": "field_price_table_rows" },
+              { "key": "field_price_cell_3", "label": "Column 3", "name": "col_3", "type": "text", "parent": "field_price_table_rows" },
+              { "key": "field_price_cell_4", "label": "Column 4", "name": "col_4", "type": "text", "parent": "field_price_table_rows" },
+              { "key": "field_price_cell_5", "label": "Column 5", "name": "col_5", "type": "text", "parent": "field_price_table_rows" }
+            ]
+          }
+        ]
+      }
+    ],
+    "location": [
+      [
+        { "param": "page_template", "operator": "==", "value": "page-apartments-acf.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-villas-acf.php" }
+      ]
+    ],
+    "menu_order": 18,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": ""
+  }
+]

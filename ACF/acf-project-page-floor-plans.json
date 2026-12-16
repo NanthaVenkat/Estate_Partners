@@ -1,0 +1,106 @@
+[
+  {
+    "key": "group_project_page_floor_plans",
+    "title": "Project Page - Floor Plans",
+    "fields": [
+      {
+        "key": "field_fp_tab_content",
+        "label": "Floor Plans Content",
+        "name": "",
+        "type": "tab",
+        "placement": "top",
+        "endpoint": 0
+      },
+      {
+        "key": "field_fp_heading",
+        "label": "Heading (H2)",
+        "name": "floorplans_heading",
+        "type": "text",
+        "default_value": "Floor Layout Plans"
+      },
+      {
+        "key": "field_fp_units",
+        "label": "Units",
+        "name": "floorplans_units",
+        "type": "repeater",
+        "instructions": "Each unit is one top-level tab (e.g. \"Villa 1\" or \"2 BHK\"). For apartments, give units the same Group (e.g. \"Executive Tower\") and keep them next to each other: they are shown together in one pill.",
+        "layout": "block",
+        "min": 0,
+        "max": 20,
+        "button_label": "Add Unit",
+        "collapsed": "field_fp_unit_label",
+        "sub_fields": [
+          {
+            "key": "field_fp_unit_group",
+            "label": "Group (optional)",
+            "name": "unit_group",
+            "type": "text",
+            "instructions": "Tower / block name, e.g. Executive Tower. Leave empty for villas.",
+            "wrapper": { "width": "40" },
+            "parent": "field_fp_units"
+          },
+          {
+            "key": "field_fp_unit_label",
+            "label": "Unit Label",
+            "name": "unit_label",
+            "type": "text",
+            "instructions": "e.g. 2 BHK, Villa 1, Villa 9-19.",
+            "required": 1,
+            "wrapper": { "width": "60" },
+            "parent": "field_fp_units"
+          },
+          {
+            "key": "field_fp_unit_plans",
+            "label": "Plans",
+            "name": "unit_plans",
+            "type": "repeater",
+            "instructions": "One tab per plan (size / facing) with its floor plan image.",
+            "layout": "table",
+            "min": 1,
+            "max": 10,
+            "button_label": "Add Plan",
+            "collapsed": "field_fp_plan_label",
+            "parent": "field_fp_units",
+            "sub_fields": [
+              {
+                "key": "field_fp_plan_label",
+                "label": "Plan Label",
+                "name": "plan_label",
+                "type": "text",
+                "instructions": "e.g. T2 - Executive Tower 2BHK East Facing, or 2537 sq.ft (3.5 BHK).",
+                "parent": "field_fp_unit_plans"
+              },
+              {
+                "key": "field_fp_plan_image",
+                "label": "Floor Plan Image",
+                "name": "plan_image",
+                "type": "image",
+                "required": 1,
+                "return_format": "array",
+                "preview_size": "thumbnail",
+                "library": "all",
+                "parent": "field_fp_unit_plans"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "location": [
+      [
+        { "param": "page_template", "operator": "==", "value": "page-apartments-acf.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-villas-acf.php" }
+      ]
+    ],
+    "menu_order": 16,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": ""
+  }
+]

@@ -27,511 +27,6 @@ $img_uri = get_template_directory_uri() . '/assets/images';
                         <div class="lg:max-w-[85%] xl:max-w-6xl text-white">
                             <p class="text-white/90 font-semibold text-base sm:text-lg mb-4">Find the Right Property in Coimbatore</p>
                             <h1 class="hero-title font-prata leading-snug text-balance">Explore verified residential projects across Coimbatore - from premium apartments and villas to residential plots.</h1>
-                            <?php
-                            $td = 'vnktheme-textdomain';
-
-                            // Tabs: slug must match your property_type term slugs.
-                            $search_tabs = array(
-                                'plots'      => __('Plots', $td),
-                                'apartments' => __('Apartments', $td),
-                                'villas'     => __('Villas', $td),
-                            );
-
-                            // Trending searches
-                            $trending = array('Kalapatti', 'Ganapathy', 'Peelamedu', 'Vellalore');
-                            ?>
-
-                            <div class="mt-8 w-full max-w-3xl">
-                                    <!-- Tabs -->
-                                    <!-- <div class="flex" role="radiogroup" aria-label="<1?php esc_attr_e('Property type', $td); ?>">
-                                        <1?php $i = 0;
-                                        foreach ($search_tabs as $slug => $label) : ?>
-                                            <div class="relative">
-                                                <input type="radio" name="property_type" id="search-type-<1?php echo esc_attr($slug); ?>"
-                                                    value="<1?php echo esc_attr($slug); ?>" class="peer sr-only" <1?php checked(0 === $i); ?> />
-                                                <label for="search-type-<1?php echo esc_attr($slug); ?>"
-                                                    class="block cursor-pointer rounded-t-lg border-b-2 border-transparent bg-navy px-5 py-3 text-sm font-semibold text-white transition-colors sm:px-8 hover:bg-[#3d3b70] peer-checked:border-navy peer-checked:bg-white peer-checked:text-navy peer-focus-visible:ring-2 peer-focus-visible:ring-gold">
-                                                    <1?php echo esc_html($label); ?>
-                                                </label>
-                                            </div>
-                                        <1?php $i++;
-                                        endforeach; ?>
-                                    </div> -->
-
-                                    <?php
-                                    /* =====================================================================
- * PART 1 - functions.php  (WordPress core only: no plugins, no external API)
- * ===================================================================== */
-
-                                    // ---- Settings: edit these to match your site -------------------------
-                                    const EP_SEARCH_TAX        = 'property_type';                       // plots / apartments / villas taxonomy
-                                    const EP_SEARCH_META_KEYS  = array('project_location', 'project_developer'); // ACF/meta keys to search (use your real field names)
-                                    const EP_SEARCH_EXTRA_TAXES = array();                              // e.g. array('property_location') if you have a location taxonomy
-                                    const EP_LOCATION_META     = 'project_location';                    // meta key shown under each suggestion
-
-                                    /**
-                                     * Understands a natural query like "land on coimbatore" or "villa in kalapatti".
-                                     * Returns the property type it detected (taxonomy slug) and the keywords that are left.
-                                     */
-                                    function ep_parse_search($raw)
-                                    {
-                                        $raw   = mb_strtolower(wp_strip_all_tags((string) $raw));
-                                        $words = preg_split('/[^\p{L}\p{N}]+/u', $raw, -1, PREG_SPLIT_NO_EMPTY);
-
-                                        // word the visitor types => property_type slug
-                                        $type_words = array(
-                                            'land' => 'plots',
-                                            'lands' => 'plots',
-                                            'plot' => 'plots',
-                                            'plots' => 'plots',
-                                            'site' => 'plots',
-                                            'sites' => 'plots',
-                                            'layout' => 'plots',
-                                            'layouts' => 'plots',
-                                            'flat' => 'apartments',
-                                            'flats' => 'apartments',
-                                            'apartment' => 'apartments',
-                                            'apartments' => 'apartments',
-                                            'apt' => 'apartments',
-                                            'villa' => 'villas',
-                                            'villas' => 'villas',
-                                            'house' => 'villas',
-                                            'houses' => 'villas',
-                                        );
-
-                                        // filler words ignored (Coimbatore is ignored because the whole site is Coimbatore)
-                                        $stop = array(
-                                            'on',
-                                            'in',
-                                            'at',
-                                            'for',
-                                            'near',
-                                            'the',
-                                            'a',
-                                            'an',
-                                            'of',
-                                            'to',
-                                            'with',
-                                            'and',
-                                            'from',
-                                            'coimbatore',
-                                            'cbe',
-                                            'kovai',
-                                            'buy',
-                                            'sale',
-                                            'sell',
-                                            'find',
-                                            'me',
-                                            'my',
-                                            'best',
-                                            'new',
-                                            'project',
-                                            'projects',
-                                            'property',
-                                            'properties',
-                                            'residential',
-                                        );
-
-                                        $type   = '';
-                                        $tokens = array();
-                                        foreach ($words as $w) {
-                                            if (isset($type_words[$w])) {
-                                                if (!$type) {
-                                                    $type = $type_words[$w];
-                                                }
-                                                continue;
-                                            }
-                                            if (in_array($w, $stop, true)) {
-                                                continue;
-                                            }
-                                            $tokens[] = $w;
-                                        }
-
-                                        return array('type' => $type, 'tokens' => array_values(array_unique($tokens)));
-                                    }
-
-                                    /**
-                                     * Main search page: apply the parsed type + keywords.
-                                     */
-                                    add_action('pre_get_posts', function ($q) {
-                                        if (is_admin() || !$q->is_main_query() || !$q->is_search() || $q->get('post_type') !== 'project') {
-                                            return;
-                                        }
-
-                                        $p    = ep_parse_search($q->get('s'));
-                                        $type = $p['type'];
-
-                                        // no type typed? fall back to the tab chosen in the form
-                                        if (!$type && !empty($_GET[EP_SEARCH_TAX])) {
-                                            $type = sanitize_key(wp_unslash($_GET[EP_SEARCH_TAX]));
-                                        }
-
-                                        if ($type) {
-                                            $tax   = (array) $q->get('tax_query');
-                                            $tax[] = array('taxonomy' => EP_SEARCH_TAX, 'field' => 'slug', 'terms' => $type);
-                                            $q->set('tax_query', $tax);
-                                            $q->set(EP_SEARCH_TAX, ''); // avoid applying the tab twice / overriding the typed type
-                                        }
-
-                                        $q->set('ep_smart', 1);
-                                        $q->set('ep_tokens', $p['tokens']);
-                                    });
-
-                                    /**
-                                     * Replaces WordPress' default search SQL: every keyword must match
-                                     * title OR content OR excerpt OR chosen meta fields OR chosen taxonomy terms.
-                                     * "kala" matches "Kalapatti" (partial words work).
-                                     */
-                                    add_filter('posts_search', function ($search, $q) {
-                                        if (!$q->get('ep_smart')) {
-                                            return $search;
-                                        }
-
-                                        $tokens = (array) $q->get('ep_tokens');
-                                        if (!$tokens) {
-                                            return ''; // only a type / filler words, e.g. "land on coimbatore": show all of that type
-                                        }
-
-                                        global $wpdb;
-                                        $parts = array();
-
-                                        foreach ($tokens as $t) {
-                                            $like  = '%' . $wpdb->esc_like($t) . '%';
-                                            $conds = array();
-
-                                            $conds[] = $wpdb->prepare(
-                                                "({$wpdb->posts}.post_title LIKE %s OR {$wpdb->posts}.post_excerpt LIKE %s OR {$wpdb->posts}.post_content LIKE %s)",
-                                                $like,
-                                                $like,
-                                                $like
-                                            );
-
-                                            if (EP_SEARCH_META_KEYS) {
-                                                $keys    = "'" . implode("','", array_map('esc_sql', EP_SEARCH_META_KEYS)) . "'";
-                                                $conds[] = $wpdb->prepare(
-                                                    "EXISTS (SELECT 1 FROM {$wpdb->postmeta} pm WHERE pm.post_id = {$wpdb->posts}.ID AND pm.meta_key IN ($keys) AND pm.meta_value LIKE %s)",
-                                                    $like
-                                                );
-                                            }
-
-                                            if (EP_SEARCH_EXTRA_TAXES) {
-                                                $taxes   = "'" . implode("','", array_map('esc_sql', EP_SEARCH_EXTRA_TAXES)) . "'";
-                                                $conds[] = $wpdb->prepare(
-                                                    "EXISTS (SELECT 1 FROM {$wpdb->term_relationships} tr
-                    INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id
-                    INNER JOIN {$wpdb->terms} te ON te.term_id = tt.term_id
-                    WHERE tr.object_id = {$wpdb->posts}.ID AND tt.taxonomy IN ($taxes) AND te.name LIKE %s)",
-                                                    $like
-                                                );
-                                            }
-
-                                            $parts[] = '(' . implode(' OR ', $conds) . ')';
-                                        }
-
-                                        return ' AND (' . implode(' AND ', $parts) . ') ';
-                                    }, 10, 2);
-
-                                    /**
-                                     * Live suggestions endpoint (JSON). Read-only, so it is open to visitors.
-                                     */
-                                    function ep_ajax_search_suggest()
-                                    {
-                                        $raw = isset($_GET['q']) ? sanitize_text_field(wp_unslash($_GET['q'])) : '';
-                                        if (mb_strlen($raw) < 2) {
-                                            wp_send_json_success(array('items' => array(), 'all_url' => ''));
-                                        }
-
-                                        $p    = ep_parse_search($raw);
-                                        // type typed in the query wins; otherwise use the tab currently selected in the form
-                                        $type = $p['type'] ? $p['type'] : (isset($_GET['type']) ? sanitize_key(wp_unslash($_GET['type'])) : '');
-                                        $args = array(
-                                            'post_type'           => 'project',
-                                            'post_status'         => 'publish',
-                                            'posts_per_page'      => 6,
-                                            's'                   => $raw,
-                                            'ep_smart'            => 1,
-                                            'ep_tokens'           => $p['tokens'],
-                                            'no_found_rows'       => true,
-                                            'ignore_sticky_posts' => true,
-                                        );
-                                        if ($type) {
-                                            $args['tax_query'] = array(array('taxonomy' => EP_SEARCH_TAX, 'field' => 'slug', 'terms' => $type));
-                                        }
-
-                                        $query = new WP_Query($args);
-                                        $items = array();
-                                        while ($query->have_posts()) {
-                                            $query->the_post();
-                                            $terms   = get_the_terms(get_the_ID(), EP_SEARCH_TAX);
-                                            $items[] = array(
-                                                'title'    => get_the_title(),
-                                                'url'      => get_permalink(),
-                                                'type'     => ($terms && !is_wp_error($terms)) ? $terms[0]->name : '',
-                                                'location' => (string) get_post_meta(get_the_ID(), EP_LOCATION_META, true),
-                                            );
-                                        }
-                                        wp_reset_postdata();
-
-                                        $all = array('s' => $raw, 'post_type' => 'project');
-                                        if ($type) {
-                                            $all[EP_SEARCH_TAX] = $type;
-                                        }
-
-                                        wp_send_json_success(array(
-                                            'items'   => $items,
-                                            'all_url' => add_query_arg($all, home_url('/')),
-                                        ));
-                                    }
-                                    add_action('wp_ajax_ep_search_suggest', 'ep_ajax_search_suggest');
-                                    add_action('wp_ajax_nopriv_ep_search_suggest', 'ep_ajax_search_suggest');
-                                    ?>
-
-
-                                    <?php
-                                    /* =====================================================================
- * PART 2 - template changes (only the marked lines differ from yours)
- * ===================================================================== */
-                                    ?>
-                                    <?php
-                                    // Location chips under the search bar, per tab. Keys must match your property_type slugs.
-                                    $tab_locations = array(
-                                        'plots'      => array('Kalapatti', 'Vellalore', 'Thudiyalur'),
-                                        'apartments' => array('Ganapathy', 'Saravanampatti', 'Vadavalli'),
-                                        'villas'     => array('Kalapatti', 'Kannampalayam', 'Ramanathapuram'),
-                                    );
-                                    $tab_keys  = array_keys($search_tabs);          // $search_tabs is your existing array
-                                    $first_tab = $tab_keys ? $tab_keys[0] : '';
-                                    ?>
-                                    <!-- 1) <form> gets data attributes -->
-                                    <form role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>"
-                                        data-suggest-url="<?php echo esc_url(admin_url('admin-ajax.php')); ?>"
-                                        data-locations="<?php echo esc_attr(wp_json_encode($tab_locations)); ?>">
-                                        <input type="hidden" name="post_type" value="project" />
-
-                                        <!-- Tabs -->
-                                        <div class="flex" role="radiogroup" aria-label="<?php esc_attr_e('Property type', $td); ?>">
-                                            <?php $i = 0;
-                                            foreach ($search_tabs as $slug => $label) : ?>
-                                                <div class="relative">
-                                                    <input type="radio" name="property_type" id="search-type-<?php echo esc_attr($slug); ?>"
-                                                        value="<?php echo esc_attr($slug); ?>" class="peer sr-only" <?php checked(0 === $i); ?> />
-                                                    <label for="search-type-<?php echo esc_attr($slug); ?>"
-                                                        class="block cursor-pointer rounded-t-lg border-b-2 border-transparent bg-navy px-5 py-3 text-sm font-semibold text-white transition-colors sm:px-8 hover:bg-[#3d3b70] peer-checked:border-navy peer-checked:bg-white peer-checked:text-navy peer-focus-visible:ring-2 peer-focus-visible:ring-gold">
-                                                        <?php echo esc_html($label); ?>
-                                                    </label>
-                                                </div>
-                                            <?php $i++;
-                                            endforeach; ?>
-                                        </div>
-
-                                        <!-- 2) Search bar wrapper: added "relative" -->
-                                        <div class="relative flex flex-col gap-3 rounded-xl bg-white p-3 shadow-lg sm:flex-row sm:items-center sm:p-4">
-
-                                            <!-- Location block stays the same -->
-                                            <div class="flex min-w-0 flex-1 items-center gap-3 rounded-lg border border-ink-line px-4 sm:border-0 sm:px-2">
-                                                <i class="fa-solid fa-magnifying-glass text-sm text-muted" aria-hidden="true"></i>
-                                                <label for="home-search" class="sr-only"><?php esc_html_e('Search by project or location', $td); ?></label>
-                                                <!-- 3) input: added autocomplete / role / aria attributes -->
-                                                <input id="home-search" type="search" name="s" value="<?php echo esc_attr(get_search_query()); ?>"
-                                                    autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-suggest" aria-autocomplete="list"
-                                                    placeholder="<?php esc_attr_e('Try "land in Kalapatti" or a project name', $td); ?>"
-                                                    class="w-full min-w-0 bg-transparent py-3 text-sm text-navy placeholder:text-muted focus:outline-none" />
-                                            </div>
-
-                                            <button type="submit" class="inline-flex items-center justify-center rounded-lg bg-navy px-8 py-3 font-semibold text-white transition-colors hover:bg-gold">
-                                                <?php esc_html_e('Search', $td); ?>
-                                            </button>
-
-                                            <!-- 4) Suggestions dropdown (new) -->
-                                            <div id="search-suggest" role="listbox" hidden
-                                                class="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl bg-white text-left shadow-xl ring-1 ring-black/5"></div>
-                                        </div>
-                                    </form>
-
-                                    <!-- 5) Trending searches: REPLACES your old static block. Chips change with the selected tab. -->
-                                    <!-- <div id="search-trending" class="mt-5 flex flex-wrap items-center gap-3" data-home="<;?php echo esc_url(home_url('/')); ?>">
-                                        <span class="text-sm font-semibold text-white"><;?php esc_html_e('Trending Searches:', $td); ?></span>
-                                        <span id="search-chips" class="contents">
-                                            <;?php foreach (($tab_locations[$first_tab] ?? array()) as $term) : ?>
-                                                <a href="<;?php echo esc_url(add_query_arg(array('s' => $term, 'post_type' => 'project', 'property_type' => $first_tab), home_url('/'))); ?>"
-                                                    class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-sm font-medium text-navy transition-colors hover:bg-gold hover:text-white">
-                                                    <;?php echo esc_html($term); ?>
-                                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
-                                                </a>
-                                            <;?php endforeach; ?>
-                                        </span>
-                                    </div> -->
-
-                                    <!-- 6) Script (new) - put it after the form / before </body> -->
-                                    <script>
-                                        document.addEventListener('DOMContentLoaded', function() {
-                                            var input = document.getElementById('home-search');
-                                            var box = document.getElementById('search-suggest');
-                                            if (!input || !box) return;
-
-                                            var form = input.form;
-                                            var url = form.dataset.suggestUrl;
-                                            var timer = null;
-                                            var ctrl = null;
-                                            var active = -1;
-
-                                            function el(tag, cls, text) {
-                                                var n = document.createElement(tag);
-                                                if (cls) n.className = cls;
-                                                if (text) n.textContent = text;
-                                                return n;
-                                            }
-
-                                            function close() {
-                                                box.hidden = true;
-                                                box.innerHTML = '';
-                                                active = -1;
-                                                input.setAttribute('aria-expanded', 'false');
-                                            }
-
-                                            function render(data) {
-                                                box.innerHTML = '';
-                                                var links = 0;
-
-                                                data.items.forEach(function(it) {
-                                                    var a = el('a', 'sg-item flex items-center justify-between gap-3 px-4 py-3 hover:bg-cream text-navy');
-                                                    a.href = it.url;
-                                                    a.setAttribute('role', 'option');
-                                                    var left = el('span', 'min-w-0');
-                                                    left.appendChild(el('span', 'block truncate text-sm font-semibold', it.title));
-                                                    if (it.location) left.appendChild(el('span', 'block truncate text-xs text-muted', it.location));
-                                                    a.appendChild(left);
-                                                    if (it.type) a.appendChild(el('span', 'shrink-0 rounded-full bg-cream px-3 py-1 text-xs font-medium', it.type));
-                                                    box.appendChild(a);
-                                                    links++;
-                                                });
-
-                                                if (!data.items.length) {
-                                                    box.appendChild(el('p', 'px-4 py-3 text-sm text-muted', 'No matching projects. Try fewer words.'));
-                                                }
-
-                                                if (data.all_url) {
-                                                    var all = el('a', 'sg-item block border-t border-black/5 px-4 py-3 text-sm font-semibold text-gold hover:bg-cream', 'See all results for "' + input.value.trim() + '"');
-                                                    all.href = data.all_url;
-                                                    box.appendChild(all);
-                                                }
-
-                                                box.hidden = false;
-                                                active = -1;
-                                                input.setAttribute('aria-expanded', 'true');
-                                            }
-
-                                            function fetchSuggestions() {
-                                                var q = input.value.trim();
-                                                if (q.length < 2) {
-                                                    close();
-                                                    return;
-                                                }
-
-                                                if (ctrl) ctrl.abort();
-                                                ctrl = new AbortController();
-
-                                                fetch(url + '?action=ep_search_suggest&type=' + encodeURIComponent(currentType()) + '&q=' + encodeURIComponent(q), {
-                                                        signal: ctrl.signal,
-                                                        credentials: 'same-origin'
-                                                    })
-                                                    .then(function(r) {
-                                                        return r.json();
-                                                    })
-                                                    .then(function(res) {
-                                                        if (res && res.success) render(res.data);
-                                                    })
-                                                    .catch(function(e) {
-                                                        if (e.name !== 'AbortError') close();
-                                                    });
-                                            }
-
-                                            input.addEventListener('input', function() {
-                                                clearTimeout(timer);
-                                                timer = setTimeout(fetchSuggestions, 250); // debounce
-                                            });
-
-                                            input.addEventListener('keydown', function(e) {
-                                                var items = box.querySelectorAll('.sg-item');
-                                                if (box.hidden || !items.length) return;
-
-                                                if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-                                                    e.preventDefault();
-                                                    active = e.key === 'ArrowDown' ? (active + 1) % items.length : (active - 1 + items.length) % items.length;
-                                                    items.forEach(function(n, i) {
-                                                        n.classList.toggle('bg-cream', i === active);
-                                                    });
-                                                    items[active].scrollIntoView({
-                                                        block: 'nearest'
-                                                    });
-                                                } else if (e.key === 'Enter' && active > -1) {
-                                                    e.preventDefault();
-                                                    window.location.href = items[active].href;
-                                                } else if (e.key === 'Escape') {
-                                                    close();
-                                                }
-                                            });
-
-                                            // ---- Tabs: selected type drives the suggestions and the location chips ----
-                                            var trend = document.getElementById('search-trending');
-                                            var chips = document.getElementById('search-chips');
-                                            var locs = {};
-                                            try {
-                                                locs = JSON.parse(form.dataset.locations || '{}');
-                                            } catch (e) {}
-
-                                            function currentType() {
-                                                var r = form.querySelector('input[name="property_type"]:checked');
-                                                return r ? r.value : '';
-                                            }
-
-                                            function renderChips() {
-                                                if (!trend || !chips) return;
-                                                var type = currentType();
-                                                chips.innerHTML = '';
-                                                (locs[type] || []).forEach(function(term) {
-                                                    var u = new URL(trend.dataset.home, window.location.origin);
-                                                    u.searchParams.set('s', term);
-                                                    u.searchParams.set('post_type', 'project');
-                                                    u.searchParams.set('property_type', type);
-
-                                                    var a = el('a', 'inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-sm font-medium text-navy transition-colors hover:bg-gold hover:text-white', term + ' ');
-                                                    a.href = u.toString();
-                                                    var i = el('i', 'fa-solid fa-arrow-up-right-from-square text-xs');
-                                                    i.setAttribute('aria-hidden', 'true');
-                                                    a.appendChild(i);
-                                                    chips.appendChild(a);
-                                                });
-                                            }
-
-                                            form.addEventListener('change', function(e) {
-                                                if (e.target && e.target.name === 'property_type') {
-                                                    renderChips();
-                                                    if (input.value.trim().length >= 2) fetchSuggestions();
-                                                }
-                                            });
-                                            renderChips();
-
-                                            document.addEventListener('click', function(e) {
-                                                if (!form.contains(e.target)) close();
-                                            });
-                                        });
-                                    </script>
-
-                                    <!-- Trending searches -->
-                                    <div id="search-trending" class="mt-5 flex flex-wrap items-center gap-3" data-home="<?php echo esc_url(home_url('/')); ?>">
-                                        <span class="text-sm font-semibold text-white"><?php esc_html_e('Trending Searches:', $td); ?></span>
-                                        <span id="search-chips" class="contents">
-                                            <?php foreach (($tab_locations[$first_tab] ?? array()) as $term) : ?>
-                                                <a href="<?php echo esc_url(add_query_arg(array('s' => $term, 'post_type' => 'project', 'property_type' => $first_tab), home_url('/'))); ?>"
-                                                    class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-sm font-medium text-navy transition-colors hover:bg-gold hover:text-white">
-                                                    <?php echo esc_html($term); ?>
-                                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
-                                                </a>
-                                            <?php endforeach; ?>
-                                        </span>
-                                    </div>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -542,60 +37,62 @@ $img_uri = get_template_directory_uri() . '/assets/images';
             <div class="swiper-button-next !right-4 hidden md:flex"></div>
         </div>
 
-        <!-- Find-property bar -->
-        <!-- <div id="find" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-16 sm:-mt-20">
+        <!-- ======================= FIND (select to find) ======================= -->
+        <div id="find" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-16 sm:-mt-20">
             <div class="bg-white rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.15)] border border-ink-line p-5 sm:p-7">
-                <p class="font-prata text-xl sm:text-2xl mb-1">Find a Property That Fits Your Lifestyle</p>
-                <p class="text-sm text-navy mb-5">Search across locations, types and budgets.</p>
-                <form class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3" onsubmit="return false;">
+                <p class="font-prata text-xl text-navy sm:text-2xl mb-1">Find a Property That Fits Your Lifestyle</p>
+                <p class="text-sm text-ink-muted mb-5">Search across locations, types and budgets.</p>
+                <form role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                    <input type="hidden" name="s" value="" />
+                    <input type="hidden" name="post_type" value="project" />
                     <label class="block">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-navy">Location</span>
-                        <select class="mt-1 w-full border border-ink-line rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-gold/60 focus:border-gold">
-                            <option>All Coimbatore</option>
-                            <option>Kalapatti</option>
-                            <option>Saravanampatti</option>
-                            <option>Vadavalli</option>
-                            <option>Thudiyalur</option>
-                            <option>Peelamedu</option>
-                            <option>Ganapathy</option>
-                            <option>Sulur</option>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Location</span>
+                        <select name="location" class="mt-1 w-full border border-ink-line rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-gold/60 focus:border-gold">
+                            <option value="">All Coimbatore</option>
+                            <option value="Kalapatti">Kalapatti</option>
+                            <option value="Saravanampatti">Saravanampatti</option>
+                            <option value="Vadavalli">Vadavalli</option>
+                            <option value="Thudiyalur">Thudiyalur</option>
+                            <option value="Peelamedu">Peelamedu</option>
+                            <option value="Ganapathy">Ganapathy</option>
+                            <option value="Sulur">Sulur</option>
                         </select>
                     </label>
                     <label class="block">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-navy">Property Type</span>
-                        <select class="mt-1 w-full border border-ink-line rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-gold/60 focus:border-gold">
-                            <option>Apartments</option>
-                            <option>Villas</option>
-                            <option>Residential Plots</option>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Property Type</span>
+                        <select name="property_type" class="mt-1 w-full border border-ink-line rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-gold/60 focus:border-gold">
+                            <option value="apartment">Apartments</option>
+                            <option value="villas">Villas</option>
+                            <option value="plots">Residential Plots</option>
                         </select>
                     </label>
                     <label class="block">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-navy">Configuration</span>
-                        <select class="mt-1 w-full border border-ink-line rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-gold/60 focus:border-gold">
-                            <option>Any</option>
-                            <option>1, 2 &amp; 3 BHK</option>
-                            <option>2, 3, 3.5 &amp; 4 BHK</option>
-                            <option>3 &amp; 4 BHK</option>
-                            <option>4 &amp; 5 BHK</option>
-                            <option>Plots</option>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Configuration</span>
+                        <select name="bhk" class="mt-1 w-full border border-ink-line rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-gold/60 focus:border-gold">
+                            <option value="">Any</option>
+                            <option value="1,2,3">1, 2 &amp; 3 BHK</option>
+                            <option value="2,3,3.5,4">2, 3, 3.5 &amp; 4 BHK</option>
+                            <option value="3,4">3 &amp; 4 BHK</option>
+                            <option value="4,5">4 &amp; 5 BHK</option>
+                            <option value="plots">Plots</option>
                         </select>
                     </label>
                     <label class="block">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-navy">Status</span>
-                        <select class="mt-1 w-full border border-ink-line rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-gold/60 focus:border-gold">
-                            <option>Ongoing + Upcoming</option>
-                            <option>Ongoing Projects</option>
-                            <option>Upcoming Projects</option>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Status</span>
+                        <select name="project_status" class="mt-1 w-full border border-ink-line rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-gold/60 focus:border-gold">
+                            <option value="">Ongoing + Upcoming</option>
+                            <option value="ongoing">Ongoing Projects</option>
+                            <option value="upcoming">Upcoming Projects</option>
                         </select>
                     </label>
                     <div class="flex items-end">
-                        <a href="#projects" class="w-full inline-flex items-center justify-center gap-2 bg-ink hover:bg-gold text-white font-semibold px-6 py-3 rounded-lg transition-colors">
+                        <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-navy hover:bg-gold text-white font-semibold px-6 py-3 rounded-lg transition-colors cursor-pointer">
                             <i class="fa-solid fa-magnifying-glass text-sm"></i> Search
-                        </a>
+                        </button>
                     </div>
                 </form>
             </div>
-        </div> -->
+        </div>
     </section>
 
     <!-- ======================= ABOUT ======================= -->

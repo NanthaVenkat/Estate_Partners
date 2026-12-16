@@ -1,0 +1,75 @@
+[
+  {
+    "key": "group_project_page_video_testimonials",
+    "title": "Project Page - Video Testimonials",
+    "fields": [
+      {
+        "key": "field_vt_tab_content",
+        "label": "Video Testimonials Content",
+        "name": "",
+        "type": "tab",
+        "placement": "top",
+        "endpoint": 0
+      },
+      {
+        "key": "field_vt_small_heading",
+        "label": "Small Heading",
+        "name": "videotestimonials_small_heading",
+        "type": "text",
+        "default_value": "Testimonial Videos"
+      },
+      {
+        "key": "field_vt_heading",
+        "label": "Heading (H2)",
+        "name": "videotestimonials_heading",
+        "type": "text",
+        "default_value": "Trusted By Families Across Coimbatore"
+      },
+      {
+        "key": "field_vt_videos",
+        "label": "Videos",
+        "name": "videotestimonials_videos",
+        "type": "repeater",
+        "instructions": "Paste any YouTube link (watch, youtu.be, shorts or embed). The section is hidden when no video is added.",
+        "layout": "table",
+        "min": 0,
+        "max": 12,
+        "button_label": "Add Video",
+        "collapsed": "field_vt_video_url",
+        "sub_fields": [
+          {
+            "key": "field_vt_video_url",
+            "label": "Video URL",
+            "name": "video_url",
+            "type": "url",
+            "required": 1,
+            "parent": "field_vt_videos"
+          },
+          {
+            "key": "field_vt_video_title",
+            "label": "Video Title (for screen readers)",
+            "name": "video_title",
+            "type": "text",
+            "parent": "field_vt_videos"
+          }
+        ]
+      }
+    ],
+    "location": [
+      [
+        { "param": "page_template", "operator": "==", "value": "page-apartments-acf.php" }
+      ],
+      [
+        { "param": "page_template", "operator": "==", "value": "page-villas-acf.php" }
+      ]
+    ],
+    "menu_order": 15,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": ""
+  }
+]
