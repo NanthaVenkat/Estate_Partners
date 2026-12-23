@@ -45,17 +45,17 @@ Choose a home that supports the lifestyle you envision for your later years.'),
 );
 
 $steps = array(
-	array('icon' => 'https://estatepartners.in/wp-content/uploads/2026/10/about-icons-13.svg',          'title' => "Tell Us What You're Looking For",      'text' => "Share your property preferences, budget, preferred location, and reason for buying. We'll use these details to understand your requirements and identify relevant options."),
+	array('icon' => 'https://estatepartners.in/wp-content/uploads/2026/10/about-icons-13.svg',          'title' => "Tell Us What You're Looking For",      'text' => "Share your property preferences, budget, preferred location, and purpose of buying. We'll understand your requirements and help identify suitable property options."),
 
-	array('icon' => 'https://estatepartners.in/wp-content/uploads/2026/10/about-icons-13.svg', 'title' => 'Explore Suitable Properties',    'text' => 'Review available apartments, villas, plots, and retirement homes that align with your requirements. Compare project details, configurations, amenities, locations, and available pricing information.'),
+	array('icon' => 'https://estatepartners.in/wp-content/uploads/2026/10/about-icons-13.svg', 'title' => 'Explore Suitable Properties',    'text' => 'Explore apartments, villas, plots, and retirement homes that match your needs. Compare project details, amenities, locations, configurations, and available pricing.'),
 
-	array('icon' => 'https://estatepartners.in/wp-content/uploads/2026/10/about-icons-11.svg',             'title' => 'Arrange a Virtual or On-Site Visit',  'text' => 'Explore shortlisted properties through available photographs, videos, virtual walkthroughs, or an in-person visit. If you cannot travel to India, ask about the remote viewing options available for your shortlisted projects.'),
+	array('icon' => 'https://estatepartners.in/wp-content/uploads/2026/10/about-icons-11.svg',             'title' => 'Arrange a Virtual or On-Site Visit',  'text' => 'Explore shortlisted properties through photos, videos, or virtual tours. You can also arrange an in-person visit or request remote viewing options.'),
 
-	array('icon' => 'https://estatepartners.in/wp-content/uploads/2026/10/about-icons-8.svg',           'title' => 'Review Documents and Purchase Details',        'text' => "Understand the relevant property documents, approvals, ownership details, payment schedule, and agreement terms before making a commitment. Seek independent legal advice to verify the property's legal status and the documentation applicable to your purchase."),
+	array('icon' => 'https://estatepartners.in/wp-content/uploads/2026/10/about-icons-8.svg',           'title' => 'Review Documents and Purchase Details',        'text' => "Understand property documents, approvals, ownership details, payment schedules, and agreement terms. Consider independent legal advice before proceeding with your purchase."),
 
-	array('icon' => 'https://estatepartners.in/wp-content/uploads/2026/10/need-guidence-1.svg',    'title' => 'Understand Payments and Financing',         'text' => "Review the proposed payment schedule and understand the applicable banking, tax, financing, and regulatory requirements. If you require a home loan, confirm your eligibility and available options with the relevant financial institution."),
+	array('icon' => 'https://estatepartners.in/wp-content/uploads/2026/10/need-guidence-1.svg',    'title' => 'Understand Payments and Financing',         'text' => "Review the payment schedule, banking requirements, and applicable taxes. If you need a home loan, check your eligibility and available financing options."),
 
-	array('icon' => 'https://estatepartners.in/wp-content/uploads/2026/10/about-icons-9.svg',    'title' => 'Complete the Purchase Formalities',     'text' => "Proceed with the agreement, registration, and other applicable formalities after completing the necessary checks. The specific process may depend on the property, your residency status, and whether you are completing the transaction personally or through an authorised representative."),
+	array('icon' => 'https://estatepartners.in/wp-content/uploads/2026/10/about-icons-9.svg',    'title' => 'Complete the Purchase Formalities',     'text' => "Proceed with the agreement, registration, and other required formalities after completing the necessary checks. The process may vary based on your property and residency status."),
 );
 
 $verify = array(
@@ -85,33 +85,53 @@ $checklist = array(
 
 $faqs = array(
 	array(
-		'q' => 'Who is Estate Partners?',
-		'a' => 'Estate Partners is a real estate property discovery platform in Coimbatore that helps buyers find the right residential property without brokerage. We help customers explore and compare apartments, villas and residential plots across Coimbatore, providing property information, pricing details and personalised assistance to make informed property decisions.'
+		'q' => 'Can NRIs buy property in Coimbatore?',
+		'a' => 'Eligibility depends on your citizenship, residency status, the type of property, and the applicable regulations. NRIs who are eligible under Indian law can generally purchase residential and commercial property, subject to relevant restrictions. Certain categories, including agricultural land, plantation property, and farmhouses, are subject to specific restrictions and exceptions. Seek advice for your circumstances before proceeding.'
 	),
 
 	array(
-		'q' => 'What types of real estate projects does Estate Partners offer?',
-		'a' => 'We feature residential plots, premium villas, and apartments across Coimbatore, each reviewed before it is listed.'
+		'q' => 'Can I purchase property in India while living abroad?',
+		'a' => 'Eligible buyers can arrange many parts of the property-buying process from abroad. However, documentation, execution of agreements, registration, and other formalities depend on the transaction. Confirm the applicable procedures with your legal adviser and the relevant authorities.'
 	),
 
 	array(
-		'q' => 'Where are Estate Partners projects located?',
-		'a' => 'Our projects are located across Coimbatore’s growing residential corridors, selected for connectivity, infrastructure, and long-term potential.'
+		'q' => 'What types of property can I explore in Coimbatore?',
+		'a' => 'You can explore apartments, villas, and residential plots based on your eligibility, budget, and requirements. You may also consider suitable homes for future relocation or retirement.'
 	),
 
 	array(
-		'q' => 'Are our projects RERA and DTCP approved?',
-		'a' => 'We check RERA registration and the relevant approvals for every project before it is listed, and we share these details with you on request.'
+		'q' => 'Can I buy property in India for rental income?',
+		'a' => 'Potentially, yes, subject to your eligibility and the applicable rules. Before purchasing, evaluate local rental demand, achievable rents, vacancy risk, maintenance expenses, taxes, and property-management arrangements. Rental income is not guaranteed.'
 	),
 
 	array(
-		'q' => 'How can I contact Estate Partners?',
-		'a' => 'You can contact Estate Partners through our website enquiry form, call us directly at +91 70929 58830, or connect with us through WhatsApp. Our team will be happy to understand your requirements, share suitable property options and assist you with your property search.'
+		'q' => 'What documents should I review before buying property?',
+		'a' => 'The relevant documents may include identity and residency documents, property title records, applicable approvals, sale agreements, and transaction-related paperwork. The precise requirements vary, so obtain independent legal advice.'
 	),
 
 	array(
-		'q' => 'Why should I choose Estate Partners for residential plots in Coimbatore?',
-		'a' => 'Because we combine local market knowledge with verified project information and dependable support from the first enquiry through registration.'
+		'q' => 'Can I get a home loan in India as an NRI?',
+		'a' => 'Some Indian financial institutions offer home loans to eligible NRIs. Eligibility, documentation, interest rates, loan amounts, and repayment conditions vary by lender and applicant. Contact the lender directly to confirm the terms.'
+	),
+
+	array(
+		'q' => 'How can I manage my property while living abroad?',
+		'a' => 'Depending on the arrangements available, you may manage the property through a trusted representative or a professional property-management service. Agree on responsibilities, reporting, maintenance, tenant management, and fees in advance.'
+	),
+
+	array(
+		'q' => 'Is Coimbatore suitable for a future home or retirement?',
+		'a' => 'Coimbatore may suit buyers looking for a combination of residential neighbourhoods, healthcare facilities, educational institutions, and connectivity. Your choice should depend on the specific location, accessibility, budget, and personal requirements.'
+	),
+
+	array(
+		'q' => 'What additional costs should I consider when buying property?',
+		'a' => 'Depending on the transaction, additional costs may include stamp duty, registration charges, taxes, legal fees, maintenance charges, financing costs, and other applicable expenses. Request a detailed cost breakdown before making a commitment.'
+	),
+
+	array(
+		'q' => 'How do I get started with Estate Partners?',
+		'a' => 'Share your property preferences, budget, and purpose of purchase through the enquiry form. The team can then help you understand relevant property options and the next steps.'
 	),
 );
 
@@ -281,7 +301,7 @@ Estate Partners helps NRIs explore property opportunities in Coimbatore with per
 				<p class="<?php echo esc_attr($eyebrow); ?>"><?php esc_html_e('coimbatore', $td); ?></p>
 				<h2 class="section-title">A City to Invest In, Live In, and Call Home</h2>
 				<p class="mt-4 text-sm sm:text-base leading-relaxed text-muted">
-					Coimbatore combines a diverse economic base, established residential neighbourhoods, educational institutions, healthcare facilities, and connectivity to major destinations. For NRIs considering property ownership in India, the city offers options for family living, a future return, and long-term real-estate investment. The right property, however, depends on your preferred location, budget, intended use, and investment horizon.
+					Coimbatore offers a strong mix of industries, education, healthcare, and connectivity. With diverse residential options, it is a city worth considering for your family's future and property investment.
 				</p>
 			</div>
 
@@ -299,19 +319,19 @@ Estate Partners helps NRIs explore property opportunities in Coimbatore with per
 					<li class="lg:self-end lg:mr-0">
 						<div class="lg:text-right border-l-4 lg:border-l-0 lg:border-r-4 border-gold pl-4 lg:pl-0 lg:pr-4 max-w-xs lg:ml-auto">
 							<h3 class="font-semibold text-lg text-navy">A Diverse Industrial Economy</h3>
-							<p class="mt-2 text-xs leading-5 text-muted">Coimbatore has a long-established presence in manufacturing, textiles, engineering, pumps, and related industries. This diverse economic base supports employment and contributes to the city's residential demand.</p>
+							<p class="mt-2 text-xs leading-5 text-muted">A strong presence in manufacturing, textiles, engineering, and pumps supports employment and residential demand.</p>
 						</div>
 					</li>
 					<li class="lg:self-end lg:mr-9">
 						<div class="lg:text-right border-l-4 lg:border-l-0 lg:border-r-4 border-gold pl-4 lg:pl-0 lg:pr-4 max-w-xs lg:ml-auto">
 							<h3 class="font-semibold text-lg text-navy">Established Healthcare Facilities</h3>
-							<p class="mt-2 text-xs leading-5 text-muted">Coimbatore serves as a healthcare destination for residents of the city and surrounding regions. Access to hospitals and medical services can be an important consideration for families and future retirees.</p>
+							<p class="mt-2 text-xs leading-5 text-muted">Reputed hospitals and medical centres make Coimbatore a convenient choice for families and retirees.</p>
 						</div>
 					</li>
 					<li class="lg:self-end lg:mr-12">
 						<div class="lg:text-right border-l-4 lg:border-l-0 lg:border-r-4 border-gold pl-4 lg:pl-0 lg:pr-4 max-w-xs lg:ml-auto">
 							<h3 class="font-semibold text-lg text-navy">Connectivity to Major Destinations</h3>
-							<p class="mt-2 text-xs leading-5 text-muted">Coimbatore has an international airport, railway connectivity, and road links to other parts of Tamil Nadu and neighbouring states. Evaluate actual travel times from each project rather than relying on the city name alone.</p>
+							<p class="mt-2 text-xs leading-5 text-muted">With an international airport, railway network, and road connectivity, Coimbatore offers convenient access to major cities.</p>
 						</div>
 					</li>
 				</ul>
@@ -321,19 +341,19 @@ Estate Partners helps NRIs explore property opportunities in Coimbatore with per
 					<li class="lg:self-start lg:ml-0">
 						<div class="border-l-4 border-gold pl-4 max-w-xs">
 							<h3 class="font-semibold text-lg text-navy">A Growing Business and IT Ecosystem</h3>
-							<p class="mt-2 text-xs leading-5 text-muted">The city's business districts and technology-related employment centres create opportunities for residential development in suitable locations. Evaluate individual neighbourhoods based on accessibility, infrastructure, and your investment objectives.</p>
+							<p class="mt-2 text-xs leading-5 text-muted">Expanding IT parks and business hubs create employment opportunities and support residential growth.</p>
 						</div>
 					</li>
 					<li class="lg:self-start lg:ml-6">
 						<div class="border-l-4 border-gold pl-4 max-w-xs">
 							<h3 class="font-semibold text-lg text-navy">Education and Family Living</h3>
-							<p class="mt-2 text-xs leading-5 text-muted">Close to Coimbatore Smart City Lakes, premium restaurants, and shopping hubsThe city has schools, colleges, and higher-education institutions serving students from across the region. For NRIs planning a future return, educational access may be an important factor in choosing a residential location.</p>
+							<p class="mt-2 text-xs leading-5 text-muted">Quality schools, colleges, and higher education institutions make Coimbatore suitable for families and students.</p>
 						</div>
 					</li>
 					<li class="lg:self-start lg:ml-8">
 						<div class="border-l-4 border-gold pl-4 max-w-xs">
 							<h3 class="font-semibold text-lg text-navy">A Choice of Residential Environments</h3>
-							<p class="mt-2 text-xs leading-5 text-muted">From established residential neighbourhoods to developing growth corridors, Coimbatore offers different living environments and property options. Compare local infrastructure, daily conveniences, and the specific development before making a decision.</p>
+							<p class="mt-2 text-xs leading-5 text-muted">From established neighbourhoods to emerging growth areas, Coimbatore offers homes to suit different preferences and budgets.</p>
 						</div>
 					</li>
 				</ul>
@@ -429,32 +449,32 @@ Estate Partners helps NRIs explore property opportunities in Coimbatore with per
 				<article class="flex flex-col rounded-lg border border-gray-200 bg-white overflow-hidden shadow-sm">
 					<img src="assets/images/property/apartments.jpg" alt="Apartments" class="w-full aspect-[4/3] object-cover" loading="lazy" />
 					<div class="flex flex-1 flex-col items-center text-center px-5 py-6">
-						<h3 class="text-sm font-semibold uppercase tracking-wide text-navy">Apartments</h3>
-						<p class="mt-3 text-xs leading-5 text-muted">Apartments can be suitable for NRIs seeking a manageable residential property: a home for family members or a property to potentially rent out. Consider the project’s location, maintenance charges, rental demand, association rules and shared ownership terms before making your decision.</p>
+						<h3 class="text-sm font-semibold uppercase tracking-wide text-navy">Apartments in Coimbatore</h3>
+						<p class="mt-3 text-xs leading-5 text-muted">Apartments in Coimbatore offer NRIs a convenient option for family living or rental income. Consider location, amenities, maintenance charges, rental demand, and ownership terms before investing.</p>
 						<a href="#" class="mt-auto pt-5 inline-flex items-center gap-2 text-xs font-medium text-gold-dark hover:text-[#8f6535] transition-colors">Explore more <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
 					</div>
 				</article>
 				<article class="flex flex-col rounded-lg border border-gray-200 bg-white overflow-hidden shadow-sm">
 					<img src="assets/images/property/villas.jpg" alt="Villas" class="w-full aspect-[4/3] object-cover" loading="lazy" />
 					<div class="flex flex-1 flex-col items-center text-center px-5 py-6">
-						<h3 class="text-sm font-semibold uppercase tracking-wide text-navy">Villas</h3>
-						<p class="mt-3 text-xs leading-5 text-muted">Villas offer an alternative for NRIs who prioritise independent living, additional space, and a home that can accommodate changing family needs. Consider the location, construction quality, security arrangements, maintenance requirements and costs of managing the property while overseas.</p>
+						<h3 class="text-sm font-semibold uppercase tracking-wide text-navy">Villas in Coimbatore</h3>
+						<p class="mt-3 text-xs leading-5 text-muted">Villas in Coimbatore offer independent living, spacious layouts, and privacy for families. Evaluate location, construction quality, security, maintenance, and long-term property management.</p>
 						<a href="#" class="mt-auto pt-5 inline-flex items-center gap-2 text-xs font-medium text-gold-dark hover:text-[#8f6535] transition-colors">Explore more <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
 					</div>
 				</article>
 				<article class="flex flex-col rounded-lg border border-gray-200 bg-white overflow-hidden shadow-sm">
 					<img src="assets/images/property/plots.jpg" alt="Plots" class="w-full aspect-[4/3] object-cover" loading="lazy" />
 					<div class="flex flex-1 flex-col items-center text-center px-5 py-6">
-						<h3 class="text-sm font-semibold uppercase tracking-wide text-navy">Plots</h3>
-						<p class="mt-3 text-xs leading-5 text-muted">Residential plots can suit NRIs who want to acquire land now and consider building a home later. Before purchasing, review the title, applicable approvals, land use permissions, access, infrastructure, development conditions and the practicalities of managing a transaction from abroad.</p>
+						<h3 class="text-sm font-semibold uppercase tracking-wide text-navy">Residential Plots in Coimbatore</h3>
+						<p class="mt-3 text-xs leading-5 text-muted">Residential plots in Coimbatore allow NRIs to own land and build a home in the future. Check land title, DTCP or RERA applicability, approvals, access, and infrastructure before purchasing.</p>
 						<a href="#" class="mt-auto pt-5 inline-flex items-center gap-2 text-xs font-medium text-gold-dark hover:text-[#8f6535] transition-colors">Explore more <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
 					</div>
 				</article>
 				<article class="flex flex-col rounded-lg border border-gray-200 bg-white overflow-hidden shadow-sm">
 					<img src="assets/images/property/retirement.jpg" alt="Retirement Homes" class="w-full aspect-[4/3] object-cover" loading="lazy" />
 					<div class="flex flex-1 flex-col items-center text-center px-5 py-6">
-						<h3 class="text-sm font-semibold uppercase tracking-wide text-navy">Retirement Homes</h3>
-						<p class="mt-3 text-xs leading-5 text-muted">For NRIs planning to return to India later in life, residential options may be assessed according to healthcare access, daily convenience, mobility, community and proximity to family. Choose a property that supports your preferred lifestyle and practical needs.</p>
+						<h3 class="text-sm font-semibold uppercase tracking-wide text-navy">Retirement Homes in Coimbatore</h3>
+						<p class="mt-3 text-xs leading-5 text-muted">Retirement homes in Coimbatore offer options for NRIs planning to return to India. Consider healthcare access, nearby amenities, mobility, community facilities, and proximity to family.</p>
 						<a href="#" class="mt-auto pt-5 inline-flex items-center gap-2 text-xs font-medium text-gold-dark hover:text-[#8f6535] transition-colors">Explore more <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
 					</div>
 				</article>
@@ -561,9 +581,7 @@ Estate Partners helps NRIs explore property opportunities in Coimbatore with per
 		<div class="container mx-auto text-center mb-6">
 			<p class="section-eyebrow mb-3">Beyond Investment</p>
 			<h2 class="section-title">More Than an Investment. A Connection to Home</h2>
-			<p class="mt-4 text-body leading-relaxed">For many NRIs, owning property in India is about more than purchasing a real-estate asset. It can mean having a place for family, a home to return to, or a connection to the city where they envision their future. Coimbatore offers a combination of established communities, educational and healthcare facilities, economic activity, and access
-				to everyday conveniences. Whether you're planning to return in the coming years, purchase a home for your parents, or build a long-term property portfolio,
-				the right property starts with understanding your personal goals.</p>
+			<p class="mt-4 text-body leading-relaxed">For many NRIs, owning property in India means more than an investment. It offers a home for family, a place to return to, and a connection to their roots. With established communities, quality education, healthcare, and growing opportunities, Coimbatore offers a welcoming place to live, invest, and build your future.</p>
 		</div>
 		<div class="container mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 			<div class="flex gap-8 flex-col">
@@ -697,7 +715,7 @@ financial arrangements, and legal checks relevant to your circumstances.</p>
 	<!-- ======================= FAQ ======================= -->
 	<section class="bg-brand-cream py-16 sm:py-20">
 		<div class="<?php echo esc_attr($container); ?>">
-			<h2 class="reveal section-title text-center"><?php esc_html_e('FAQs', $td); ?></h2>
+			<h2 class="reveal section-title text-center"><?php esc_html_e('Frequently Asked Questions About Buying Property in India as an NRI', $td); ?></h2>
 
 			<div class="reveal mt-10 max-w-3xl mx-auto">
 				<?php foreach ($faqs as $i => $faq) : ?>

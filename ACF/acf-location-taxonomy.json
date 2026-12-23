@@ -1,0 +1,272 @@
+[
+    {
+        "key": "group_ep_location_term",
+        "title": "Location Page",
+        "fields": [
+            { "key": "field_ep_loc_tab_hero", "label": "Hero", "name": "", "type": "tab", "placement": "top", "endpoint": 0 },
+            {
+                "key": "field_ep_loc_eyebrow",
+                "label": "Small Heading",
+                "name": "loc_eyebrow",
+                "type": "text",
+                "instructions": "Line above the title, e.g. \"Coimbatore North · 641035\"."
+            },
+            {
+                "key": "field_ep_loc_heading",
+                "label": "Page Title (H1)",
+                "name": "loc_heading",
+                "type": "text",
+                "instructions": "Leave empty to show \"<Location name>, Coimbatore\". The text under it is the Description field above."
+            },
+            {
+                "key": "field_ep_loc_cta_label",
+                "label": "Button Text",
+                "name": "loc_cta_label",
+                "type": "text",
+                "instructions": "Leave empty for \"Get project details in <Location name>\"."
+            },
+            {
+                "key": "field_ep_loc_cta_link",
+                "label": "Button Link",
+                "name": "loc_cta_link",
+                "type": "url",
+                "instructions": "Leave empty to scroll to the projects on this page."
+            },
+            {
+                "key": "field_ep_loc_map_embed",
+                "label": "Map Embed URL",
+                "name": "loc_map_embed",
+                "type": "text",
+                "instructions": "Google Maps > Share > Embed a map: paste the iframe code or only its src URL. Leave empty to show a map of the location by name."
+            },
+
+            { "key": "field_ep_loc_tab_why", "label": "Why Choose", "name": "", "type": "tab", "placement": "top", "endpoint": 0 },
+            {
+                "key": "field_ep_loc_invest_heading",
+                "label": "Heading",
+                "name": "invest_heading",
+                "type": "text",
+                "instructions": "e.g. \"Why Choose Saravanampatti ?\". Same section as the project pages' \"Why Invest\" (template-parts/property-landing/investment-location.php)."
+            },
+            {
+                "key": "field_ep_loc_invest_text",
+                "label": "Text",
+                "name": "invest_text",
+                "type": "textarea",
+                "rows": 3,
+                "new_lines": ""
+            },
+            {
+                "key": "field_ep_loc_invest_image",
+                "label": "Center Image",
+                "name": "invest_image",
+                "type": "image",
+                "instructions": "Cut-out image (transparent PNG) between the points.",
+                "return_format": "array",
+                "preview_size": "medium",
+                "library": "all"
+            },
+            {
+                "key": "field_ep_loc_invest_left",
+                "label": "Left Points",
+                "name": "invest_left_points",
+                "type": "repeater",
+                "instructions": "Up to 3 (e.g. Education, Employment, Healthcare).",
+                "layout": "table",
+                "min": 0,
+                "max": 3,
+                "button_label": "Add Point",
+                "sub_fields": [
+                    { "key": "field_ep_loc_invest_left_title", "label": "Title", "name": "left_title", "type": "text" },
+                    { "key": "field_ep_loc_invest_left_text", "label": "Text", "name": "left_text", "type": "textarea", "rows": 2, "new_lines": "" }
+                ]
+            },
+            {
+                "key": "field_ep_loc_invest_right",
+                "label": "Right Points",
+                "name": "invest_right_points",
+                "type": "repeater",
+                "instructions": "Up to 3 (e.g. Connectivity, Shopping, Residential Growth).",
+                "layout": "table",
+                "min": 0,
+                "max": 3,
+                "button_label": "Add Point",
+                "sub_fields": [
+                    { "key": "field_ep_loc_invest_right_title", "label": "Title", "name": "right_title", "type": "text" },
+                    { "key": "field_ep_loc_invest_right_text", "label": "Text", "name": "right_text", "type": "textarea", "rows": 2, "new_lines": "" }
+                ]
+            },
+
+            { "key": "field_ep_loc_tab_honest", "label": "Pros & Considerations", "name": "", "type": "tab", "placement": "top", "endpoint": 0 },
+            {
+                "key": "field_ep_loc_ownership_small",
+                "label": "Small Heading",
+                "name": "ownership_small_heading",
+                "type": "text",
+                "default_value": "Pros & Considerations"
+            },
+            {
+                "key": "field_ep_loc_ownership_heading",
+                "label": "Heading",
+                "name": "ownership_heading",
+                "type": "text",
+                "instructions": "e.g. \"Saravanampatti - An Honest View\". Same section as the project pages (template-parts/property-landing/ownership-vs-investment.php)."
+            },
+            {
+                "key": "field_ep_loc_ownership_text",
+                "label": "Text",
+                "name": "ownership_text",
+                "type": "textarea",
+                "rows": 2,
+                "new_lines": ""
+            },
+            {
+                "key": "field_ep_loc_ownership_card1_heading",
+                "label": "Navy Card Heading",
+                "name": "ownership_card1_heading",
+                "type": "text",
+                "default_value": "What Works"
+            },
+            {
+                "key": "field_ep_loc_ownership_card1_items",
+                "label": "Navy Card Items",
+                "name": "ownership_card1_items",
+                "type": "repeater",
+                "layout": "table",
+                "min": 0,
+                "max": 0,
+                "button_label": "Add Item",
+                "sub_fields": [
+                    { "key": "field_ep_loc_ownership_card1_item", "label": "Item", "name": "card1_item", "type": "text" }
+                ]
+            },
+            {
+                "key": "field_ep_loc_ownership_card2_heading",
+                "label": "Gold Card Heading",
+                "name": "ownership_card2_heading",
+                "type": "text",
+                "default_value": "Things to consider"
+            },
+            {
+                "key": "field_ep_loc_ownership_card2_items",
+                "label": "Gold Card Items",
+                "name": "ownership_card2_items",
+                "type": "repeater",
+                "layout": "table",
+                "min": 0,
+                "max": 0,
+                "button_label": "Add Item",
+                "sub_fields": [
+                    { "key": "field_ep_loc_ownership_card2_item", "label": "Item", "name": "card2_item", "type": "text" }
+                ]
+            },
+
+            { "key": "field_ep_loc_tab_adv", "label": "Location Advantage", "name": "", "type": "tab", "placement": "top", "endpoint": 0 },
+            {
+                "key": "field_ep_loc_location_image",
+                "label": "Image",
+                "name": "location_image",
+                "type": "image",
+                "instructions": "Image on the left (e.g. an aerial view of the area). Same section as the project pages (template-parts/property-landing/location-advantage.php).",
+                "return_format": "array",
+                "preview_size": "medium",
+                "library": "all"
+            },
+            {
+                "key": "field_ep_loc_location_small",
+                "label": "Small Heading",
+                "name": "location_small_heading",
+                "type": "text",
+                "default_value": "Location Advantage"
+            },
+            {
+                "key": "field_ep_loc_location_heading",
+                "label": "Heading",
+                "name": "location_heading",
+                "type": "text",
+                "instructions": "e.g. \"Why Saravanampatti?\""
+            },
+            {
+                "key": "field_ep_loc_location_scores",
+                "label": "Score Items",
+                "name": "location_scores",
+                "type": "repeater",
+                "instructions": "Up to 6 (Connectivity, Education, Healthcare, Central Location, Lifestyle & Leisure, Airport Access).",
+                "layout": "block",
+                "min": 0,
+                "max": 6,
+                "button_label": "Add Score",
+                "collapsed": "field_ep_loc_score_title",
+                "sub_fields": [
+                    { "key": "field_ep_loc_score_icon", "label": "Icon", "name": "score_icon", "type": "image", "return_format": "array", "preview_size": "thumbnail", "library": "all" },
+                    { "key": "field_ep_loc_score_title", "label": "Title", "name": "score_title", "type": "text" },
+                    { "key": "field_ep_loc_score_value", "label": "Score (out of 10)", "name": "score_value", "type": "number", "min": 0, "max": 10, "step": 1 },
+                    { "key": "field_ep_loc_score_desc", "label": "Description", "name": "score_desc", "type": "text" }
+                ]
+            },
+
+            { "key": "field_ep_loc_tab_benefits", "label": "Location Benefits", "name": "", "type": "tab", "placement": "top", "endpoint": 0 },
+            {
+                "key": "field_ep_loc_benefits_heading",
+                "label": "Heading",
+                "name": "locationbenefits_heading",
+                "type": "text",
+                "default_value": "Location Benefits",
+                "instructions": "Same section as the project pages (template-parts/property-landing/location-benefits.php)."
+            },
+            {
+                "key": "field_ep_loc_benefits_text",
+                "label": "Text",
+                "name": "locationbenefits_text",
+                "type": "textarea",
+                "rows": 3,
+                "new_lines": ""
+            },
+            {
+                "key": "field_ep_loc_benefits_map",
+                "label": "Map Embed URL",
+                "name": "locationbenefits_map_url",
+                "type": "url",
+                "instructions": "Google Maps > Share > Embed a map: paste only the src URL of the iframe."
+            },
+
+            { "key": "field_ep_loc_tab_faq", "label": "FAQ", "name": "", "type": "tab", "placement": "top", "endpoint": 0 },
+            {
+                "key": "field_ep_loc_faq_heading",
+                "label": "Heading",
+                "name": "faq_heading",
+                "type": "text",
+                "default_value": "FAQs",
+                "instructions": "Same section as the project pages (template-parts/property-landing/faq.php)."
+            },
+            {
+                "key": "field_ep_loc_faqs",
+                "label": "FAQs",
+                "name": "faqs",
+                "type": "repeater",
+                "layout": "block",
+                "min": 0,
+                "max": 0,
+                "button_label": "Add FAQ",
+                "collapsed": "field_ep_loc_faq_question",
+                "sub_fields": [
+                    { "key": "field_ep_loc_faq_question", "label": "Question", "name": "question", "type": "text" },
+                    { "key": "field_ep_loc_faq_answer", "label": "Answer", "name": "answer", "type": "textarea", "rows": 3, "new_lines": "" }
+                ]
+            }
+        ],
+        "location": [
+            [
+                { "param": "taxonomy", "operator": "==", "value": "project_location" }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "Content for the location landing pages (/location/<slug>/). Field names match the project-page sections so the same template parts render them."
+    }
+]

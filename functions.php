@@ -760,6 +760,45 @@ function register_project_taxonomies()
 }
 add_action('init', 'register_project_taxonomies');
 
+/**
+ * Location taxonomy for projects: one landing page per area, e.g. /location/saravanampatti/.
+ *
+ * The taxonomy is named "project_location" (not "location") because "location"
+ * is already a public query var used by the homepage search filters.
+ * Page template: taxonomy-project_location.php. Fields: ACF/acf-location-taxonomy.json.
+ */
+function estatepartners_register_location_taxonomy()
+{
+    register_taxonomy('project_location', array('project'), array(
+        'labels' => array(
+            'name'          => 'Locations',
+            'singular_name' => 'Location',
+            'search_items'  => 'Search Locations',
+            'all_items'     => 'All Locations',
+            'edit_item'     => 'Edit Location',
+            'update_item'   => 'Update Location',
+            'add_new_item'  => 'Add New Location',
+            'new_item_name' => 'New Location Name',
+            'menu_name'     => 'Locations',
+        ),
+        'public'            => true,
+        'hierarchical'      => true,
+        'show_admin_column' => true,
+        'show_in_rest'      => true,
+        'query_var'         => 'project_location',
+        'rewrite'           => array(
+            'slug'       => 'location',
+            'with_front' => false, // /location/<slug>/, not /blogs/location/<slug>/
+        ),
+    ));
+
+    if ('2' !== get_option('estatepartners_location_routes_flushed')) {
+        flush_rewrite_rules(false);
+        update_option('estatepartners_location_routes_flushed', '2');
+    }
+}
+add_action('init', 'estatepartners_register_location_taxonomy');
+
 // Get count of projects in a property_type term (by slug)
 function ep_get_type_count($slug)
 {

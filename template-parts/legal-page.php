@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Shared layout for the legal pages (Privacy Policy, Terms and Conditions).
  *
@@ -57,31 +58,159 @@ $legal_prepare = static function ($html) use ($legal_links) {
 $current_url = trailingslashit(get_permalink());
 ?>
 <style>
-    .legal-prose { color: var(--color-body, #444); font-size: 1rem; line-height: 1.8; }
-    .legal-prose > * + * { margin-top: 1rem; }
-    .legal-prose h3 { font-family: var(--font-poppins, 'Poppins', sans-serif); font-weight: 600; font-size: 1.0625rem; color: var(--color-navy, #302f5a); margin-top: 1.75rem; }
-    .legal-prose ul { display: grid; gap: .5rem; padding: 0; list-style: none; }
-    .legal-prose ul li { position: relative; padding-left: 1.5rem; }
-    .legal-prose ul li::before { content: ""; position: absolute; left: .25rem; top: .72em; width: .4rem; height: .4rem; border-radius: 9999px; background: var(--color-gold, #b3814e); }
-    .legal-prose strong { color: var(--color-navy, #302f5a); font-weight: 600; }
-    .legal-prose a { color: var(--color-gold-dark, #8f6535); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
-    .legal-prose a:hover { color: var(--color-navy, #302f5a); }
-    .legal-prose a[target="_blank"]:not(.legal-contact a)::after { content: "\f35d"; font-family: "Font Awesome 6 Free"; font-weight: 900; font-size: .65em; margin-left: .3em; vertical-align: .15em; display: inline-block; text-decoration: none; }
-    .legal-contact { margin-top: 1.5rem; border: 1px solid var(--color-ink-line, #e7e2d8); background: var(--color-cream, #fcf7f3); border-radius: 1rem; padding: 1.5rem; }
-    .legal-contact-name { font-family: var(--font-prata, 'Prata', serif); color: var(--color-navy, #302f5a); font-size: 1.25rem; margin-bottom: 1.25rem; }
-    .legal-prose .legal-contact ul { gap: 1.25rem; }
-    .legal-prose .legal-contact li { display: flex; gap: .875rem; padding-left: 0; line-height: 1.6; }
-    .legal-prose .legal-contact li::before { content: none; }
-    .legal-contact li > i { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 9999px; background: #fff; color: var(--color-gold-dark, #8f6535); font-size: .875rem; box-shadow: 0 0 0 1px var(--color-ink-line, #e7e2d8); }
-    .legal-contact-label { display: block; font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted, #6b6b6b); }
-    .legal-contact a { text-decoration: none; color: var(--color-navy, #302f5a); }
-    .legal-contact a:hover { color: var(--color-gold-dark, #8f6535); }
-    @media (min-width: 640px) {
-        .legal-contact { padding: 2rem; }
-        .legal-prose .legal-contact ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .legal-prose {
+        color: var(--color-body, #444);
+        font-size: 1rem;
+        line-height: 1.8;
     }
-    .legal-toc a[aria-current="true"] { color: var(--color-navy, #302f5a); background: var(--color-cream, #fcf7f3); border-color: var(--color-gold, #b3814e); font-weight: 600; }
-    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+    .legal-prose>*+* {
+        margin-top: 1rem;
+    }
+
+    .legal-prose h3 {
+        font-family: var(--font-poppins, 'Poppins', sans-serif);
+        font-weight: 600;
+        font-size: 1.0625rem;
+        color: var(--color-navy, #302f5a);
+        margin-top: 1.75rem;
+    }
+
+    .legal-prose ul {
+        display: grid;
+        gap: .5rem;
+        padding: 0;
+        list-style: none;
+    }
+
+    .legal-prose ul li {
+        position: relative;
+        padding-left: 1.5rem;
+    }
+
+    .legal-prose ul li::before {
+        content: "";
+        position: absolute;
+        left: .25rem;
+        top: .72em;
+        width: .4rem;
+        height: .4rem;
+        border-radius: 9999px;
+        background: var(--color-gold, #b3814e);
+    }
+
+    .legal-prose strong {
+        color: var(--color-navy, #302f5a);
+        font-weight: 600;
+    }
+
+    .legal-prose a {
+        color: var(--color-gold-dark, #8f6535);
+        font-weight: 500;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        text-decoration-thickness: 1px;
+        overflow-wrap: anywhere;
+    }
+
+    .legal-prose a:hover {
+        color: var(--color-navy, #302f5a);
+    }
+
+    .legal-prose a[target="_blank"]:not(.legal-contact a)::after {
+        content: "\f35d";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        font-size: .65em;
+        margin-left: .3em;
+        vertical-align: .15em;
+        display: inline-block;
+        text-decoration: none;
+    }
+
+    .legal-contact {
+        margin-top: 1.5rem;
+        border: 1px solid var(--color-ink-line, #e7e2d8);
+        background: var(--color-cream, #fcf7f3);
+        border-radius: 1rem;
+        padding: 1.5rem;
+    }
+
+    .legal-contact-name {
+        font-family: var(--font-prata, 'Prata', serif);
+        color: var(--color-navy, #302f5a);
+        font-size: 1.25rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .legal-prose .legal-contact ul {
+        gap: 1.25rem;
+    }
+
+    .legal-prose .legal-contact li {
+        display: flex;
+        gap: .875rem;
+        padding-left: 0;
+        line-height: 1.6;
+    }
+
+    .legal-prose .legal-contact li::before {
+        content: none;
+    }
+
+    .legal-contact li>i {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 9999px;
+        background: #fff;
+        color: var(--color-gold-dark, #8f6535);
+        font-size: .875rem;
+        box-shadow: 0 0 0 1px var(--color-ink-line, #e7e2d8);
+    }
+
+    .legal-contact-label {
+        display: block;
+        font-size: .75rem;
+        font-weight: 600;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--color-muted, #6b6b6b);
+    }
+
+    .legal-contact a {
+        text-decoration: none;
+        color: var(--color-navy, #302f5a);
+    }
+
+    .legal-contact a:hover {
+        color: var(--color-gold-dark, #8f6535);
+    }
+
+    @media (min-width: 640px) {
+        .legal-contact {
+            padding: 2rem;
+        }
+
+        .legal-prose .legal-contact ul {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    .legal-toc a[aria-current="true"] {
+        color: var(--color-navy, #302f5a);
+        background: var(--color-cream, #fcf7f3);
+        border-color: var(--color-gold, #b3814e);
+        font-weight: 600;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        html {
+            scroll-behavior: smooth;
+        }
+    }
 </style>
 
 <main id="legal-page">
@@ -164,7 +293,8 @@ $current_url = trailingslashit(get_permalink());
                 <article class="max-w-3xl">
                     <?php if ($legal_intro) : ?>
                         <div class="legal-prose rounded-2xl border-l-4 border-gold bg-cream px-6 py-6 sm:px-8 text-[1.0625rem]">
-                            <?php echo $legal_prepare($legal_intro); // phpcs:ignore WordPress.Security.EscapeOutput -- static copy from the template. ?>
+                            <?php echo $legal_prepare($legal_intro); // phpcs:ignore WordPress.Security.EscapeOutput -- static copy from the template. 
+                            ?>
                         </div>
                     <?php endif; ?>
 
@@ -175,7 +305,8 @@ $current_url = trailingslashit(get_permalink());
                                 <span><?php echo esc_html($section['title']); ?></span>
                             </h2>
                             <div class="legal-prose sm:pl-14">
-                                <?php echo $legal_prepare($section['html']); // phpcs:ignore WordPress.Security.EscapeOutput -- static copy from the template. ?>
+                                <?php echo $legal_prepare($section['html']); // phpcs:ignore WordPress.Security.EscapeOutput -- static copy from the template. 
+                                ?>
                             </div>
                         </section>
                     <?php endforeach; ?>
@@ -190,31 +321,39 @@ $current_url = trailingslashit(get_permalink());
 </main>
 
 <script>
-    (function () {
+    (function() {
         var links = document.querySelectorAll('.legal-toc a[href^="#"]');
         var details = document.querySelector('#legal-page aside details');
         if (!links.length) return;
 
         /* Collapse the contents list on small screens; keep it open on desktop. */
         if (details && window.matchMedia('(max-width: 1023px)').matches) details.removeAttribute('open');
-        links.forEach(function (a) {
-            a.addEventListener('click', function () {
+        links.forEach(function(a) {
+            a.addEventListener('click', function() {
                 if (details && window.matchMedia('(max-width: 1023px)').matches) details.removeAttribute('open');
             });
         });
 
         if (!('IntersectionObserver' in window)) return;
         var byId = {};
-        links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
-        var setActive = function (id) {
-            links.forEach(function (a) { a.removeAttribute('aria-current'); });
+        links.forEach(function(a) {
+            byId[a.getAttribute('href').slice(1)] = a;
+        });
+        var setActive = function(id) {
+            links.forEach(function(a) {
+                a.removeAttribute('aria-current');
+            });
             if (byId[id]) byId[id].setAttribute('aria-current', 'true');
         };
-        var observer = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
                 if (entry.isIntersecting) setActive(entry.target.id);
             });
-        }, { rootMargin: '-25% 0px -65% 0px' });
-        document.querySelectorAll('.legal-section').forEach(function (s) { observer.observe(s); });
+        }, {
+            rootMargin: '-25% 0px -65% 0px'
+        });
+        document.querySelectorAll('.legal-section').forEach(function(s) {
+            observer.observe(s);
+        });
     })();
 </script>
