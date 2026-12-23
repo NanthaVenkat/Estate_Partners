@@ -1048,3 +1048,8 @@ function ep_get_amenities($args = array())
 
     return new WP_Query($q);
 }
+
+/**
+ * Wishlist (Favorite Projects) and Compare Projects pages.
+ */
+require_once get_template_directory() . '/inc/project-lists.php';

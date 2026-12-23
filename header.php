@@ -427,6 +427,9 @@ $is_all_projects     = is_page('all-projects');
     <!-- Floating buttons -->
     <!-- Phones: sits above the WhatsApp button instead of over the page text. -->
     <div class="fixed right-0 bottom-24 md:bottom-auto md:top-1/5 flex flex-col gap-2 md:gap-4 z-40 text-lg">
+        <!-- Shortlist this project (project pages only) -->
+        <?php get_template_part('template-parts/project-lists/floating-wishlist'); ?>
+
         <!-- Share Button -->
         <button onclick="sharePage()" class="p-3 rounded-l-lg bg-white shadow-lg hover:bg-gold hover:text-white transition-all cursor-pointer" aria-label="Share this page">
             <img src="https://estatepartners.in/wp-content/uploads/2026/11/share.svg" alt="" class="w-4 h-4">
@@ -461,6 +464,9 @@ $is_all_projects     = is_page('all-projects');
         <a href="tel:+917092958830" class="p-3 rounded-l-lg bg-white shadow-lg hover:bg-gold hover:text-white transition-all" aria-label="Call us">
             <img src="https://estatepartners.in/wp-content/uploads/2026/11/phone.svg" alt="" class="w-4 h-4">
         </a>
+
+        <!-- Compare Button (project pages, listings and wishlist) -->
+        <?php get_template_part('template-parts/project-lists/floating-compare'); ?>
     </div>
 
     <script>
@@ -612,7 +618,7 @@ $is_all_projects     = is_page('all-projects');
                 </a>
 
                 <!-- Desktop nav -->
-                <nav class="hidden lg:flex items-center gap-5 xl:gap-7 text-sm xl:text-[0.9375rem] font-medium whitespace-nowrap" aria-label="Primary">
+                <nav class="hidden lg:flex items-center gap-4 min-[1100px]:gap-5 min-[1400px]:gap-7 text-sm xl:text-[0.9375rem] font-medium whitespace-nowrap" aria-label="Primary">
                     <a href="<?php echo esc_url($home); ?>"
                         class="nav-link <?php echo is_front_page() ? 'active' : ''; ?> hover:text-gold transition-colors"
                         <?php echo is_front_page() ? 'aria-current="page"' : ''; ?>>Home</a>
@@ -667,6 +673,9 @@ $is_all_projects     = is_page('all-projects');
 
                 <!-- Actions -->
                 <div class="flex items-center gap-3 sm:gap-4">
+                    <!-- Shortlisted projects -->
+                    <?php get_template_part('template-parts/project-lists/wishlist-link'); ?>
+
                     <!-- Phone number: only from xl, where there is room next to the nav -->
                     <a href="<?php echo esc_attr($phone_tel); ?>" class="hidden xl:inline-flex items-center text-navy font-semibold whitespace-nowrap">
                         <i class="fa-solid fa-phone mr-2" aria-hidden="true"></i><?php echo esc_html($phone_show); ?>

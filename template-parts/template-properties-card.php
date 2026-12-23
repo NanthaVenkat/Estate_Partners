@@ -93,6 +93,8 @@ $amen_attr = implode('|', $amenity_names);
                 <i class="fa-solid fa-check text-green-600 bg-white rounded-full p-1"></i> Verified
             </span>
         <?php endif; ?>
+
+        <?php get_template_part('template-parts/project-lists/card-actions'); ?>
     </div>
 
     <div class="p-5 sm:p-6 flex-1 flex flex-col">
