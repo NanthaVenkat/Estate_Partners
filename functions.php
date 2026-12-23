@@ -1053,3 +1053,8 @@ function ep_get_amenities($args = array())
  * Wishlist (Favorite Projects) and Compare Projects pages.
  */
 require_once get_template_directory() . '/inc/project-lists.php';
+
+/**
+ * Location pages, kept in step with each project's "Property Location".
+ */
+require_once get_template_directory() . '/inc/project-locations.php';
